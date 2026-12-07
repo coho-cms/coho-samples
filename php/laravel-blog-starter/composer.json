@@ -6,7 +6,7 @@
     "license": "Apache-2.0",
     "require": {
         "php": "^8.3",
-        "coho-cms/delivery-sdk": "*@dev",
+        "coho-cms/delivery-sdk": "^2026.3",
         "laravel/framework": "^13.17"
     },
     "require-dev": {
@@ -52,14 +52,5 @@
         "sort-packages": true
     },
     "minimum-stability": "stable",
-    "prefer-stable": true,
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../../../coho-delivery-sdk-php",
-            "options": {
-                "symlink": true
-            }
-        }
-    ]
+    "prefer-stable": true
 }
