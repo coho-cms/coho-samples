@@ -96,7 +96,7 @@ jobs:
         # carrying these too never moves what such a link serves.
         run: |
           cd dist
-          for name in dotnet java kotlin node python; do
+          for name in dotnet java kotlin node php python; do
             cp "coho-samples-$name-$VERSION.zip" "coho-samples-$name.zip"
           done
           cp "coho-samples-$VERSION.zip" coho-samples.zip
