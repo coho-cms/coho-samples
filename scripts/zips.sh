@@ -20,7 +20,7 @@ cd "$(git rev-parse --show-toplevel)"
 mkdir -p "$out"
 
 shared=(sample-assets INSTALLING.md LICENSE NOTICE)
-languages=(dotnet java kotlin node python)
+languages=(dotnet java kotlin node php python)
 
 for language in "${languages[@]}"; do
   git archive --format=zip --prefix=coho-samples/ \

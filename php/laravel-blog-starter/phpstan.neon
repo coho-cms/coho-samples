@@ -1,0 +1,5 @@
+# composer analyse: checks the site's code against the types generated from the content model.
+parameters:
+    level: 5
+    paths:
+        - app
