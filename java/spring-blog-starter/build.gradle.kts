@@ -1,6 +1,6 @@
 plugins {
     java
-    id("org.springframework.boot") version "4.1.1"
+    id("org.springframework.boot") version "4.1.3"
 }
 
 repositories()
@@ -11,6 +11,8 @@ repositories()
 dependencies()
 {
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
+    // springdoc asks for Jackson 2.22.1, which has known vulnerabilities; this moves it to the fix.
+    implementation(platform("com.fasterxml.jackson:jackson-bom:2.22.4"))
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     // The API's documentation, where you can try each route: /swagger-ui.html.
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.1.1")
