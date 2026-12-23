@@ -1,0 +1,18 @@
+{# One post in a list: its date, author, title, and summary, linking to the post. #}
+<article class="post-card">
+    <p class="meta">
+        <time datetime="{{ post.published_at.to_rfc3339() }}">{{ site::date(&post.published_at) }}</time>
+        {% if let Some(author) = post.author.found() %}
+            · {{ author.full_name }}
+        {% endif %}
+        {% if post.featured == Some(true) %}
+            <span class="badge">Featured</span>
+        {% endif %}
+    </p>
+    <h2>
+        <a href="/posts/{{ post.slug }}">{{ post.title.as_deref().unwrap_or_default() }}</a>
+    </h2>
+    {% if let Some(summary) = &post.summary %}
+        <p>{{ summary }}</p>
+    {% endif %}
+</article>

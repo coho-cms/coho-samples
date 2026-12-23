@@ -1,0 +1,55 @@
+{# A post, with its author, its tags, and its related posts. #}
+{% extends "layout.html" %}
+
+{% block title %}{{ post.title.as_deref().unwrap_or_default() }} · {% endblock %}
+{% block description %}{{ post.seo_description.as_deref().or(post.summary.as_deref()).unwrap_or(site::DESCRIPTION) }}{% endblock %}
+
+{% block content %}
+    <article class="post" data-layout="{{ post.layout }}">
+        <header>
+            <h1>{{ post.title.as_deref().unwrap_or_default() }}</h1>
+            <p class="meta">
+                <time datetime="{{ post.published_at.to_rfc3339() }}">{{ site::date(&post.published_at) }}</time>
+                {% if let Some(author) = post.author.found() %}
+                    · {{ author.full_name }}
+                {% endif %}
+                {% if let Some(minutes) = post.reading_minutes %}
+                    · {{ minutes }} min read
+                {% endif %}
+            </p>
+            <ul class="tags">
+                {% for tag in post.tags.found() %}
+                    <li>{{ tag.name }}</li>
+                {% endfor %}
+            </ul>
+        </header>
+
+        {# prose() turns an image an author placed in the body into its URL. #}
+        {% if let Some(body) = &post.body %}
+            <div class="prose">{{ site::markdown(&post.prose(body))|safe }}</div>
+        {% endif %}
+
+        {% if let Some(author) = post.author.found() %}
+            <aside class="author">
+                <h2>{{ author.full_name }}</h2>
+                {% if let Some(title) = &author.title %}
+                    <p class="meta">{{ title }}</p>
+                {% endif %}
+                {% if let Some(bio) = &author.bio %}
+                    <div class="prose">{{ site::markdown(&author.prose(bio))|safe }}</div>
+                {% endif %}
+            </aside>
+        {% endif %}
+
+        {% if post.related.found().next().is_some() %}
+            <section class="related">
+                <h2>Related posts</h2>
+                <ul>
+                    {% for other in post.related.found() %}
+                        <li><a href="/posts/{{ other.slug }}">{{ other.title.as_deref().unwrap_or_default() }}</a></li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+    </article>
+{% endblock %}
