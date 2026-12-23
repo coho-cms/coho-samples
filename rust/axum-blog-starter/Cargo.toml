@@ -10,7 +10,7 @@ default-run = "blog-site"
 [dependencies]
 askama = "0.14"
 axum = "0.8"
-coho-delivery = { git = "https://github.com/coho-cms/coho-delivery-sdk-rust", branch = "v2026.3.1" }
+coho-delivery = "2026.3.1"
 dotenvy = "0.15"
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }

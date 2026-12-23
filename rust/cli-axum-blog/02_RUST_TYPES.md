@@ -64,11 +64,11 @@ Then install Coho's code generator, `coho-codegen`. It is a command of its own, 
 once for every Rust project on your machine, and it takes a minute or two to build:
 
 ```bash
-cargo install coho-codegen --locked --git https://github.com/coho-cms/coho-delivery-sdk-rust --branch v2026.3.1
+cargo install coho-codegen --locked
 ```
 
-The site itself uses the other crate in that repository, `coho-delivery`, which reads
-content. It is already in the site's `Cargo.toml`.
+The site itself uses another crate, `coho-delivery`, which reads content. It is already in
+the site's `Cargo.toml`.
 
 ## 3. Point it at your project
 

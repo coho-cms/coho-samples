@@ -43,7 +43,7 @@ You need [Rust](https://rustup.rs) 1.85 or later.
 2. Install Coho's code generator:
 
    ```bash
-   cargo install coho-codegen --locked --git https://github.com/coho-cms/coho-delivery-sdk-rust --branch v2026.3.1
+   cargo install coho-codegen --locked
    ```
 
 3. Copy `.env.example` to `.env`, which git ignores. Fill in `COHO_ACCOUNT`, `COHO_PROJECT`,

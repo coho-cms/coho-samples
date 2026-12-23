@@ -272,7 +272,8 @@ dependencies = [
 [[package]]
 name = "coho-delivery"
 version = "2026.3.1"
-source = "git+https://github.com/coho-cms/coho-delivery-sdk-rust?branch=v2026.3.1#8d9f424c90adfa4582a57f2a178db096fc62207b"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "945d488a721a5e5a4f4ed81f95587f702972c3bf2a27f0f173069862b36be01c"
 dependencies = [
  "base64 0.22.1",
  "chrono",
