@@ -37,7 +37,9 @@ laravel-blog-starter/
 
 You need PHP 8.3 or later, and [Composer](https://getcomposer.org).
 
-1. Copy this folder to where your site will live, such as `~/workarea/blog-site`.
+1. Copy this folder to where your site will live, such as `~/workarea/blog-site`. Copy
+   the folder itself: `.env.example` and `.gitignore` are hidden in Finder, and selecting the
+   files inside it leaves them behind.
 2. `composer install`.
 3. Copy `.env.example` to `.env`, which git ignores, and run `php artisan key:generate`.
    Fill in `COHO_ACCOUNT`, `COHO_PROJECT`, and a project token as both `COHO_PREVIEW_TOKEN`

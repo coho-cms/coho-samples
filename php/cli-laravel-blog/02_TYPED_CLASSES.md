@@ -48,6 +48,9 @@ cp -R coho-samples/php/laravel-blog-starter ~/workarea/blog-site
 cd ~/workarea/blog-site
 ```
 
+Copy the folder itself, not the files selected inside it. Two of them, `.env.example` and
+`.gitignore`, are hidden in Finder, and a copy made that way leaves them behind.
+
 Install its packages, and give it its settings file and an application key:
 
 ```bash
@@ -156,10 +159,13 @@ composer content
 
 Code in a Laravel app asks for the client by its type, `App\Content\Coho`, and Laravel
 hands it one. Try it with a small Artisan command. Open `routes/console.php`, which holds
-the app's own commands, and add this to the end. It lists the blog posts, newest first,
-with each one's author, from whichever ref the app is given:
+the app's own commands, and make this the whole file, `<?php` line included. The command
+lists the blog posts, newest first, with each one's author, from whichever ref the app is
+given:
 
 ```php
+<?php
+
 use App\Content\Coho;
 use App\Content\TeamMember;
 use Illuminate\Support\Facades\Artisan;
@@ -202,7 +208,9 @@ coho token create --role viewer --label "blog-site preview"
 Copy the token from under `Project token`, as before.
 
 Open `.env`. The Coho values are near the end. Fill in the three that are empty, with the
-`account` and `project` that `init` wrote into `coho.config.json`, and with the token:
+`account` and `project` that `init` wrote into `coho.config.json`, and with the token.
+`coho status` shows the same two IDs, beside `account` and `project`, while the CLI is on
+this project.
 
 ```
 COHO_URL=https://api.coho-cms.com
@@ -302,6 +310,9 @@ client to hand out: publish it with `php artisan vendor:publish --tag=coho-confi
 
 ## If something goes wrong
 
+- **`cp: .env.example: No such file or directory`:** the starter's hidden files were not
+  copied. Copy `.env.example` and `.gitignore` from `coho-samples/php/laravel-blog-starter`
+  into `blog-site`.
 - **`composer install` cannot find `coho-cms/delivery-sdk`:** check that Composer can reach
   Packagist: `composer show coho-cms/delivery-sdk --all` lists its versions.
 - **`vendor/bin/coho-codegen` is not found:** run `composer install` in `blog-site` first.
@@ -317,9 +328,11 @@ client to hand out: publish it with `php artisan vendor:publish --tag=coho-confi
   token for this project.
 - **`generate` says `coho.config.json has no namespace`:** the file has lost its
   `namespace`. Set it to `"App\\Content"`.
-- **`php artisan posts` says `Command "posts" is not defined`:** the command is not in
-  `routes/console.php` (step 5), or the file has a syntax error: `php -l routes/console.php`
-  says where.
+- **`php artisan posts` prints the code, then `Command "posts" is not defined`:**
+  `routes/console.php` has lost its first line, `<?php`, so PHP takes the file for plain
+  text. Put the line back.
+- **`Command "posts" is not defined`, and no code:** the command is not in
+  `routes/console.php` (step 5). Check that the file is saved, and in `blog-site`.
 - **`Coho: COHO_DELIVERY_URL is needed to read released content`:** no preview token
   reached the app, so it took the run for a release. Check `COHO_PREVIEW_TOKEN` in `.env`
   (step 6).
