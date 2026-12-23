@@ -1,0 +1,56 @@
+# The firm's old WordPress site, on http://localhost:8088. `make up` starts and seeds it.
+name: spallravel
+
+services:
+  db:
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
+    environment:
+      MARIADB_DATABASE: spallravel
+      MARIADB_USER: spallravel
+      MARIADB_PASSWORD: practice-only
+      MARIADB_ROOT_PASSWORD: practice-only
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 1s
+      timeout: 5s
+      retries: 60
+
+  wordpress:
+    build: docker
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WP_PORT:-8088}:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: spallravel
+      WORDPRESS_DB_USER: spallravel
+      WORDPRESS_DB_PASSWORD: practice-only
+      # The address this copy answers on. The database holds the firm's own address, as a
+      # client's would, and commands run with that one, so every stored URL is a real one.
+      SPALL_HOME: http://localhost:${WP_PORT:-8088}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', getenv('SPALL_HOME'));
+        define('WP_SITEURL', getenv('SPALL_HOME'));
+        define('WP_ENVIRONMENT_TYPE', 'local');
+        define('WP_HTTP_BLOCK_EXTERNAL', true);
+        define('DISABLE_WP_CRON', true);
+        define('AUTOMATIC_UPDATER_DISABLED', true);
+    volumes:
+      - uploads:/var/www/html/wp-content/uploads
+      - ./theme/spall-2014:/var/www/html/wp-content/themes/spall-2014:ro
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - .:/fixture:ro
+      - ../audit:/audit:ro
+      - ../../sample-assets:/sample-assets:ro
+    healthcheck:
+      test: ["CMD", "test", "-e", "/var/www/html/wp-config.php"]
+      interval: 1s
+      retries: 60
+
+volumes:
+  db:
+  uploads:

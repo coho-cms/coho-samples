@@ -1,0 +1,878 @@
+{
+    "site": {
+        "wordpress": "7.2",
+        "address": "https://spallravel.example",
+        "theme": "Spall 2014",
+        "plugins": {
+            "Contact Form 7": "6.2.6",
+            "Elementor": "4.4.4",
+            "Redirection": "5.10.1",
+            "Secure Custom Fields": "6.9.13",
+            "Yoast SEO": "29.1"
+        },
+        "permalinks": "/%year%/%monthnum%/%postname%/",
+        "time_zone": "America/Chicago",
+        "language": "en-US",
+        "more_languages": "none found"
+    },
+    "content": {
+        "acf-field": {
+            "statuses": {
+                "publish": 30
+            },
+            "registered": true,
+            "in_rest_api": false
+        },
+        "acf-field-group": {
+            "statuses": {
+                "publish": 1
+            },
+            "registered": true,
+            "in_rest_api": false
+        },
+        "attachment": {
+            "statuses": {
+                "inherit": 38
+            },
+            "registered": true,
+            "in_rest_api": true
+        },
+        "elementor_library": {
+            "statuses": {
+                "publish": 1
+            },
+            "registered": true,
+            "in_rest_api": true
+        },
+        "nav_menu_item": {
+            "statuses": {
+                "publish": 17
+            },
+            "registered": true,
+            "in_rest_api": true
+        },
+        "office": {
+            "statuses": {
+                "publish": 3
+            },
+            "registered": true,
+            "in_rest_api": true
+        },
+        "page": {
+            "statuses": {
+                "pending": 1,
+                "private": 1,
+                "publish": 22
+            },
+            "registered": true,
+            "in_rest_api": true
+        },
+        "post": {
+            "statuses": {
+                "draft": 2,
+                "future": 2,
+                "pending": 1,
+                "publish": 30
+            },
+            "registered": true,
+            "in_rest_api": true
+        },
+        "project": {
+            "statuses": {
+                "publish": 10,
+                "trash": 1
+            },
+            "registered": true,
+            "in_rest_api": false
+        },
+        "revision": {
+            "statuses": {
+                "inherit": 17
+            },
+            "registered": true,
+            "in_rest_api": false
+        },
+        "team_member": {
+            "statuses": {
+                "publish": 4
+            },
+            "registered": true,
+            "in_rest_api": true
+        },
+        "wp_block": {
+            "statuses": {
+                "publish": 1
+            },
+            "registered": true,
+            "in_rest_api": true
+        },
+        "wpcf7_contact_form": {
+            "statuses": {
+                "publish": 2
+            },
+            "registered": true,
+            "in_rest_api": false
+        }
+    },
+    "bodies": {
+        "kinds": {
+            "wpcf7_contact_form": {
+                "classic": 2
+            },
+            "elementor_library": {
+                "page builder": 1
+            },
+            "post": {
+                "classic": 18,
+                "classic and blocks": 1,
+                "blocks": 16
+            },
+            "page": {
+                "classic": 6,
+                "blocks": 15,
+                "page builder": 3
+            },
+            "wp_block": {
+                "blocks": 1
+            },
+            "team_member": {
+                "blocks": 4
+            },
+            "office": {
+                "blocks": 3
+            },
+            "project": {
+                "blocks": 10
+            }
+        },
+        "blocks": {
+            "core/paragraph": 63,
+            "core/block": 12,
+            "core/heading": 9,
+            "core/list-item": 5,
+            "core/image": 4,
+            "core/list": 2,
+            "core/group": 1,
+            "core/cover": 1,
+            "core/latest-posts": 1,
+            "core/query": 1,
+            "core/post-template": 1,
+            "core/post-title": 1,
+            "core/post-excerpt": 1,
+            "acf/call-to-action": 1,
+            "core/shortcode": 1,
+            "core/gallery": 1,
+            "core/embed": 1,
+            "core/buttons": 1,
+            "core/button": 1,
+            "core/pullquote": 1,
+            "core/table": 1,
+            "core/media-text": 1,
+            "core/html": 1
+        },
+        "blocks_with_no_saved_html": {
+            "core/latest-posts": 1,
+            "core/post-title": 1,
+            "core/post-excerpt": 1,
+            "acf/call-to-action": 1
+        },
+        "reused_blocks": {
+            "2001": {
+                "title": "Safety notice",
+                "uses": 12
+            }
+        },
+        "shortcodes": {
+            "caption": {
+                "uses": 1,
+                "code": "WordPress",
+                "closed_without_opening": 0
+            },
+            "contact-form-7": {
+                "uses": 2,
+                "code": "plugin contact-form-7",
+                "closed_without_opening": 0
+            },
+            "embed": {
+                "uses": 1,
+                "code": "WordPress",
+                "closed_without_opening": 0
+            },
+            "gallery": {
+                "uses": 1,
+                "code": "WordPress",
+                "closed_without_opening": 0
+            },
+            "spall_phone": {
+                "uses": 1,
+                "code": "theme spall-2014",
+                "closed_without_opening": 0
+            },
+            "spall_qoute": {
+                "uses": 0,
+                "code": "nothing registers it",
+                "closed_without_opening": 1
+            },
+            "spall_quote": {
+                "uses": 3,
+                "code": "theme spall-2014",
+                "closed_without_opening": 0
+            }
+        },
+        "page_builder_widgets": {
+            "heading": 4,
+            "icon-box": 3,
+            "text-editor": 2,
+            "button": 2,
+            "accordion": 1,
+            "image": 1,
+            "testimonial": 1,
+            "shortcode": 1,
+            "html": 1
+        },
+        "addresses_that_embed": 1,
+        "tables": {
+            "simple": 1,
+            "merged_cells": 1
+        },
+        "breaks": {
+            "more": 1,
+            "next_page": 1
+        },
+        "links": {
+            "own file, http://spallravel.example": 15,
+            "own page, https://spallravel.example": 7,
+            "own file, https://spallravel.example": 6,
+            "own page, no address": 2,
+            "own page, http://spallravel.example": 1,
+            "own page, http://www.spallravel.example": 1,
+            "own file, no address": 1,
+            "own page, by number (http://spallravel.example)": 1,
+            "own page, http://staging.spallravel.example": 1,
+            "another site": 1
+        }
+    },
+    "custom_fields": {
+        "in_use": {
+            "office": {
+                "address": {
+                    "type": "group",
+                    "group": "Office details",
+                    "values": 0,
+                    "empty": 3
+                },
+                "address_city": {
+                    "type": "text",
+                    "group": "Office details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "address_country": {
+                    "type": "text",
+                    "group": "Office details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "address_postcode": {
+                    "type": "text",
+                    "group": "Office details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "address_street": {
+                    "type": "text",
+                    "group": "Office details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "is_head_office": {
+                    "type": "true_false",
+                    "group": "Office details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "phone": {
+                    "type": "text",
+                    "group": "Office details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "postal": {
+                    "type": "clone",
+                    "group": "Office details",
+                    "values": 0,
+                    "empty": 1
+                },
+                "postal_address": {
+                    "type": "group",
+                    "group": "Office details",
+                    "values": 0,
+                    "empty": 1
+                },
+                "postal_address_city": {
+                    "type": "text",
+                    "group": "Office details",
+                    "values": 1,
+                    "empty": 0
+                },
+                "postal_address_country": {
+                    "type": "text",
+                    "group": "Office details",
+                    "values": 1,
+                    "empty": 0
+                },
+                "postal_address_postcode": {
+                    "type": "text",
+                    "group": "Office details",
+                    "values": 1,
+                    "empty": 0
+                },
+                "postal_address_street": {
+                    "type": "text",
+                    "group": "Office details",
+                    "values": 1,
+                    "empty": 0
+                }
+            },
+            "options page": {
+                "options_enquiries_email": {
+                    "type": "email",
+                    "group": "Site settings",
+                    "values": 1,
+                    "empty": 0
+                },
+                "options_notice_on": {
+                    "type": "true_false",
+                    "group": "Site settings",
+                    "values": 1,
+                    "empty": 0
+                },
+                "options_notice_text": {
+                    "type": "text",
+                    "group": "Site settings",
+                    "values": 1,
+                    "empty": 0
+                },
+                "options_phone": {
+                    "type": "text",
+                    "group": "Site settings",
+                    "values": 1,
+                    "empty": 0
+                },
+                "options_social_links": {
+                    "type": "repeater",
+                    "group": "Site settings",
+                    "values": 1,
+                    "empty": 0
+                },
+                "options_social_links_*_label": {
+                    "type": "text",
+                    "group": "Site settings",
+                    "values": 2,
+                    "empty": 0
+                },
+                "options_social_links_*_url": {
+                    "type": "url",
+                    "group": "Site settings",
+                    "values": 2,
+                    "empty": 0
+                }
+            },
+            "project": {
+                "contract_value": {
+                    "type": "number",
+                    "group": "Project details",
+                    "values": 10,
+                    "empty": 1
+                },
+                "drawing": {
+                    "type": "file",
+                    "group": "Project details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "featured": {
+                    "type": "true_false",
+                    "group": "Project details",
+                    "values": 10,
+                    "empty": 0
+                },
+                "finished_on": {
+                    "type": "date_picker",
+                    "group": "Project details",
+                    "values": 5,
+                    "empty": 0
+                },
+                "hero_image": {
+                    "type": "image",
+                    "group": "Project details",
+                    "values": 7,
+                    "empty": 0
+                },
+                "milestones": {
+                    "type": "repeater",
+                    "group": "Project details",
+                    "values": 7,
+                    "empty": 0
+                },
+                "milestones_*_date": {
+                    "type": "date_picker",
+                    "group": "Project details",
+                    "values": 17,
+                    "empty": 0
+                },
+                "milestones_*_done": {
+                    "type": "true_false",
+                    "group": "Project details",
+                    "values": 17,
+                    "empty": 0
+                },
+                "milestones_*_title": {
+                    "type": "text",
+                    "group": "Project details",
+                    "values": 17,
+                    "empty": 0
+                },
+                "office": {
+                    "type": "post_object",
+                    "group": "Project details",
+                    "values": 11,
+                    "empty": 0
+                },
+                "phases": {
+                    "type": "repeater",
+                    "group": "Project details",
+                    "values": 1,
+                    "empty": 0
+                },
+                "phases_*_name": {
+                    "type": "text",
+                    "group": "Project details",
+                    "values": 2,
+                    "empty": 0
+                },
+                "phases_*_tasks": {
+                    "type": "repeater",
+                    "group": "Project details",
+                    "values": 2,
+                    "empty": 0
+                },
+                "phases_*_tasks_*_deliverables": {
+                    "type": "repeater",
+                    "group": "Project details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "phases_*_tasks_*_deliverables_*_file": {
+                    "type": "file",
+                    "group": "Project details",
+                    "values": 3,
+                    "empty": 1
+                },
+                "phases_*_tasks_*_deliverables_*_name": {
+                    "type": "text",
+                    "group": "Project details",
+                    "values": 4,
+                    "empty": 0
+                },
+                "phases_*_tasks_*_name": {
+                    "type": "text",
+                    "group": "Project details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "photos": {
+                    "type": "gallery",
+                    "group": "Project details",
+                    "values": 2,
+                    "empty": 0
+                },
+                "reference": {
+                    "type": "text",
+                    "group": "Project details",
+                    "values": 11,
+                    "empty": 0
+                },
+                "related_projects": {
+                    "type": "relationship",
+                    "group": "Project details",
+                    "values": 4,
+                    "empty": 0
+                },
+                "sections": {
+                    "type": "flexible_content",
+                    "group": "Project details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "sections_*_body": {
+                    "type": "wysiwyg",
+                    "group": "Project details",
+                    "values": 3,
+                    "empty": 0
+                },
+                "sections_*_who": {
+                    "type": "text",
+                    "group": "Project details",
+                    "values": 2,
+                    "empty": 0
+                },
+                "sections_*_words": {
+                    "type": "textarea",
+                    "group": "Project details",
+                    "values": 2,
+                    "empty": 0
+                },
+                "sections_*_photos": {
+                    "type": "gallery",
+                    "group": "Project details",
+                    "values": 1,
+                    "empty": 0
+                },
+                "sections_*_heading": {
+                    "type": "text",
+                    "group": "Project details",
+                    "values": 1,
+                    "empty": 0
+                },
+                "sections_*_link": {
+                    "type": "link",
+                    "group": "Project details",
+                    "values": 1,
+                    "empty": 0
+                },
+                "sections_*_text": {
+                    "type": "textarea",
+                    "group": "Project details",
+                    "values": 1,
+                    "empty": 0
+                },
+                "started_on": {
+                    "type": "date_picker",
+                    "group": "Project details",
+                    "values": 8,
+                    "empty": 0
+                },
+                "team": {
+                    "type": "relationship",
+                    "group": "Project details",
+                    "values": 10,
+                    "empty": 0
+                }
+            },
+            "team_member": {
+                "disciplines": {
+                    "type": "checkbox",
+                    "group": "Team member",
+                    "values": 4,
+                    "empty": 0
+                },
+                "job_title": {
+                    "type": "text",
+                    "group": "Team member",
+                    "values": 4,
+                    "empty": 0
+                },
+                "login": {
+                    "type": "user",
+                    "group": "Team member",
+                    "values": 3,
+                    "empty": 0
+                },
+                "years_experience": {
+                    "type": "number",
+                    "group": "Team member",
+                    "values": 4,
+                    "empty": 0
+                }
+            },
+            "term: sector": {
+                "color": {
+                    "type": "color_picker",
+                    "group": "Sector",
+                    "values": 3,
+                    "empty": 0
+                },
+                "icon": {
+                    "type": "image",
+                    "group": "Sector",
+                    "values": 3,
+                    "empty": 0
+                }
+            }
+        },
+        "values_with_no_field": {
+            "project": {
+                "old_budget": 9
+            }
+        },
+        "other_meta": {
+            "_additional_settings": 2,
+            "_elementor_data": 3,
+            "_elementor_data_last_editor": 3,
+            "_elementor_edit_mode": 4,
+            "_elementor_global_class_usage_indexed": 3,
+            "_elementor_global_class_usage_indexed_preview": 3,
+            "_elementor_page_assets": 3,
+            "_elementor_page_settings": 1,
+            "_elementor_template_type": 4,
+            "_elementor_version": 3,
+            "_fixture_key": 79,
+            "_form": 2,
+            "_hash": 2,
+            "_locale": 2,
+            "_mail": 2,
+            "_mail_2": 2,
+            "_messages": 2,
+            "_sections_layout_meta": 3,
+            "_thumbnail_id": 24,
+            "_wp_desired_post_slug": 1,
+            "_wp_old_slug": 1,
+            "_wp_page_template": 5,
+            "_wp_trash_meta_status": 1,
+            "_wp_trash_meta_time": 1,
+            "_yoast_wpseo_canonical": 1,
+            "_yoast_wpseo_focuskw": 1,
+            "_yoast_wpseo_meta-robots-noindex": 2,
+            "_yoast_wpseo_metadesc": 43,
+            "_yoast_wpseo_opengraph-image": 1,
+            "_yoast_wpseo_opengraph-image-id": 1,
+            "_yoast_wpseo_opengraph-title": 1,
+            "_yoast_wpseo_primary_category": 1,
+            "_yoast_wpseo_title": 11,
+            "spall_sidebar_link": 1
+        }
+    },
+    "terms": {
+        "category": {
+            "terms": 8,
+            "levels": 2,
+            "unused": 0,
+            "registered": true,
+            "nearly_the_same": []
+        },
+        "nav_menu": {
+            "terms": 2,
+            "levels": 1,
+            "unused": 0,
+            "registered": true,
+            "nearly_the_same": []
+        },
+        "post_format": {
+            "terms": 3,
+            "levels": 1,
+            "unused": 0,
+            "registered": true,
+            "nearly_the_same": []
+        },
+        "post_tag": {
+            "terms": 15,
+            "levels": 1,
+            "unused": 2,
+            "registered": true,
+            "nearly_the_same": [
+                [
+                    "Drainage",
+                    "drainage "
+                ],
+                [
+                    "Culverts",
+                    "Culvert"
+                ]
+            ]
+        },
+        "project_stage": {
+            "terms": 3,
+            "levels": 1,
+            "unused": 0,
+            "registered": true,
+            "nearly_the_same": []
+        },
+        "sector": {
+            "terms": 6,
+            "levels": 3,
+            "unused": 0,
+            "registered": true,
+            "nearly_the_same": []
+        }
+    },
+    "media": {
+        "files": 38,
+        "original_bytes": 9142543,
+        "types": {
+            "image/jpeg": 18,
+            "image/png": 11,
+            "application/pdf": 5,
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document": 2,
+            "application/zip": 2
+        },
+        "types_coho_does_not_store": [
+            1022,
+            1023,
+            1024,
+            1025
+        ],
+        "missing_from_disk": [
+            150
+        ],
+        "on_a_page_that_is_not_public": [
+            1027
+        ],
+        "same_file_name": {
+            "site-plan.pdf": [
+                1020,
+                1021
+            ]
+        },
+        "images_with_no_alt_text": 5
+    },
+    "names": {
+        "same_title": {
+            "post": {
+                "Office news": [
+                    1002,
+                    1003,
+                    6011
+                ]
+            }
+        },
+        "no_title": [
+            112
+        ],
+        "entities_in_title": [
+            101,
+            113
+        ],
+        "same_slug": {
+            "retaining-walls": [
+                "post 113",
+                "page 2028",
+                "post_tag 17"
+            ],
+            "traffic": [
+                "page 2021",
+                "category 4",
+                "post_tag 11"
+            ],
+            "drainage": [
+                "page 2022",
+                "category 7",
+                "post_tag 9"
+            ],
+            "structures": [
+                "page 2023",
+                "category 8",
+                "sector 27"
+            ],
+            "culverts": [
+                "page 2026",
+                "post_tag 12",
+                "sector 26"
+            ],
+            "junctions": [
+                "category 5",
+                "sector 23"
+            ],
+            "roundabouts": [
+                "sector 24",
+                "post_tag 32"
+            ]
+        },
+        "slugs_to_rebuild": [
+            110
+        ],
+        "no_gmt_date": [
+            6010,
+            6011,
+            6012,
+            6013
+        ]
+    },
+    "structure": {
+        "menus": {
+            "Footer": {
+                "items": 6,
+                "links_to": {
+                    "post_type": 5,
+                    "custom": 1
+                },
+                "links_to_something_not_public": [
+                    1013,
+                    4030
+                ]
+            },
+            "Main": {
+                "items": 11,
+                "links_to": {
+                    "custom": 1,
+                    "post_type": 8,
+                    "post_type_archive": 1,
+                    "taxonomy": 1
+                },
+                "links_to_something_not_public": []
+            }
+        },
+        "widgets": {
+            "wp_inactive_widgets": 0,
+            "footer": 3
+        },
+        "levels_of_pages": 3,
+        "old_addresses": 2,
+        "redirects": {
+            "rules": 25,
+            "by_pattern": 1,
+            "chains": [
+                "/surveys"
+            ],
+            "loops": [
+                "/visit",
+                "/visitors"
+            ]
+        }
+    },
+    "seo": {
+        "settings": {
+            "canonical": 1,
+            "focuskw": 1,
+            "meta-robots-noindex": 2,
+            "metadesc": 43,
+            "opengraph-image": 1,
+            "opengraph-image-id": 1,
+            "opengraph-title": 1,
+            "primary_category": 1,
+            "title": 11
+        },
+        "titles_over_60": 2,
+        "descriptions_over_160": 3,
+        "titles_with_a_template": 4
+    },
+    "people_and_comments": {
+        "logins": {
+            "administrator": 1,
+            "editor": 2,
+            "author": 2
+        },
+        "logins_that_wrote_something": 5,
+        "most_by_one_login": 47,
+        "comments": {
+            "waiting": 1,
+            "replies": 4,
+            "approved": 43,
+            "spam": 16
+        }
+    },
+    "damage": {
+        "serialized_values_that_do_not_open": [
+            "options spall_theme_options",
+            "postmeta spall_sidebar_link"
+        ],
+        "garbled_characters": [
+            111
+        ]
+    },
+    "other_tables": {
+        "wp_redirection_groups": 2,
+        "wp_redirection_items": 25,
+        "wp_yoast_migrations": 27
+    }
+}

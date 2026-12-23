@@ -1,0 +1,34 @@
+/*
+Theme Name: Spall 2014
+Description: The firm's own theme. It registers post types and shortcodes, which is where a theme should not keep them.
+Author: Spall & Ravel Associates
+Version: 4.2
+License: Apache-2.0
+Text Domain: spall-2014
+*/
+
+:root { --ink: #22303c; --line: #cdd5db; --accent: #b4532a; --paper: #fbfaf7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 Georgia, serif; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+.notice { background: var(--accent); color: #fff; padding: 8px 0; font-size: 15px; }
+.masthead { border-bottom: 1px solid var(--line); padding: 24px 0 12px; }
+.masthead a.name { font-size: 26px; color: var(--ink); text-decoration: none; }
+.menu, .menu ul { list-style: none; margin: 0; padding: 0; }
+.masthead .menu { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; }
+.masthead .menu li { position: relative; }
+.masthead .sub-menu { display: none; position: absolute; z-index: 2; background: #fff; border: 1px solid var(--line); padding: 8px 14px; min-width: 210px; }
+.masthead li:hover > .sub-menu, .masthead li:focus-within > .sub-menu { display: block; }
+main { padding: 28px 0 48px; }
+.meta { color: #5d6b76; font-size: 15px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+blockquote, .spall-quote { margin: 24px 0; padding: 4px 20px; border-left: 4px solid var(--accent); font-style: italic; }
+.wp-caption { max-width: 100%; }
+.wp-caption-text { font-size: 14px; color: #5d6b76; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.gallery-item { margin: 0; }
+.cta { background: #e9eef1; padding: 20px 24px; margin: 24px 0; }
+.site-foot { border-top: 1px solid var(--line); padding: 24px 0 48px; font-size: 15px; }

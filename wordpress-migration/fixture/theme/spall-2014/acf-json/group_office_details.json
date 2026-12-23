@@ -1,0 +1,24 @@
+{
+  "key": "group_office_details",
+  "title": "Office details",
+  "fields": [
+    {
+      "key": "field_of_address", "name": "address", "label": "Address", "type": "group",
+      "sub_fields": [
+        { "key": "field_of_street", "name": "street", "label": "Street", "type": "text" },
+        { "key": "field_of_city", "name": "city", "label": "City", "type": "text" },
+        { "key": "field_of_postcode", "name": "postcode", "label": "Postcode", "type": "text" },
+        { "key": "field_of_country", "name": "country", "label": "Country", "type": "text" }
+      ]
+    },
+    {
+      "key": "field_of_postal", "name": "postal", "label": "Postal address, if different", "type": "clone",
+      "clone": ["field_of_address"], "display": "seamless", "prefix_name": 1
+    },
+    { "key": "field_of_phone", "name": "phone", "label": "Phone", "type": "text" },
+    { "key": "field_of_head", "name": "is_head_office", "label": "Head office", "type": "true_false" }
+  ],
+  "location": [[{ "param": "post_type", "operator": "==", "value": "office" }]],
+  "active": true,
+  "modified": 1680004800
+}

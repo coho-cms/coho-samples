@@ -1,0 +1,637 @@
+# Why everything on the site is there, and what a migration should do with it.
+#
+# One record per item, by the key the seeder writes to WordPress as _fixture_key. A record
+# may stand for several with one story, listed under `keys`. The post type, status, date, and
+# title are not repeated here: they come from the site, and `make content` puts the two
+# together in CONTENT.md.
+#
+# A trap is something a migration can get wrong. `expect` is how it should end:
+#
+#   converted   carried over, with nothing lost
+#   adapted     carried over, with a change we can name
+#   reported    needs a person
+#   excluded    left out on purpose, by a rule
+
+# Holds for every record that does not say otherwise.
+provenance: { text: written for this sample, drafted by an AI tool and edited, license: Apache-2.0 }
+
+records:
+  # PEOPLE
+
+  - key: user-dev
+    patterns: [USER-01]
+    story: Dev Lindqvist, the office manager. The first login, made with the site, and used by anybody who forgot their own.
+    why: An account called admin that owns half the pages, and wrote few of them.
+    traps: [{ id: admin-is-not-an-author, where: post_author, expect: adapted }]
+    articles: [wp-taxonomies]
+  - key: user-marguerite
+    patterns: [USER-01]
+    story: Marguerite Spall, co-founder. Retired in 2020.
+    why: Wrote most of 2014 and has no team page, so an author has nothing to match.
+    traps: [{ id: author-with-no-profile, where: post_author, expect: adapted }]
+    articles: [wp-taxonomies]
+  - key: user-priya
+    patterns: [USER-01]
+    story: Priya Shah, as in the blog samples.
+    why: A login and a team page that agree.
+  - key: user-tom
+    patterns: [USER-01]
+    story: Tom Okafor, who typed his own display name in a hurry.
+    why: The login says "Tom O." and the team page says "Tom Okafor". Matching on the name fails; the login field on the team page does not.
+    traps: [{ id: two-names-one-person, where: display_name, expect: converted }]
+    articles: [wp-taxonomies]
+  - key: user-anja
+    patterns: [USER-01]
+    story: Anja Vogt, who opened the Leipzig office in 2024.
+    why: The German-only author, once there is German.
+
+  # 2014
+
+  - key: post-hello
+    patterns: [BODY-01, URL-02, DATA-02]
+    story: The first post, written the morning the site went up.
+    why: The plainest classic body there is, and the firm's name with an entity in it.
+    traps: [{ id: entity-in-title, where: title, expect: converted }]
+    articles: [wp-bodies]
+  - key: post-ten-years
+    patterns: [BODY-03, MEDIA-01, MEDIA-03, STATE-03, URL-03]
+    story: A list of ten junctions that did not work. Somebody opened it in the new editor in 2020 to add the ending.
+    why: Classic text and blocks in one body. Each half converts by its own rule.
+    traps:
+      - { id: unnamed-block, where: body, expect: converted }
+      - { id: filename-as-alt-text, where: the image, expect: reported }
+      - { id: moved-once, where: _wp_old_slug, expect: adapted }
+    articles: [wp-bodies, wp-media, wp-urls]
+  - key: post-counting-cars
+    patterns: [BODY-01, BODY-04, BODY-09, MEDIA-03]
+    story: Priya's first post, on why somebody still sits by the road with a clipboard.
+    why: A caption with markup in it, and a more tag where an excerpt should be.
+    traps: [{ id: more-becomes-summary, where: "<!--more-->", expect: adapted }]
+    articles: [wp-bodies]
+  - key: post-lock-visit
+    patterns: [BODY-04, TYPE-03]
+    story: A day out that nobody billed for.
+    why: The gallery shortcode, which holds numbers and no addresses.
+    articles: [wp-bodies]
+  - key: post-signal-video
+    patterns: [BODY-04, TYPE-03]
+    story: What the office watched at lunch. Both films are the players' own demonstration videos.
+    why: One film in a shortcode, and one as an address alone on a line, which is only a film because WordPress says so.
+    traps: [{ id: bare-address, where: body, expect: converted }]
+    articles: [wp-bodies]
+  - key: post-clay-pipe
+    patterns: [BODY-05, URL-02, SEO-02]
+    story: A defense of clay, with Ravel's one recorded opinion.
+    why: The theme's quotation shortcode, used properly, and a link to the www address.
+    articles: [wp-bodies, wp-urls]
+  - key: post-frost-heave
+    patterns: [BODY-05, BODY-09, SEO-01]
+    story: Marguerite explains ice lenses, over two pages.
+    why: A page break, which Coho has no use for, and a description well over 160 characters.
+    traps:
+      - { id: page-break, where: "<!--nextpage-->", expect: adapted }
+      - { id: long-description, where: _yoast_wpseo_metadesc, expect: reported }
+    articles: [wp-bodies, wp-urls]
+  - key: post-gully-pot
+    patterns: [BODY-05, MEDIA-01]
+    story: Nobody has noticed that the quotation has never worked.
+    why: The closing tag is spelled wrong, so readers have seen the brackets for twelve years.
+    traps: [{ id: mistyped-shortcode, where: "[/spall_qoute]", expect: reported }]
+    articles: [wp-bodies, wp-audit]
+  - key: post-clocks
+    patterns: [STATE-04]
+    story: Priya, at a junction, at half past one in the morning, twice.
+    why: The local time happened twice that night. Only the GMT date says which.
+    traps: [{ id: hour-that-happened-twice, where: post_date, expect: converted }]
+    articles: [wp-not-content]
+  - key: post-osaka
+    patterns: [DATA-02]
+    story: Marguerite's holiday.
+    why: A Japanese slug, which WordPress stores percent-encoded and Coho does not take.
+    traps: [{ id: slug-to-rebuild, where: post_name, expect: adapted }]
+    articles: [wp-audit, wp-urls]
+  - key: post-council-said
+    patterns: [DATA-02, MEDIA-05]
+    story: The wall that was nobody's. The site changed hosts in 2016, and the quotation marks did not survive.
+    why: Text saved in one encoding and read in another, and a picture that is gone from the disk.
+    traps:
+      - { id: garbled-quotation-marks, where: body, expect: adapted }
+      - { id: lost-picture, where: the image, expect: reported }
+    articles: [wp-audit, wp-media]
+  - key: post-aside
+    patterns: [TYPE-03]
+    story: One line, about a survey nail.
+    why: A post with no title. Coho needs a name for every entry.
+    traps: [{ id: no-title, where: title, expect: adapted }]
+    articles: [wp-audit]
+  - key: post-retaining-walls
+    patterns: [URL-02, TAX-01, DATA-02]
+    story: In defense of walls.
+    why: Links by number and to the staging site, six tags where the samples allow five, and a slug that a page and a tag have too.
+    traps:
+      - { id: link-by-number, where: "?p=106", expect: converted }
+      - { id: link-to-staging, where: body, expect: converted }
+      - { id: six-tags, where: tags, expect: reported }
+      - { id: slug-taken, where: retaining-walls, expect: adapted }
+    articles: [wp-urls, wp-taxonomies]
+  - key: page-about
+    patterns: [BODY-01, DATA-01]
+    story: Half of it is from 2014, and somebody changed "two people" to "twelve".
+    why: A sidebar link in a serialized value that no longer opens.
+    traps: [{ id: broken-lengths, where: spall_sidebar_link, expect: reported }]
+    articles: [wp-audit]
+  - key: page-history
+    patterns: [TYPE-02]
+    story: A room over a bakery.
+    why: A page under a page.
+
+  - keys: [img-junction-sketch]
+    patterns: [MEDIA-01, MEDIA-03]
+    story: Straight from the camera, with the camera's name for it.
+    why: The alt text on the file is a file name, and the alt text in the post is a description.
+    traps: [{ id: camera-name-as-alt-text, where: alt, expect: reported }]
+    articles: [wp-media]
+  - keys: [img-tally-sheet, img-lock-gates, img-clay-pipe, img-gully-pot, img-footbridge]
+    patterns: [MEDIA-01]
+    story: Marguerite's scans of the office sketchbook.
+    why: Ordinary pictures, each with the sizes WordPress made from it.
+  - keys: [img-dam, img-canal-lock]
+    patterns: [MEDIA-01, BODY-04]
+    story: Large drawings, uploaded as they came.
+    why: Over a megabyte each, and used in a gallery.
+    provenance: { media: sample-assets/gallery, license: Apache-2.0 }
+  - keys: [img-frost-heave]
+    patterns: [MEDIA-03]
+    story: Uploaded in a hurry.
+    why: No alt text anywhere.
+    traps: [{ id: no-alt-text, where: alt, expect: reported }]
+  - keys: [img-retaining-wall]
+    patterns: [MEDIA-01]
+    story: The wall, in section.
+    why: It asked for the slug retaining-walls, and WordPress gave the slug to the post.
+  - keys: [img-lost]
+    patterns: [MEDIA-05]
+    story: The photograph that proved there was a wall.
+    why: In the library, and not on the disk.
+    traps: [{ id: file-not-on-disk, where: the file, expect: reported }]
+    articles: [wp-media]
+
+  # 2017
+
+  - key: post-pipe-capacity
+    patterns: [BODY-08]
+    story: The table from the office wall, pasted out of Word.
+    why: Merged cells and Word's styles. Markdown has no merged cells.
+    traps: [{ id: merged-cells, where: the table, expect: adapted }]
+    articles: [wp-bodies]
+  - keys: [post-office-news-spring, post-office-news-autumn]
+    patterns: [MEDIA-04, TAX-01]
+    story: Two posts, six months apart, with one title between them.
+    why: Coho keeps names unique within a type, so both cannot be called "Office news".
+    traps: [{ id: title-used-twice, where: title, expect: adapted }]
+    articles: [wp-audit]
+  - key: post-mill-lane
+    patterns: [MEDIA-02, MEDIA-04]
+    story: Dev files the drawings on the blog.
+    why: Links to both of the files called site-plan.pdf, and to a zip.
+    articles: [wp-media]
+  - key: post-photo-elsewhere
+    patterns: [MEDIA-05]
+    story: Fog.
+    why: The picture belongs to another site, and could go at any time.
+    traps: [{ id: borrowed-picture, where: the image, expect: reported }]
+    articles: [wp-media]
+  - key: post-long-title
+    patterns: [TAX-01]
+    story: Dev puts the whole message in the title, so that it is read.
+    why: The samples allow a title 140 characters. This one is longer.
+    traps: [{ id: title-too-long, where: title, expect: reported }]
+    articles: [wp-audit]
+  - key: page-downloads
+    patterns: [MEDIA-04, TYPE-03]
+    story: The firm's filing cabinet.
+    why: Two Word documents and a zip, which Coho does not store, on a page with a template of its own.
+    traps: [{ id: files-with-no-home, where: body, expect: reported }]
+    articles: [wp-media]
+  - key: page-careers
+    patterns: [URL-02]
+    story: About one person a year.
+    why: A link that is already a path from the root, and needs nothing.
+  - key: page-tender-notes
+    patterns: [STATE-02]
+    story: What the firm would settle for.
+    why: Private. It must not reach Coho, and neither must the file on it.
+    traps: [{ id: private-page, where: the page, expect: reported }]
+    articles: [wp-not-content]
+  - key: page-client-area
+    patterns: [STATE-02]
+    story: One password, given to every client since 2017.
+    why: Its status is publish, so a query for published pages finds it.
+    traps: [{ id: password-page-looks-public, where: post_status, expect: reported }]
+    articles: [wp-not-content]
+  - keys: [pdf-site-plan-march, pdf-site-plan-september]
+    patterns: [MEDIA-02]
+    story: Two drawings, both saved as site-plan.pdf.
+    why: The folder is all that tells them apart.
+    traps: [{ id: one-name-two-files, where: the file name, expect: adapted }]
+    articles: [wp-media]
+  - keys: [doc-fee-proposal, doc-site-induction, zip-drawing-pack, zip-survey-data]
+    patterns: [MEDIA-04]
+    story: The office's own files.
+    why: Coho takes images, PDFs, audio, and video.
+    traps: [{ id: type-not-stored, where: the file, expect: reported }]
+    articles: [wp-media]
+  - key: pdf-capability
+    patterns: [MEDIA-01]
+    story: One page, which is about right.
+    why: A PDF with nothing wrong with it.
+  - key: pdf-tender-notes
+    patterns: [MEDIA-05]
+    story: Attached to the private page, by somebody who took "private" to cover it.
+    why: The page is private and the file is not. Anybody with the address can read it today.
+    traps: [{ id: private-file, where: the file, expect: excluded }]
+    articles: [wp-media, wp-not-content]
+  - key: img-head-office
+    patterns: [MEDIA-03]
+    story: IMG_2207.
+    why: A title from the camera, and no alt text.
+
+  # 2019
+
+  - key: block-safety-notice
+    patterns: [BODY-06, BODY-05]
+    story: Written once, after somebody turned up to site in sandals.
+    why: Twelve pages show it. It has a shortcode inside it too, for the phone number.
+    traps: [{ id: shortcode-in-a-reused-block, where: "[spall_phone]", expect: adapted }]
+    articles: [wp-bodies]
+  - key: form-contact
+    patterns: [APP-02]
+    story: Which road, and what is it doing.
+    why: A form is a post, and two pages name it by number.
+    traps: [{ id: form, where: the form, expect: excluded }]
+    articles: [wp-not-content]
+  - key: page-home
+    patterns: [BODY-07, ACF-08, BODY-02]
+    story: Rebuilt in 2019, with a call to action added by the developer in 2023.
+    why: Two lists that build themselves, one of them by a category's number, and a block with custom fields inside.
+    traps:
+      - { id: list-is-settings, where: "wp:latest-posts", expect: converted }
+      - { id: category-by-number, where: "wp:query", expect: converted }
+    articles: [wp-bodies, wp-custom-fields]
+  - key: page-notes
+    patterns: [BODY-07]
+    story: The posts page.
+    why: It has a body, and WordPress has never shown it.
+    traps: [{ id: body-nobody-sees, where: body, expect: excluded }]
+    articles: [wp-audit]
+  - keys: [page-services, page-traffic, page-structures, page-junction-design, page-signal-timing, page-culverts, page-sustainable-drainage, page-retaining-walls]
+    patterns: [TYPE-02, BODY-06, URL-01]
+    story: The services pages, three levels of them, rewritten in one week in February.
+    why: The tree is in the addresses. Every page ends with the safety notice, and several share a slug with a category, a tag, or a sector.
+    traps: [{ id: slug-in-use-elsewhere, where: post_name, expect: adapted }]
+    articles: [wp-urls]
+  - key: page-drainage
+    patterns: [TYPE-02, BODY-06, SEO-01, MEDIA-03]
+    story: The page the agency wrote a title for.
+    why: A search description over 160 characters.
+    traps: [{ id: description-too-long, where: _yoast_wpseo_metadesc, expect: reported }]
+    articles: [wp-urls]
+  - keys: [page-site-visits, page-working-with-us]
+    patterns: [BODY-06]
+    story: What clients ask on the phone, written down.
+    why: Two more places for the safety notice.
+  - key: page-contact
+    patterns: [APP-02, BODY-06]
+    story: A person reads it.
+    why: A form in a shortcode, in a block.
+    traps: [{ id: form-shortcode, where: "[contact-form-7]", expect: reported }]
+    articles: [wp-not-content]
+  - key: post-new-editor
+    patterns: [BODY-02]
+    story: Dev, on the first morning of the block editor.
+    why: Two paragraphs, and nothing else. The easy case.
+  - key: post-from-above
+    patterns: [BODY-02, MEDIA-01]
+    story: Priya finds the gallery block.
+    why: A gallery of image blocks, which is not how the shortcode kept it.
+    articles: [wp-bodies]
+  - key: post-film-again
+    patterns: [BODY-04, URL-02]
+    story: The same film, five years later.
+    why: The same address as the 2014 post, as a block.
+  - key: post-hiring
+    patterns: [TYPE-03, BODY-02]
+    story: Stuck to the top of the blog in 2019. The post was filled in 2019.
+    why: Sticky, and a button that has to become a link or a component.
+  - key: post-cabinet
+    patterns: [BODY-02, BODY-08]
+    story: What is in the gray cabinet.
+    why: A pull quote, and a table simple enough for Markdown.
+    articles: [wp-bodies]
+  - key: post-van
+    patterns: [BODY-02, STATE-03]
+    story: Tom, on the van.
+    why: A picture beside text, and a block of raw HTML.
+    traps: [{ id: raw-html, where: "wp:html", expect: adapted }]
+    articles: [wp-bodies]
+  - keys: [img-interchange, img-river-town, img-treatment-plant]
+    patterns: [MEDIA-01]
+    story: Three large drawings.
+    why: Used at full size in one place, and at a made size in another.
+    provenance: { media: sample-assets/gallery, license: Apache-2.0 }
+  - keys: [img-signal-cabinet, img-survey-van, img-outfall]
+    patterns: [MEDIA-01, ACF-04]
+    story: From the office sketchbook.
+    why: Used in a body, as a featured image, and in a custom field.
+
+  # 2021
+
+  - key: page-campaign-flooding
+    patterns: [BODY-10, SEO-03]
+    story: The agency's first page, and the only one anybody remembers.
+    why: A hero, three boxes, and a list of questions, all in JSON.
+    traps: [{ id: body-is-a-copy, where: post_content, expect: adapted }]
+    articles: [wp-page-builders]
+  - key: page-campaign-junctions
+    patterns: [BODY-10]
+    story: Fix the junction, not the drivers.
+    why: Two columns and a testimonial.
+    articles: [wp-page-builders]
+  - key: page-campaign-brochure
+    patterns: [BODY-10, APP-02, SEO-03]
+    story: Offer ends when the firm runs out of brochures. It has not.
+    why: A form's shortcode inside a widget, and raw HTML with its own colors.
+    traps: [{ id: shortcode-in-a-widget, where: _elementor_data, expect: reported }]
+    articles: [wp-page-builders, wp-not-content]
+  - key: post-seven-reasons
+    patterns: [SEO-01, SEO-03]
+    story: The agency wrote seven reasons. The firm published one.
+    why: A search title of 83 characters, and a canonical address that is another page.
+    traps: [{ id: title-over-60, where: _yoast_wpseo_title, expect: reported }]
+    articles: [wp-urls]
+  - key: img-campaign-hero
+    patterns: [MEDIA-01, ACF-04]
+    story: hero-final-v3-USE-THIS-ONE.
+    why: Used by Elementor, by Yoast, as a featured image, and in a project's gallery.
+    provenance: { media: sample-assets/ditch.png, license: Apache-2.0 }
+
+  # 2023
+
+  - key: project-elm-street-culvert
+    patterns: [TYPE-01, ACF-01, ACF-02, ACF-03, ACF-04, ACF-05, ACF-09, ACF-10, STATE-03]
+    story: The culvert found under Elm Street became a project of its own. Entered by the developer who built the portfolio, to try every field.
+    why: Every kind of custom field on one post. If only one item is migrated by hand, make it this one.
+    traps:
+      - { id: relationship-to-the-trash, where: "related_projects[1]", expect: reported }
+      - { id: layout-meta-is-not-a-field, where: _sections_layout_meta, expect: excluded }
+      - { id: abandoned-value, where: old_budget, expect: excluded }
+      - { id: zip-in-a-file-field, where: phases_0_tasks_0_deliverables_0_file, expect: reported }
+    articles: [wp-custom-fields, wp-verify]
+  - key: project-weir-street-roundabout
+    patterns: [ACF-01, ACF-02, ACF-03, ACF-05, ACF-09]
+    story: A crossroads that wanted to be a roundabout.
+    why: Four related projects where the samples allow three, a value with cents, and a file that is also in the samples.
+    traps: [{ id: four-related, where: related_projects, expect: reported }]
+    articles: [wp-custom-fields]
+  - key: project-mill-lane-car-park
+    patterns: [ACF-01, ACF-09]
+    story: Done at cost, for a neighbor.
+    why: Its contract value is "0", which is a value.
+    traps: [{ id: zero-is-not-empty, where: contract_value, expect: converted }]
+    articles: [wp-custom-fields]
+  - key: project-canal-footbridge
+    patterns: [ACF-01, ACF-09]
+    story: Not started.
+    why: Its contract value is empty, which is not zero, and it has no dates.
+    traps: [{ id: empty-is-not-zero, where: contract_value, expect: converted }]
+    articles: [wp-custom-fields]
+  - keys: [project-harrow-road-signals, project-river-road-outfall, project-chapel-hill-wall, project-school-crossing, project-bakery-drain]
+    patterns: [TYPE-01, ACF-02, ACF-09, TAX-03]
+    story: The rest of the portfolio, entered in one spring.
+    why: Ordinary projects, each with most of the fields and one that was abandoned.
+  - key: project-county-gullies
+    patterns: [TYPE-01, ACF-02]
+    story: They are still counting.
+    why: The only project with nothing abandoned on it, since it came after the field went.
+  - key: project-station-square
+    patterns: [STATE-03, ACF-03]
+    story: The one they did not win.
+    why: In the trash, and still named by another project and by the footer menu.
+    traps: [{ id: in-the-trash, where: the project, expect: excluded }]
+    articles: [wp-custom-fields, wp-not-content]
+  - keys: [team-priya-shah, team-ines-moreau]
+    patterns: [TYPE-01, ACF-01, USER-01]
+    story: Priya has a login. Inès does not, and has never needed one.
+    why: A team member may have no login, as an author may have no team page.
+  - key: team-tom-okafor
+    patterns: [USER-01, ACF-01]
+    story: Tom, with his whole name.
+    why: The other half of "Tom O.".
+    articles: [wp-taxonomies]
+  - key: office-head
+    patterns: [ACF-06]
+    story: The bell sticks.
+    why: An address as a group of fields.
+    articles: [wp-custom-fields]
+  - key: office-yard
+    patterns: [ACF-06]
+    story: Where the van lives.
+    why: A second address, made by cloning the first field. Its partner rows name the first field, not the clone.
+    traps: [{ id: clone-has-the-first-key, where: _postal_address_city, expect: converted }]
+    articles: [wp-custom-fields]
+  - keys: [img-priya, img-tom, img-ines, img-anja, img-leipzig-office]
+    patterns: [MEDIA-01]
+    story: Portraits, of a sort, and an office.
+    why: One featured image each.
+  - key: img-culvert
+    patterns: [MEDIA-01, ACF-04]
+    story: The culvert, as the blog samples show it.
+    why: The same file the samples upload, so the two can be compared.
+    provenance: { media: sample-assets/culvert.png, license: Apache-2.0 }
+  - keys: [img-roundabout, pdf-roundabout]
+    patterns: [MEDIA-01, ACF-04]
+    story: The roundabout, and how it works.
+    why: Also in the blog samples.
+    provenance: { media: sample-assets, license: Apache-2.0 }
+  - keys: [icon-traffic, icon-drainage, icon-structures]
+    patterns: [TAX-04]
+    story: One for each kind of work.
+    why: Used only from a term's custom field, so a search of the posts finds no use for them.
+    traps: [{ id: looks-unused, where: the file, expect: converted }]
+    articles: [wp-media]
+
+  # 2024
+
+  - key: team-anja-vogt
+    patterns: [TYPE-01, USER-01]
+    story: Two desks and a theodolite.
+    why: A team member who writes under her own login.
+  - key: office-leipzig
+    patterns: [ACF-06]
+    story: The elevator is under review.
+    why: An address with a letter that is not in English.
+  - key: post-leipzig-opens
+    patterns: [URL-02, BODY-02]
+    story: The drains are excellent.
+    why: Links to a custom post type's own address.
+
+  # 2026
+
+  - key: post-elm-street
+    patterns: [BODY-02, STATE-03, SEO-01]
+    story: Tom's account of the survey, and the post every blog sample loads.
+    why: Migrating it must give the same title, summary, body, and date as the entry the samples write by hand. Its autosave holds a note that must never be published.
+    traps: [{ id: note-in-an-autosave, where: the autosave, expect: excluded }]
+    articles: [wp-bodies, wp-verify]
+    provenance: { text: php/cli-laravel-blog/entries/blog-posts/elm-street-drainage.json, license: Apache-2.0 }
+  - key: post-roundabout
+    patterns: [BODY-02, SEO-01]
+    story: Priya's, and the samples' other post.
+    why: The second post to compare with the samples.
+    articles: [wp-verify]
+    provenance: { text: php/cli-laravel-blog/entries/blog-posts/roundabout-second-opinion.json, license: Apache-2.0 }
+  - key: post-civil-works
+    patterns: [BODY-02, SEO-01]
+    story: Five drawings, in words.
+    why: The third. In the samples it is a kind of post of its own.
+    articles: [wp-verify]
+    provenance: { text: php/cli-laravel-blog/entries/photo-galleries/civil-works-from-above.json, license: Apache-2.0 }
+  - keys: [draft-gullies, draft-untitled]
+    patterns: [STATE-01, STATE-04]
+    story: Started, and left.
+    why: No slug and no GMT date. One of them is a third "Office news".
+    traps: [{ id: draft-has-no-date, where: post_date_gmt, expect: adapted }]
+    articles: [wp-not-content]
+  - keys: [pending-wall, pending-page-team]
+    patterns: [STATE-01]
+    story: Waiting for Tom.
+    why: Finished, and not approved.
+  - keys: [future-winter, future-notice]
+    patterns: [STATE-01]
+    story: Written ahead, for once.
+    why: Scheduled for 2030, so they are always still to come. Coho does not schedule; a branch waits.
+    traps: [{ id: scheduled, where: post_status, expect: adapted }]
+    articles: [wp-not-content]
+
+  # TERMS
+
+  - keys: [cat-uncategorized]
+    patterns: [TAX-01]
+    story: Where a post goes when nobody chooses.
+    why: A category that means nothing, with real posts in it.
+    traps: [{ id: category-that-means-nothing, where: the term, expect: excluded }]
+    articles: [wp-taxonomies]
+  - keys: [cat-field-notes, cat-news, cat-traffic, cat-drainage, cat-structures]
+    patterns: [TAX-01]
+    story: The founders' categories, used as the menu for the first few years.
+    why: Several have the slug of a page or a tag. One has an entity in its name.
+    articles: [wp-taxonomies]
+  - keys: [cat-junctions, cat-signals]
+    patterns: [TAX-02]
+    story: Priya asked for them.
+    why: Categories under a category.
+  - keys: [tag-drainage, tag-drainage-again]
+    patterns: [TAX-01]
+    story: One of these came from an import in 2016, with a space on the end.
+    why: One idea and two tags. They should become one, and the posts of both should point at it.
+    traps: [{ id: nearly-the-same, where: name, expect: adapted }]
+    articles: [wp-taxonomies, wp-audit]
+  - keys: [tag-culverts, tag-culvert]
+    patterns: [TAX-01]
+    story: Tom adds the s. Dev does not.
+    why: Are these one tag? A program cannot say.
+    traps: [{ id: perhaps-the-same, where: name, expect: reported }]
+    articles: [wp-taxonomies]
+  - keys: [tag-traffic, tag-surveys, tag-winter, tag-history, tag-retaining-walls, tag-office, tag-forms, tag-hiring, tag-project-notes, tag-roundabouts]
+    patterns: [TAX-01]
+    story: The rest of the tags.
+    why: Traffic, Drainage, and Project notes are the blog samples' own three.
+  - key: tag-safety
+    patterns: [TAX-01]
+    story: Made with the safety notice, and never used.
+    why: A tag on nothing.
+    traps: [{ id: tag-on-nothing, where: the term, expect: excluded }]
+  - keys: [sector-transport, sector-water, sector-structures]
+    patterns: [TAX-04, TAX-02]
+    story: The developer's three sectors, with a color and an icon each.
+    why: Custom fields on a term.
+    articles: [wp-taxonomies]
+  - keys: [sector-junctions, sector-roundabouts, sector-culverts]
+    patterns: [TAX-02]
+    story: And what is under them.
+    why: The third level, and three more slugs that are taken.
+  - keys: [stage-planned, stage-active, stage-complete]
+    patterns: [TAX-03]
+    story: Three words, which somebody made a taxonomy.
+    why: A fixed list with one answer is a choice, not a set of entries.
+    traps: [{ id: status-as-terms, where: the taxonomy, expect: adapted }]
+    articles: [wp-taxonomies]
+
+  # MENUS AND COMMENTS
+
+  - keys: [menu-main, nav-main-home, nav-main-about, nav-main-history, nav-main-services, nav-main-traffic, nav-main-drainage, nav-main-structures, nav-main-projects, nav-main-notes, nav-main-news, nav-main-contact]
+    patterns: [NAV-01]
+    story: The menu, last changed when the portfolio went in.
+    why: Items that link to a page, a category, a list of projects, and a plain address, two levels deep. Some have a label of their own.
+    articles: [wp-urls]
+  - keys: [menu-footer, nav-footer-downloads, nav-footer-careers, nav-footer-visits]
+    patterns: [NAV-01]
+    story: Whatever did not fit at the top.
+    why: The second menu.
+  - key: nav-footer-client-area
+    patterns: [NAV-01, STATE-02]
+    story: So that clients can find it.
+    why: A link to a page that is not coming.
+    traps: [{ id: link-to-a-page-left-behind, where: the item, expect: reported }]
+  - key: nav-footer-brochure
+    patterns: [NAV-01, URL-02]
+    story: The 2016 brochure.
+    why: An address on the www site, for a page that went years ago.
+    traps: [{ id: dead-link, where: the item, expect: reported }]
+    articles: [wp-urls]
+  - key: nav-footer-station-square
+    patterns: [NAV-01]
+    story: Added the week before they lost it.
+    why: It points at a project in the trash. WordPress hides it, so nobody has seen it since.
+    traps: [{ id: hidden-menu-item, where: the item, expect: excluded }]
+    articles: [wp-urls]
+  - keys: [comment-worn-verge, comment-worn-verge-reply, comment-worn-verge-again, comment-flask, comment-joints, comment-joints-reply, comment-wrong-wall, comment-lenses, comment-table, comment-old-advice, comment-football, comment-smell, comment-culvert, comment-culvert-reply]
+    patterns: [APP-01]
+    story: The neighbors. Pat at number 9 settles the matter of the wall.
+    why: Threads, a comment waiting since 2018, and people who gave an email address. The other 46 are made by the seeder and marked so.
+    traps: [{ id: comments, where: wp_comments, expect: excluded }]
+    articles: [wp-not-content]
+
+  # SETTINGS
+  # Kept in options and tables, which have no place for a key. `wp spall keys` lists these too.
+
+  - key: site-settings-page
+    patterns: [ACF-07]
+    story: The phone number, the social links, and the notice bar, which says the same thing every Sunday.
+    why: One set of values for the whole site.
+    articles: [wp-custom-fields]
+  - key: site-widgets
+    patterns: [NAV-02]
+    story: The footer.
+    why: The office's address again, typed out, and a list of posts that builds itself.
+    traps: [{ id: address-typed-twice, where: widget_text, expect: adapted }]
+  - key: site-title-templates
+    patterns: [SEO-02]
+    story: Set up by the agency.
+    why: A template fills in every title nobody wrote. Copied onto entries, it goes stale.
+    traps: [{ id: template-is-not-a-title, where: wpseo_titles, expect: excluded }]
+    articles: [wp-urls]
+  - key: site-redirects
+    patterns: [URL-03]
+    story: Every address the agency could think of.
+    why: 25 rules, with one chain, one loop, one pattern, and one page that is gone and says so.
+    traps:
+      - { id: chain, where: /surveys/, expect: adapted }
+      - { id: loop, where: /visit/, expect: reported }
+    articles: [wp-urls]
+  - key: site-theme-options
+    patterns: [DATA-01]
+    story: Broken by the move to https in 2018. The theme has shown its default logo ever since.
+    why: A serialized value whose lengths are wrong.
+    traps: [{ id: broken-option, where: spall_theme_options, expect: reported }]
+    articles: [wp-audit]

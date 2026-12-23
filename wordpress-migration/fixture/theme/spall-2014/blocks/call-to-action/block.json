@@ -1,0 +1,8 @@
+{
+  "name": "acf/call-to-action",
+  "title": "Call to action",
+  "description": "A heading, a line of text, and a button.",
+  "category": "design",
+  "icon": "megaphone",
+  "acf": { "mode": "preview", "renderTemplate": "render.php" }
+}

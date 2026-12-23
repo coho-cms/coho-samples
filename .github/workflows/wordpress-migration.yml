@@ -1,0 +1,44 @@
+name: wordpress-migration
+
+# Builds the practice WordPress site, checks every pattern against its database, and builds
+# it again to see that it comes out the same.
+
+on:
+  push:
+    branches: ["v*"]
+    paths: ["wordpress-migration/**", "sample-assets/**", "php/cli-laravel-blog/entries/**", ".github/workflows/wordpress-migration.yml"]
+  pull_request:
+    paths: ["wordpress-migration/**", "sample-assets/**", "php/cli-laravel-blog/entries/**", ".github/workflows/wordpress-migration.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: wordpress-migration-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: build and check the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: wordpress-migration
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.2.0
+
+      - name: Build the site
+        run: make up
+
+      - name: Check it against the manifest, the patterns, and the expected audit
+        run: make test
+
+      - name: Build it again, and compare
+        run: make repeat
+
+      - name: What the containers said
+        if: failure()
+        run: docker compose -f fixture/compose.yaml logs --tail 100

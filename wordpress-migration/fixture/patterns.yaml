@@ -1,0 +1,68 @@
+# Every way WordPress keeps something, that this sample moves or leaves behind on purpose.
+#
+# An ID is permanent: seed content, tests, and articles all name it. Never renumber one;
+# retire it instead. `coho` is what we recommend, not the only choice. A pattern with
+# `planned` has no content on the site yet.
+
+patterns:
+  BODY-01: { name: Classic bodies, wordpress: "post_content with no <p> tags; WordPress adds them on display", coho: "Add the paragraphs, then Markdown" }
+  BODY-02: { name: Block bodies, wordpress: "HTML between <!-- wp:… --> comments", coho: "Posts to Markdown; designed pages to components" }
+  BODY-03: { name: Classic and blocks in one body, wordpress: "Old text left as it was, with blocks added after it", coho: "Parse as blocks, and treat a block with no name as classic" }
+  BODY-04: { name: Core shortcodes and embeds, wordpress: "[gallery], [caption], [embed], or an address alone on a line", coho: "Map each one to a component or Markdown" }
+  BODY-05: { name: The theme's own shortcodes, wordpress: "[spall_quote] in the text; its code is in the theme", coho: "Map the known ones, and report the rest" }
+  BODY-06: { name: Reused blocks, wordpress: "A wp_block post, and its number wherever it is used", coho: "An entry of its own, referenced" }
+  BODY-07: { name: Blocks that build themselves, wordpress: "Settings in a comment, and no HTML", coho: "A component that stores the settings" }
+  BODY-08: { name: Tables from Word, wordpress: "HTML with merged cells and Word's styles", coho: "Simple tables to Markdown; the rest to a component with an HTML field" }
+  BODY-09: { name: More, and page breaks, wordpress: "<!--more--> and <!--nextpage-->", coho: "More fills an empty summary; page breaks go, and are reported" }
+  BODY-10: { name: Elementor pages, wordpress: "JSON in the _elementor_data meta row; the body is a flattened copy", coho: "Common widgets to components; one-off pages rebuilt by hand" }
+
+  TYPE-01: { name: Custom post types, wordpress: "wp_posts, with another post_type; registered in the theme", coho: "One content type each" }
+  TYPE-02: { name: Pages under pages, wordpress: "post_parent and menu_order", coho: "A parent reference, a sort order, and the whole path stored" }
+  TYPE-03: { name: "Formats, sticky posts, and templates", wordpress: "A term, an option, and a file name in meta", coho: "A field, only if the new site uses it" }
+  ACF-01: { name: Plain values, wordpress: "A string in wp_postmeta, and a partner row with the field's key", coho: "Convert by the field's definition, never by the look of the value" }
+  ACF-02: { name: Repeaters, wordpress: "A count, then milestones_0_date and so on", coho: "A repeater of a component" }
+  ACF-03: { name: Relationships, wordpress: "A serialized list of post numbers, as strings", coho: "A reference that takes many" }
+  ACF-04: { name: "Images, files, and galleries", wordpress: "One attachment number, or a serialized list", coho: "An asset field" }
+  ACF-05: { name: Flexible content, wordpress: "A serialized list of layout names, then a row per value", coho: "A repeater that takes several components" }
+  ACF-06: { name: Groups and clones, wordpress: "Rows under a prefix", coho: "A component in a repeater of one, or plain fields" }
+  ACF-07: { name: Options pages, wordpress: "options_… rows in wp_options", coho: "A singleton type" }
+  ACF-08: { name: Fields inside a block, wordpress: "JSON in the block's comment, and not in meta", coho: "The same component as the ACF-05 layout" }
+  ACF-09: { name: Values with no field, wordpress: "Meta rows whose field was deleted", coho: "Leave out, and report" }
+  ACF-10: { name: Repeaters in repeaters, wordpress: "phases_0_tasks_1_deliverables_0_name", coho: "Nested repeaters, up to five deep" }
+
+  TAX-01: { name: Tags and categories, wordpress: "wp_terms, with near-duplicates", coho: "Entries, referenced" }
+  TAX-02: { name: Categories under categories, wordpress: "parent in wp_term_taxonomy", coho: "A category type with a parent reference" }
+  TAX-03: { name: A taxonomy that is a status, wordpress: "Three terms, one per project", coho: "A choice field" }
+  TAX-04: { name: Fields on a term, wordpress: "wp_termmeta, with partner rows", coho: "Fields on the term's type" }
+  USER-01: { name: Authors who are logins, wordpress: "post_author is a row in wp_users", coho: "Match to team members; never move a password, an email address, or a role" }
+  MEDIA-01: { name: Sizes in the text, wordpress: "photo-300x200.jpg in a body", coho: "Upload the original, and point the body at asset:slug" }
+  MEDIA-02: { name: One name for two files, wordpress: "2017/03/site-plan.pdf and 2017/09/site-plan.pdf", coho: "The attachment's number in the asset's slug" }
+  MEDIA-03: { name: Two texts for one image, wordpress: "Alt text on the file, and another in the post", coho: "The post's in the body; the file's on the asset" }
+  MEDIA-04: { name: Files Coho does not store, wordpress: "Word documents and zips in the library", coho: "Host them elsewhere and link, or make a PDF" }
+  MEDIA-05: { name: "Private, lost, and borrowed files", wordpress: "A file on a private page, one gone from the disk, one on another site", coho: "Never upload a private file on its own; report all three" }
+
+  NAV-01: { name: Menus, wordpress: "nav_menu_item posts, with the target in meta", coho: "A singleton with a nested repeater" }
+  NAV-02: { name: Widgets, wordpress: "Serialized options", coho: "Move the words into site settings; leave the rest" }
+  SEO-01: { name: Titles and descriptions, wordpress: "Yoast's rows in wp_postmeta", coho: "The seo trait; report what is too long, and never cut it silently" }
+  SEO-02: { name: Title templates, wordpress: "%%title%% %%sep%% %%sitename%% in an option", coho: "Build them in the site, and leave the entry's field empty" }
+  SEO-03: { name: "Canonical, noindex, and social images", wordpress: "More of Yoast's rows, on a few items", coho: "Fields on the trait, only if used" }
+  URL-01: { name: Permalinks, wordpress: "Worked out from a setting, the date, and the slug", coho: "Keep every address, stored as a path" }
+  URL-02: { name: Links between pages, wordpress: "Whole addresses: http, www, staging, or ?p=106", coho: "Rewrite to paths from the root" }
+  URL-03: { name: Redirects, wordpress: "The plugin's own table, and _wp_old_slug", coho: "Export for the web host, without chains or loops" }
+  I18N-01: { name: Translations, wordpress: "A separate post per language, linked by a term", coho: "One entry with localized fields", planned: phase 3 }
+  I18N-02: { name: Translations that differ, wordpress: "Another slug, date, or image per language", coho: "A localized path; the default language wins for the rest", planned: phase 3 }
+  I18N-03: { name: Only in German, wordpress: "A post with no translation", coho: "An entry with only de-DE values", planned: phase 3 }
+
+  STATE-01: { name: "Draft, pending, and scheduled", wordpress: "post_status", coho: "Load on a branch of their own" }
+  STATE-02: { name: Private and password-protected, wordpress: "A status, and a post_password", coho: "Leave out, and report: a person decides" }
+  STATE-03: { name: "Revisions, autosaves, and the trash", wordpress: "More rows in wp_posts", coho: "Leave out, and keep the WordPress backup" }
+  STATE-04: { name: Dates, wordpress: "Local time, and a GMT date that may be zero", coho: "Use GMT; if it is zero, the site's time zone" }
+  APP-01: { name: Comments, wordpress: "wp_comments", coho: "An export file, a static archive, or a comment service" }
+  APP-02: { name: Forms, wordpress: "A post, named by a shortcode", coho: "Rebuild in a form service, and store its ID" }
+  APP-03: { name: Shop products, wordpress: "Posts and meta", coho: "The words in Coho; prices and stock in the shop", planned: phase 3 }
+  APP-04: { name: Shop orders, wordpress: "WooCommerce's own tables", coho: "Never in Coho", planned: phase 3 }
+  DATA-01: { name: Broken serialized values, wordpress: "Lengths that a find-and-replace made wrong", coho: "Report, and repair at the source" }
+  DATA-02: { name: Entities and encodings, wordpress: "&amp; in titles, garbled quotation marks, a percent-encoded slug", coho: "Decode what is certain, and report the rest" }
+
+# The articles a record may name. The spec says what each one covers.
+articles: [wp-hub, wp-audit, wp-bodies, wp-custom-fields, wp-taxonomies, wp-media, wp-languages, wp-urls, wp-page-builders, wp-not-content, wp-verify, wp-essay]
