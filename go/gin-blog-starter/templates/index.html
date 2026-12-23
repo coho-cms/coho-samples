@@ -1,0 +1,9 @@
+{{/* The home page: the latest posts. */}}
+{{template "header" .}}
+<h1 class="page-title">Latest posts</h1>
+<ul class="post-list">
+    {{range .Posts}}
+        <li>{{template "card.html" .}}</li>
+    {{end}}
+</ul>
+{{template "footer" .}}

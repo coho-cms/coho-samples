@@ -1,0 +1,11 @@
+{{/* One post in a list: its date, author, title, and summary, linking to the post. */}}
+<article class="post-card">
+    <p class="meta">
+        <time datetime="{{.PublishedAt.Format "2006-01-02T15:04:05Z07:00"}}">{{date .PublishedAt}}</time>
+        {{/* A post read with depth 1 has its author. Without it, the author is only a link. */}}
+        {{with .Author.Target}}· {{.FullName}}{{end}}
+        {{if .Featured}}<span class="badge">Featured</span>{{end}}
+    </p>
+    <h2><a href="/posts/{{.Slug}}">{{.Title}}</a></h2>
+    {{with .Summary}}<p>{{.}}</p>{{end}}
+</article>

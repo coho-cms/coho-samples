@@ -1,0 +1,8 @@
+{
+  "url": "https://api.coho-cms.com",
+  "account": "",
+  "project": "",
+  "ref": "dev",
+  "typeModel": "coho-ir.json",
+  "outDir": "internal/content"
+}

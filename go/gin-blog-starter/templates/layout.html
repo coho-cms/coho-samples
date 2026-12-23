@@ -1,0 +1,23 @@
+{{/* Around every page: the header, the footer, and the title. */}}
+{{define "header"}}<!DOCTYPE html>
+<html lang="{{locale}}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{with .Title}}{{.}} · {{end}}{{siteName}}</title>
+    <meta name="description" content="{{or .Description "Notes from our work, published with Coho."}}">
+    <link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+    <header class="site-header">
+        <a href="/" class="site-name">{{siteName}}</a>
+    </header>
+    <main class="site-main">
+{{end}}
+
+{{define "footer"}}
+    </main>
+    <footer class="site-footer">Published with Coho.</footer>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,42 @@
+{{/* A post, with its author, its tags, and its related posts. */}}
+{{template "header" .}}
+{{with .Post}}
+<article class="post" data-layout="{{.Layout}}">
+    <header>
+        <h1>{{.Title}}</h1>
+        <p class="meta">
+            <time datetime="{{.PublishedAt.Format "2006-01-02T15:04:05Z07:00"}}">{{date .PublishedAt}}</time>
+            {{with .Author.Target}}· {{.FullName}}{{end}}
+            {{with .ReadingMinutes}}· {{.}} min read{{end}}
+        </p>
+        <ul class="tags">
+            {{range .Tags.Targets}}
+                <li>{{.Name}}</li>
+            {{end}}
+        </ul>
+    </header>
+
+    {{/* Prose turns an image an author placed in the body into its URL. */}}
+    <div class="prose">{{markdown (.Prose .Body)}}</div>
+
+    {{with .Author.Target}}
+        <aside class="author">
+            <h2>{{.FullName}}</h2>
+            {{with .Title}}<p class="meta">{{.}}</p>{{end}}
+            <div class="prose">{{markdown (.Prose .Bio)}}</div>
+        </aside>
+    {{end}}
+
+    {{with .Related.Targets}}
+        <section class="related">
+            <h2>Related posts</h2>
+            <ul>
+                {{range .}}
+                    <li><a href="/posts/{{.Slug}}">{{.Title}}</a></li>
+                {{end}}
+            </ul>
+        </section>
+    {{end}}
+</article>
+{{end}}
+{{template "footer" .}}
