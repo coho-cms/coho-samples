@@ -3,7 +3,7 @@ module blog-site
 go 1.26.0
 
 require (
-	github.com/coho-cms/coho-delivery-sdk-go v0.0.0-20261223145222-c9fc38db49d1
+	github.com/coho-cms/coho-delivery-sdk-go v1.2026.301
 	github.com/gin-gonic/gin v1.12.0
 	github.com/joho/godotenv v1.5.1
 	github.com/yuin/goldmark v1.8.8
