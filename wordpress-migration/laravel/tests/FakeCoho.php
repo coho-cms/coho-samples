@@ -163,7 +163,7 @@ final class FakeCoho implements ClientInterface
                 }
                 foreach ($entries[$id]['fields']['sections'] ?? [] as $section)
                 {
-                    array_push($next, ...array_filter([$section['section'] ?? null, $section['category'] ?? null]));
+                    array_push($next, ...array_filter([$section['section'] ?? null, $section['category'] ?? null, $section['form'] ?? null]));
                 }
                 array_push($next, ...self::inMenu([...$entries[$id]['fields']['main'] ?? [], ...$entries[$id]['fields']['footer'] ?? []]));
             }

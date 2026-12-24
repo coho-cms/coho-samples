@@ -91,6 +91,7 @@ that draws it, and this is all of the code between them:
 | `richText` | [`sections/richText.blade.php`](laravel/resources/views/sections/richText.blade.php) |
 | `contentList`, a list that builds itself | [`sections/contentList.blade.php`](laravel/resources/views/sections/contentList.blade.php) |
 | `featureList`, which was three Elementor boxes | [`sections/featureList.blade.php`](laravel/resources/views/sections/featureList.blade.php) |
+| `formLink`, a form that two pages show | [`sections/formLink.blade.php`](laravel/resources/views/sections/formLink.blade.php) |
 | `sharedSectionLink`, an entry that many pages show | [`sections/sharedSectionLink.blade.php`](laravel/resources/views/sections/sharedSectionLink.blade.php) |
 
 Add a component to the model, and a view with its name, and editors can use it.
@@ -126,6 +127,33 @@ no developer. The office's address in the footer is the office's own, so it is i
 The page that says Coho could not be read cannot ask Coho for its name. That one uses
 `APP_NAME`.
 
+## The form
+
+What the form asks is an entry, so an editor can add a question or change what the button says.
+What happens to an answer is code, in
+[`EnquiryController.php`](laravel/app/Http/Controllers/EnquiryController.php). It checks each
+answer by the kind of its field, emails them to `ENQUIRIES_TO`, and keeps nothing. Replying to the
+email replies to the person who wrote. If an answer is wrong, or the email cannot be sent, the
+visitor is back on the page with everything they typed still in it.
+
+`MAIL_MAILER` is `log` here, so nothing is sent. Fill in the form at http://localhost:8000/contact/
+and read the email at the end of `storage/logs/laravel.log`. Before a real site opens:
+
+- Set `ENQUIRIES_TO`, `MAIL_FROM_ADDRESS`, and a
+  [mailer that sends](https://laravel.com/docs/mail#configuration). With `log`, people are thanked
+  and nobody gets their message.
+- If the site is behind a load balancer or a CDN,
+  [tell Laravel to trust it](https://laravel.com/docs/requests#configuring-trusted-proxies). One
+  visitor can send five in a minute, and otherwise all of your visitors look like one.
+- Do not let a CDN keep the pages that have a form. Each visitor's has a token of its own in it.
+
+A hidden field catches simple programs that fill in everything. If you get more spam than that,
+add a captcha. If you would rather not run any of this, use a form service, and put its address
+in `formLink.blade.php`.
+
+What it says when an answer is wrong, such as "This is not an email address.", is in the
+controller. Move those into Coho too if your editors want them.
+
 ## See a draft
 
 Each draft is on a branch, and `COHO_REF` says which branch the site reads. So this is the whole
@@ -159,13 +187,13 @@ page on both, and 14 are one redirect to a page here. These are the other four:
 The addresses of the files themselves, under `/wp-content/uploads/`, are not among them. If
 other sites link to your PDFs, those need redirects too, and your web host is the place for them.
 
-The site has no form, no comments, and no search.
+The site has no comments and no search.
 
 ## Now change your mind
 
 Suppose that next year somebody would rather use Next.js. The entries stay where they are, and
-so do the editors. What you write again is what is in `laravel/`: about 1,200 lines and
-a stylesheet, and 500 of those lines are views. You could run both for a while, and move one section of the site at a
+so do the editors. What you write again is what is in `laravel/`: about 1,600 lines and
+a stylesheet, and 550 of those lines are views. You could run both for a while, and move one section of the site at a
 time, because both would be reading the same content.
 
 That is what the migration was for. Taking the content out of WordPress was the hard part, and

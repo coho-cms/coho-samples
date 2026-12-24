@@ -83,6 +83,7 @@ check: ## convert it, and compare with expected/. Needs no Coho account
 	@uv run -q --no-project python migrate/test_addresses.py
 	@uv run -q --no-project python migrate/test_elementor.py
 	@uv run -q --no-project python migrate/test_settings.py
+	@uv run -q --no-project python migrate/test_forms.py
 	@$(MIGRATE) check
 
 expect: ## write expected/ again, after a change you meant

@@ -19,6 +19,8 @@
         <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/>
         <env name="CACHE_STORE" value="array"/>
         <env name="SESSION_DRIVER" value="array"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="ENQUIRIES_TO" value="enquiries@example.com"/>
         <env name="COHO_URL" value="https://coho.test"/>
         <env name="COHO_ACCOUNT" value="acme"/>
         <env name="COHO_PROJECT" value="blog"/>

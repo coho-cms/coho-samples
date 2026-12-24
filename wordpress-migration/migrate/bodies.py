@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Any, Iterator
 from urllib.parse import urlsplit
 
 from elementor import Elementor
+from forms import SHORTCODE
 from markdown import to_markdown, to_text
 from source import Ref, plain
 
@@ -114,9 +115,24 @@ class Bodies:
         else:
             if name not in STATIC:
                 item.note("reported", "BODY-02", f"wp:{short(block)}", "No component for this block yet. What words it had were kept.")
+            if SHORTCODE.search(block["html"]):
+                yield from self.around_forms(item, block["html"])
+                return
             words = self.block(item, block)
             if words:
                 yield "richText", {"body": words}
+
+    def around_forms(self, item: Item, source: str, where: str = "body") -> Iterator[tuple[str, dict[str, Any]]]:
+        """A form is a section of its own, so what is before it is one, and what is after it is another."""
+        at = 0
+        for found in SHORTCODE.finditer(source):
+            if words := self.markdown(item, source[at:found.start()], where):
+                yield "richText", {"body": words}
+            if link := self.to.forms.link(item, attributes_of(found[1]), "[contact-form-7]" if where == "body" else where):
+                yield "formLink", link
+            at = found.end()
+        if words := self.markdown(item, source[at:], where):
+            yield "richText", {"body": words}
 
     def category(self, item: Item, block: dict[str, Any], numbers: list[int]) -> str | None:
         """A list by category holds the category's number, which means nothing outside this database."""
@@ -240,7 +256,7 @@ class Bodies:
         return html.escape(str(self.site.info["settings"]["meta"]["phone"]))
 
     def form(self, item: Item, attributes: dict[str, str], where: str) -> str:
-        item.note("reported", "APP-02", where, f"A form goes here: “{attributes.get('title', '')}”. Coho does not take answers, so build it in the new site or a form service.")
+        item.note("reported", "APP-02", where, f"A form was here: “{attributes.get('title', '')}”. This is only words, so put the form on a page, and link to it.")
         return ""
 
     def stray(self, item: Item, found: re.Match[str]) -> str:

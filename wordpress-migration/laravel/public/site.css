@@ -335,9 +335,71 @@ td {
   margin-top: 0.25rem;
 }
 
+/* Forms */
+
+.form {
+  max-width: var(--text);
+  margin: 2rem 0;
+  scroll-margin-top: 1rem;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.field label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field [aria-invalid] {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+
+.problem {
+  margin: 0.25rem 0 0;
+  color: var(--accent);
+}
+
+.form > .problem,
+.said {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* Not display: none, which a program that fills in forms knows to look for. */
+.trap {
+  position: absolute;
+  left: -100vw;
+}
+
 .button {
   display: inline-block;
   padding: 0.5rem 1rem;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
   background: var(--accent);
   color: var(--paper);
   text-decoration: none;

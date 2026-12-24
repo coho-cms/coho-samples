@@ -4,8 +4,7 @@ This takes the content out of WordPress and gives it types. It needs no Coho acc
 can get it right before anything is loaded anywhere.
 
 It covers the posts, the pages, the terms, the firm's portfolio, the menus, the redirects, the
-site's settings, and what is not published yet. The contact form comes next, and until then the
-report counts it as not handled.
+site's settings, the contact form, and what is not published yet.
 
 ```bash
 make extract
@@ -73,10 +72,30 @@ A shortcode is a call to code that may be gone, so every one of them needs a rul
 | `[embed]`, or an address alone on a line | The address, alone on a line |
 | `[spall_quote]`, from the theme | A quotation |
 | `[spall_phone]`, from the theme | The phone number |
-| `[contact-form-7]` | Nothing, and a line in the report: a form is not content |
+| `[contact-form-7]`, on a page | A section that points at the form, which is an entry |
+| `[contact-form-7]`, in an article | Nothing, and a line in the report: an article is only words |
 | Any other | Its words are kept, the brackets go, and it is in the report |
 
 Your site has shortcodes of its own. Add a rule for each one that the audit lists.
+
+## Forms
+
+Contact Form 7 keeps a form as a post, and a page names it by number. A form is three things,
+and only the first is content:
+
+| Of the form | Where it goes |
+|---|---|
+| What it asks, what the button says, and what it says afterwards | An entry of the type `form`, which both of its pages point at |
+| Checking the answers and sending them | The new site, in [step 5](05_READ_IT_FROM_LARAVEL.md#the-form) |
+| The answers | Not Coho. They are people's names and addresses, and they go to whoever answers them |
+
+The address that the answers went to is in the report and not in the entry, so that nobody who
+edits words can send people's details somewhere else.
+
+[`migrate/forms.py`](migrate/forms.py) reads seven kinds of field, such as text, email, and date.
+Anything else, such as a menu to choose from, a box to tick, or a file, is in the report with its
+label. Look for a box that asks for consent, because the new form needs that too. Another form
+plugin keeps its forms its own way, and needs its own reader.
 
 ## Pages made with Elementor
 
@@ -213,7 +232,7 @@ A row that no definition claims is always in the report. Nothing is dropped in s
 ## Report
 
 ```
-126 converted, 59 adapted, 33 reported, 10 excluded
+126 converted, 62 adapted, 31 reported, 11 excluded
   The gully pot does one job: [/spall_qoute]: Nothing answers to this name. It said [/spall_qoute]. The words around it were kept.
   Fog: the image: It is on photos.example.net, and could go at any time. It still points there.
   Client area: post_status: It is not public, so it was left behind. A person decides.
@@ -221,7 +240,7 @@ A row that no definition claims is always in the report. Nothing is dropped in s
   Weir Street roundabout: related_projects: 4 where the field takes 3. Left off: “Elm Street culvert”.
 ```
 
-These are some of the 33. They are decisions, and a script should not make them. `data/report.html` lists every item,
+These are some of the 31. They are decisions, and a script should not make them. `data/report.html` lists every item,
 with a link to its edit screen in WordPress. Fix what you can there, and run it again.
 
 It ends with the old addresses that nothing answers at. Here there are two, both for tags that

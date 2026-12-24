@@ -40,7 +40,7 @@ final class Page extends Runtime\Entry implements Seo, Routable
     /**
      * Sections
      *
-     * @var list<CallToAction|ContentList|FeatureList|Hero|ImageGallery|PullQuote|QuestionList|RichText|SharedSectionLink>
+     * @var list<CallToAction|ContentList|FeatureList|FormLink|Hero|ImageGallery|PullQuote|QuestionList|RichText|SharedSectionLink>
      */
     public readonly array $sections;
 
@@ -55,6 +55,6 @@ final class Page extends Runtime\Entry implements Seo, Routable
         $this->parent = $values->linkOrNull('parent', Page::class);
         $this->sortOrder = $values->integerOrNull('sortOrder');
         $this->image = $values->asset('image');
-        $this->sections = $values->items('sections', CallToAction::class, ContentList::class, FeatureList::class, Hero::class, ImageGallery::class, PullQuote::class, QuestionList::class, RichText::class, SharedSectionLink::class);
+        $this->sections = $values->items('sections', CallToAction::class, ContentList::class, FeatureList::class, FormLink::class, Hero::class, ImageGallery::class, PullQuote::class, QuestionList::class, RichText::class, SharedSectionLink::class);
     }
 }

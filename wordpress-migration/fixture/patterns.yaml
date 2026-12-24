@@ -58,7 +58,7 @@ patterns:
   STATE-03: { name: "Revisions, autosaves, and the trash", wordpress: "More rows in wp_posts", coho: "Leave out, and keep the WordPress backup" }
   STATE-04: { name: Dates, wordpress: "Local time, and a GMT date that may be zero", coho: "Use GMT; if it is zero, the site's time zone" }
   APP-01: { name: Comments, wordpress: "wp_comments", coho: "An export file, a static archive, or a comment service" }
-  APP-02: { name: Forms, wordpress: "A post, named by a shortcode", coho: "Rebuild in a form service, and store its ID" }
+  APP-02: { name: Forms, wordpress: "A post, named by a shortcode", coho: "The words in Coho; the new site checks the answers and sends them" }
   APP-03: { name: Shop products, wordpress: "Posts and meta", coho: "The words in Coho; prices and stock in the shop", planned: phase 3 }
   APP-04: { name: Shop orders, wordpress: "WooCommerce's own tables", coho: "Never in Coho", planned: phase 3 }
   DATA-01: { name: Broken serialized values, wordpress: "Lengths that a find-and-replace made wrong", coho: "Report, and repair at the source" }

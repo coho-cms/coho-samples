@@ -7,12 +7,13 @@ It reads its content from Coho, where the [migration](../README.md) put it.
 laravel/
 ├── app/
 │   ├── Content/            classes for the content types, made by coho-codegen
-│   ├── Http/Controllers/   finds what is at an address, and picks its view
+│   ├── Http/Controllers/   finds what is at an address, picks its view, and sends what is typed into a form
 │   ├── Library.php         what the site asks of the content: addresses, redirects, lists, menus, and settings
 │   ├── Listing.php         one page of a list of posts
+│   ├── Mail/               an enquiry, as an email
 │   ├── Markdown/           how a picture in a body is shown
 │   └── Site.php            titles, dates, money, and Markdown as HTML
-├── config/site.php         how long a list is, and how long an answer is kept
+├── config/site.php         how long a list is, how long content is kept, and where enquiries go
 ├── resources/views/
 │   ├── sections/           a view for each component, with its name
 │   └── parts/              lists of posts and projects, galleries, and menus

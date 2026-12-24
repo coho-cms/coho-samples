@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 from bodies import Bodies, before_more
 from elementor import is_built
+from forms import Forms
 from markdown import to_text
 from menus import Menus
 from redirects import Redirects
@@ -53,6 +54,7 @@ WORDS_FOR = {
 TYPE_OF = {
     "sector": "category", "category": "category", "post_tag": "tag", "team_member": "teamMember", "office": "office",
     "project": "project", "wp_block": "sharedSection", "page": "page", "post": "blogPost",
+    "wpcf7_contact_form": "form",
 }
 
 # Accounts that are not a person. What they posted has no author, rather than a wrong one.
@@ -105,6 +107,7 @@ class Converter:
         self.model = definitions()
         self.items: dict[str, Item] = {}
         self.bodies = Bodies(self)
+        self.forms = Forms(self)
         # Things that are one thing: a tag typed twice, and a login with a page about its owner.
         self.same: dict[tuple[str, int], tuple[str, int]] = {}
         # One space for every slug on a branch: types, entries, and assets.
@@ -136,6 +139,7 @@ class Converter:
                 self.convert("post", post, handlers[post["type"]])
             elif post["type"] == "elementor_library":
                 self.template(post)
+        self.forms.run()
         self.name_them_apart()
         Menus(self).run()
         Settings(self).run()

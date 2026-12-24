@@ -4,7 +4,7 @@
     "project": "01920000-0000-7000-8000-00000000c0b1",
     "ref": "import/wordpress",
     "immutable": false,
-    "schemaHash": "sha256:ccdf79ab96a103ccf505d09af7100f4f9cc21c2d7b1216dd415309daafa8da43"
+    "schemaHash": "sha256:55c5bede9fa35c3b0f649dc3d77183514d542cc16b932bcfc606207c72e88080"
   },
   "types": {
     "blogPost": {
@@ -277,6 +277,55 @@
         }
       ]
     },
+    "form": {
+      "slug": "form",
+      "name": "Form",
+      "version": "01a2a67b-8de8-76f2-ab68-c312db3a8c36",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 140
+        },
+        {
+          "id": "fields",
+          "name": "Fields",
+          "kind": "repeater",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "formField"
+          ]
+        },
+        {
+          "id": "submitLabel",
+          "name": "What the button says",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 80
+        },
+        {
+          "id": "thanks",
+          "name": "What it says when it has been sent",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "plain"
+        }
+      ]
+    },
     "office": {
       "slug": "office",
       "name": "Office",
@@ -379,7 +428,7 @@
     "page": {
       "slug": "page",
       "name": "Page",
-      "version": "01a2a63c-5a21-7afe-9481-7b11bf95ea2b",
+      "version": "01a2a67b-8f79-767a-9923-44409dec2d38",
       "traits": [
         "seo",
         "routable"
@@ -485,6 +534,7 @@
             "callToAction",
             "contentList",
             "featureList",
+            "formLink",
             "hero",
             "imageGallery",
             "pullQuote",
@@ -1330,6 +1380,70 @@
           "sortable": false,
           "of": [
             "feature"
+          ]
+        }
+      ]
+    },
+    "formField": {
+      "slug": "formField",
+      "name": "Form field",
+      "version": "01a2a67b-8da9-73b6-bc50-05b77258e18f",
+      "fields": [
+        {
+          "id": "label",
+          "name": "Label",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 200
+        },
+        {
+          "id": "kind",
+          "name": "What goes in it",
+          "kind": "choice",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "values": [
+            "address",
+            "date",
+            "email",
+            "number",
+            "paragraph",
+            "phone",
+            "text"
+          ]
+        },
+        {
+          "id": "required",
+          "name": "Has to be filled in",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false
+        }
+      ]
+    },
+    "formLink": {
+      "slug": "formLink",
+      "name": "Form on a page",
+      "version": "01a2a67b-8ef6-7642-be49-d056e95143ad",
+      "fields": [
+        {
+          "id": "form",
+          "name": "Form",
+          "kind": "reference",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "of": [
+            "form"
           ]
         }
       ]

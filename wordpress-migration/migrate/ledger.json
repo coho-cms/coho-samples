@@ -908,5 +908,10 @@
   "key": "site-settings",
   "id": "b4177bf2-930c-5745-bb38-a13344b1615f",
   "slug": "site-settings"
+ },
+ "post:2002": {
+  "key": "form-contact",
+  "id": "62085d18-4310-52f4-8175-2c0b3cf299fe",
+  "slug": "enquiry"
  }
 }

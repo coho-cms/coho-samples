@@ -480,7 +480,7 @@ Which road, and what is it doing.
 
 **Why it is here.** A form is a post, and two pages name it by number.
 
-- Trap `form`, in the form: should end as **excluded**.
+- Trap `form`, in the form: should end as **adapted**.
 
 ### `page-home`
 
@@ -551,7 +551,7 @@ A person reads it.
 
 **Why it is here.** A form in a shortcode, in a block.
 
-- Trap `form-shortcode`, in [contact-form-7]: should end as **reported**.
+- Trap `form-shortcode`, in [contact-form-7]: should end as **adapted**.
 
 ### `post-new-editor`
 
@@ -651,7 +651,7 @@ Offer ends when the firm runs out of brochures. It has not.
 
 **Why it is here.** A form's shortcode inside a widget, and raw HTML with its own colors.
 
-- Trap `shortcode-in-a-widget`, in _elementor_data: should end as **reported**.
+- Trap `shortcode-in-a-widget`, in _elementor_data: should end as **adapted**.
 
 ### `post-seven-reasons`
 

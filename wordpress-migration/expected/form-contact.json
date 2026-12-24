@@ -1,0 +1,54 @@
+{
+  "type": "form",
+  "slug": "enquiry",
+  "fields": {
+    "_name": "Enquiry",
+    "title": {
+      "en-US": "Enquiry"
+    },
+    "fields": [
+      {
+        "_id": "fields-your-name",
+        "_type": "formField",
+        "label": {
+          "en-US": "Your name"
+        },
+        "kind": "text",
+        "required": true
+      },
+      {
+        "_id": "fields-your-email",
+        "_type": "formField",
+        "label": {
+          "en-US": "Your email"
+        },
+        "kind": "email",
+        "required": true
+      },
+      {
+        "_id": "fields-the-road",
+        "_type": "formField",
+        "label": {
+          "en-US": "Which road?"
+        },
+        "kind": "text",
+        "required": false
+      },
+      {
+        "_id": "fields-your-message",
+        "_type": "formField",
+        "label": {
+          "en-US": "What is it doing?"
+        },
+        "kind": "paragraph",
+        "required": false
+      }
+    ],
+    "submitLabel": {
+      "en-US": "Send"
+    },
+    "thanks": {
+      "en-US": "Thank you for your message. It has been sent."
+    }
+  }
+}

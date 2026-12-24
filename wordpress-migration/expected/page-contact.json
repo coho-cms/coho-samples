@@ -20,6 +20,11 @@
       },
       {
         "_id": "sections-1",
+        "_type": "formLink",
+        "form": "entry:enquiry"
+      },
+      {
+        "_id": "sections-2",
         "_type": "sharedSectionLink",
         "section": "entry:safety-notice"
       }

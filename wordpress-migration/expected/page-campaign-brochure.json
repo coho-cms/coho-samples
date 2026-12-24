@@ -13,6 +13,11 @@
     "sections": [
       {
         "_id": "sections-0",
+        "_type": "formLink",
+        "form": "entry:enquiry"
+      },
+      {
+        "_id": "sections-1",
         "_type": "richText",
         "body": {
           "en-US": "Offer ends when we run out of brochures.\n\n[Or just download it](asset:capability-statement-1026)"

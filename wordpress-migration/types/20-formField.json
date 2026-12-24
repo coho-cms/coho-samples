@@ -1,0 +1,9 @@
+{
+  "_name": "Form field",
+  "kind": "component",
+  "fields": [
+    { "id": "label", "name": "Label", "type": "text", "required": true, "localized": true, "max": 200 },
+    { "id": "kind", "name": "What goes in it", "type": "choice", "required": true, "values": ["text", "paragraph", "email", "phone", "address", "number", "date"] },
+    { "id": "required", "name": "Has to be filled in", "type": "boolean" }
+  ]
+}

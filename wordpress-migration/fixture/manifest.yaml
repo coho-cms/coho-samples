@@ -268,7 +268,7 @@ records:
     patterns: [APP-02]
     story: Which road, and what is it doing.
     why: A form is a post, and two pages name it by number.
-    traps: [{ id: form, where: the form, expect: excluded }]
+    traps: [{ id: form, where: the form, expect: adapted }]
     articles: [wp-not-content]
   - key: page-home
     patterns: [BODY-07, ACF-08, BODY-02]
@@ -309,7 +309,7 @@ records:
     patterns: [APP-02, BODY-06]
     story: A person reads it.
     why: A form in a shortcode, in a block.
-    traps: [{ id: form-shortcode, where: "[contact-form-7]", expect: reported }]
+    traps: [{ id: form-shortcode, where: "[contact-form-7]", expect: adapted }]
     articles: [wp-not-content]
   - key: post-new-editor
     patterns: [BODY-02]
@@ -366,7 +366,7 @@ records:
     patterns: [BODY-10, APP-02, SEO-03]
     story: Offer ends when the firm runs out of brochures. It has not.
     why: A form's shortcode inside a widget, and raw HTML with its own colors.
-    traps: [{ id: shortcode-in-a-widget, where: _elementor_data, expect: reported }]
+    traps: [{ id: shortcode-in-a-widget, where: _elementor_data, expect: adapted }]
     articles: [wp-page-builders, wp-not-content]
   - key: post-seven-reasons
     patterns: [SEO-01, SEO-03]

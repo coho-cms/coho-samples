@@ -59,3 +59,12 @@ What surprised us while building this, for whoever writes it up.
   nothing in WordPress connects the two.
 - **Point the site at a draft's branch and you have a preview.** We did not plan that. It is one
   setting, and no code.
+- **A form is three things.** What it asks is content, checking the answers is code, and the
+  answers are people's own details. WordPress has the first two in one row, with the address that
+  the answers go to.
+- **A redirect lost the thank-you.** Laravel took the slash off `/contact/`, the site sent the
+  visitor to the address with one, and a message kept for one request was gone by the second.
+- **A form that has been open since yesterday is a dead end.** Laravel answers 419 and what was
+  typed is gone. Here it comes back, with a new token, and the visitor sends it again.
+- **Laravel does not check a form's token in a test.** So a test of what happens when one has
+  expired passes for the wrong reason, or fails for one, until the check is turned on.

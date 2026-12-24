@@ -1,0 +1,9 @@
+{
+  "_name": "Form",
+  "fields": [
+    { "id": "title", "name": "Title", "type": "text", "required": true, "localized": true, "max": 140 },
+    { "id": "fields", "name": "Fields", "type": "repeater", "required": true, "of": ["formField"] },
+    { "id": "submitLabel", "name": "What the button says", "type": "text", "required": true, "localized": true, "max": 80 },
+    { "id": "thanks", "name": "What it says when it has been sent", "type": "longText", "localized": true }
+  ]
+}

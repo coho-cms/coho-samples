@@ -1,0 +1,7 @@
+{
+  "_name": "Form on a page",
+  "kind": "component",
+  "fields": [
+    { "id": "form", "name": "Form", "type": "reference", "required": true, "of": ["form"] }
+  ]
+}

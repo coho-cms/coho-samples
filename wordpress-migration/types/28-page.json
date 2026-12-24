@@ -6,6 +6,6 @@
     { "id": "parent", "name": "Parent page", "type": "reference", "of": ["page"] },
     { "id": "sortOrder", "name": "Sort order", "type": "integer" },
     { "id": "image", "name": "Image", "type": "asset", "accept": ["image/*"] },
-    { "id": "sections", "name": "Sections", "type": "repeater", "of": ["hero", "richText", "pullQuote", "imageGallery", "callToAction", "featureList", "questionList", "contentList", "sharedSectionLink"] }
+    { "id": "sections", "name": "Sections", "type": "repeater", "of": ["hero", "richText", "pullQuote", "imageGallery", "callToAction", "featureList", "questionList", "contentList", "formLink", "sharedSectionLink"] }
   ]
 }

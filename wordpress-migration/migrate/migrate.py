@@ -40,7 +40,7 @@ EXPECTED = HERE / "expected"
 LEDGER = HERE / "migrate" / "ledger.json"
 
 # Each tier links to the ones before it, and to itself.
-TIERS = ["category", "tag", "office", "teamMember", "project", "sharedSection", "page", "blogPost", "siteNavigation", "siteSettings", "redirect"]
+TIERS = ["category", "tag", "office", "teamMember", "project", "sharedSection", "form", "page", "blogPost", "siteNavigation", "siteSettings", "redirect"]
 TRAITS = {"seo", "routable"}
 
 

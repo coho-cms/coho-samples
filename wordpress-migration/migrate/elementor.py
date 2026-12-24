@@ -16,6 +16,7 @@ import html
 import json
 from typing import TYPE_CHECKING, Any, Iterator
 
+from forms import SHORTCODE
 from markdown import to_text
 from source import Ref, plain
 
@@ -124,7 +125,9 @@ class Elementor:
             yield from self.words(item, "".join(f"<p>{text}</p>" for text in texts(s)))
 
     def words(self, item: Item, source: str) -> Iterator[tuple[str, dict[str, Any]]]:
-        if text := self.bodies.markdown(item, source, ROW):
+        if SHORTCODE.search(source):
+            yield from self.bodies.around_forms(item, source, ROW)
+        elif text := self.bodies.markdown(item, source, ROW):
             yield "richText", {"body": text}
 
     def on_heading(self, item: Item, element: dict[str, Any], s: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:

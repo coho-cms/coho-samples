@@ -27,7 +27,7 @@ class SiteTest extends TestCase
             $path = $entry['fields']['path'] ?? null;
             if ($path === null)
             {
-                $this->assertContains($entry['type'], ['sharedSection', 'siteNavigation', 'siteSettings', 'redirect'], "{$slug} has no address");
+                $this->assertContains($entry['type'], ['sharedSection', 'form', 'siteNavigation', 'siteSettings', 'redirect'], "{$slug} has no address");
                 continue;
             }
             $response = $this->get($path);
