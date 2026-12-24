@@ -1,0 +1,24 @@
+{
+  "type": "blogPost",
+  "slug": "office-news-2",
+  "fields": {
+    "_name": "Office news (#1003)",
+    "path": {
+      "en-US": "/2017/10/office-news-2/"
+    },
+    "title": {
+      "en-US": "Office news"
+    },
+    "body": {
+      "en-US": "We have taken the rest of the second floor. The plotter has its own room, and is quieter in it.\n\nThe door code has changed. It is not going on the website."
+    },
+    "layout": "standard",
+    "publishedAt": "2017-10-02T20:00:00Z",
+    "categories": [
+      "entry:news"
+    ],
+    "tags": [
+      "entry:office-tag"
+    ]
+  }
+}

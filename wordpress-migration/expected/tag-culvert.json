@@ -1,0 +1,11 @@
+{
+  "type": "tag",
+  "slug": "culvert",
+  "fields": {
+    "_name": "Culvert",
+    "path": {
+      "en-US": "/tag/culvert/"
+    },
+    "name": "Culvert"
+  }
+}

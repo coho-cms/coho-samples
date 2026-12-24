@@ -1,0 +1,11 @@
+{
+  "type": "tag",
+  "slug": "surveys",
+  "fields": {
+    "_name": "Surveys",
+    "path": {
+      "en-US": "/tag/surveys/"
+    },
+    "name": "Surveys"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "page",
+  "slug": "working-with-us",
+  "fields": {
+    "_name": "Working with us",
+    "path": {
+      "en-US": "/working-with-us/"
+    },
+    "title": {
+      "en-US": "Working with us"
+    },
+    "sortOrder": 61,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "You will get one name and one phone number, and they will belong to the same person for the whole job."
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "sharedSectionLink",
+        "section": "entry:safety-notice"
+      }
+    ],
+    "seoDescription": {
+      "en-US": "One name and one phone number, for the whole job."
+    }
+  }
+}

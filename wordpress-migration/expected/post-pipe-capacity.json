@@ -1,0 +1,35 @@
+{
+  "type": "blogPost",
+  "slug": "how-much-water-fits-down-a-pipe",
+  "fields": {
+    "_name": "How much water fits down a pipe",
+    "path": {
+      "en-US": "/2017/03/how-much-water-fits-down-a-pipe/"
+    },
+    "title": {
+      "en-US": "How much water fits down a pipe"
+    },
+    "summary": {
+      "en-US": "The four sizes we get asked about, at two slopes, running full."
+    },
+    "body": {
+      "en-US": "We get asked this every month, so here is the table from the office wall.\n\n| Pipe | Flow, running full (litres a second): Slope 1 in 200 | Flow, running full (litres a second): Slope 1 in 100 |\n| --- | --- | --- |\n| 225 mm | 32 | 45 |\n| 300 mm | 68 | 97 |\n| 450 mm | 202 | 285 |\n| 600 mm | 434 | 614 |\n\nManning, *n* = 0.013. A clean pipe. Yours is not.\n\nLook at what doubling the slope does, and then at what the next size up does. Buy the bigger pipe."
+    },
+    "layout": "standard",
+    "publishedAt": "2017-03-20T15:00:00Z",
+    "author": "entry:tom-okafor",
+    "categories": [
+      "entry:drainage"
+    ],
+    "tags": [
+      "entry:drainage-tag",
+      "entry:surveys"
+    ],
+    "seoTitle": {
+      "en-US": "Pipe Capacity Chart: 225 mm, 300 mm, 450 mm, 600 mm"
+    },
+    "seoDescription": {
+      "en-US": "Four pipe sizes at two slopes, running full, in litres a second."
+    }
+  }
+}

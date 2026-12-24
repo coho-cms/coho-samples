@@ -1,0 +1,27 @@
+{
+  "type": "blogPost",
+  "slug": "the-website-has-moved-the-furniture",
+  "fields": {
+    "_name": "The website has moved the furniture",
+    "path": {
+      "en-US": "/2019/02/the-website-has-moved-the-furniture/"
+    },
+    "title": {
+      "en-US": "The website has moved the furniture"
+    },
+    "body": {
+      "en-US": "The editor is new. Everything is now a block, including this sentence.\n\nOld posts still work. Please do not press the button that says *Convert*."
+    },
+    "layout": "standard",
+    "publishedAt": "2019-02-11T18:00:00Z",
+    "categories": [
+      "entry:news"
+    ],
+    "tags": [
+      "entry:office-tag"
+    ],
+    "seoDescription": {
+      "en-US": "Everything is a block now, including this sentence."
+    }
+  }
+}

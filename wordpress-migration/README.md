@@ -42,8 +42,8 @@ You can also run two at once, or replace one later. The migration is the part yo
 4. **[Load it](04_LOAD_IT.md)**: put it on a branch in Coho, check it, and do it again when
    WordPress changes.
 
-Steps 3 and 4 cover the firm's portfolio so far: projects, offices, people, and sectors. Posts,
-pages, and menus are next, and then reading it all from Laravel.
+Menus, drafts, the pages made with Elementor, and the site's settings are next, and then reading
+it all from Laravel.
 
 ```
 wordpress-migration/

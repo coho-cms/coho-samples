@@ -1,0 +1,11 @@
+{
+  "type": "tag",
+  "slug": "history",
+  "fields": {
+    "_name": "History",
+    "path": {
+      "en-US": "/tag/history/"
+    },
+    "name": "History"
+  }
+}

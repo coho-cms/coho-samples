@@ -1,0 +1,32 @@
+{
+  "type": "page",
+  "slug": "services-drainage-sustainable-drainage",
+  "fields": {
+    "_name": "Sustainable drainage",
+    "path": {
+      "en-US": "/services/drainage/sustainable-drainage/"
+    },
+    "title": {
+      "en-US": "Sustainable drainage"
+    },
+    "parent": "entry:services-drainage",
+    "sortOrder": 2,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "Swales, basins, and paving that lets the rain through. They slow the water down, which is most of what a pipe cannot do."
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "sharedSectionLink",
+        "section": "entry:safety-notice"
+      }
+    ],
+    "seoDescription": {
+      "en-US": "Swales, basins, and paving that lets the rain through."
+    }
+  }
+}

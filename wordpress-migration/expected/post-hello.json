@@ -1,0 +1,28 @@
+{
+  "type": "blogPost",
+  "slug": "hello-from-spall-ravel",
+  "fields": {
+    "_name": "Hello from Spall & Ravel",
+    "path": {
+      "en-US": "/2014/03/hello-from-spall-ravel/"
+    },
+    "title": {
+      "en-US": "Hello from Spall & Ravel"
+    },
+    "body": {
+      "en-US": "We have started a company, and now a website.\n\nThere are two of us. One draws junctions and one draws drains, and we have shared an office long enough to know that the two are the same job. Water and traffic both go where it is easiest, and neither reads the drawings.\n\nWe will write here when we have something to say. Some of it will be about [what we do](/services/), and most of it will be about what we got wrong first.\n\n**Marguerite**"
+    },
+    "layout": "standard",
+    "publishedAt": "2014-03-03T15:30:00Z",
+    "author": "entry:marguerite-spall",
+    "categories": [
+      "entry:news"
+    ],
+    "tags": [
+      "entry:history"
+    ],
+    "seoDescription": {
+      "en-US": "We have started a company, and now a website."
+    }
+  }
+}

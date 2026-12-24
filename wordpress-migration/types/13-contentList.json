@@ -1,0 +1,9 @@
+{
+  "_name": "Content list",
+  "kind": "component",
+  "fields": [
+    { "id": "contentType", "name": "What it lists", "type": "choice", "required": true, "values": ["blogPost"] },
+    { "id": "category", "name": "Only this category", "type": "reference", "of": ["category"] },
+    { "id": "count", "name": "How many, if not all", "type": "integer", "min": 1 }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "page",
+  "slug": "services-drainage-culverts",
+  "fields": {
+    "_name": "Culverts",
+    "path": {
+      "en-US": "/services/drainage/culverts/"
+    },
+    "title": {
+      "en-US": "Culverts"
+    },
+    "parent": "entry:services-drainage",
+    "sortOrder": 1,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "We find them, survey them, and work out what they can carry. The ones on record are the easy ones."
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "sharedSectionLink",
+        "section": "entry:safety-notice"
+      }
+    ],
+    "seoDescription": {
+      "en-US": "We find culverts, survey them, and work out what they can carry."
+    }
+  }
+}

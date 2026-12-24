@@ -10,8 +10,9 @@
  * item's address is. Everything after this step is a program that reads a file.
  *
  * It only reads. No login, password, comment, or address from an account goes into the output,
- * though an address that somebody wrote on a page is part of the page and does. A
- * post with a password says that it has one, and not what it is.
+ * though an address that somebody wrote on a page is part of the page and does. The page of an
+ * author's posts goes in too, which anybody can open. A post with a password says that it has
+ * one, and not what it is.
  */
 
 namespace Coho\WordPress;
@@ -45,13 +46,43 @@ final class Extract
             'language' => get_bloginfo('language'),
             'time_zone' => wp_timezone_string(),
             'uploads' => wp_get_upload_dir()['baseurl'],
+            // Two pages that are not only pages: the home page, and the one that lists the posts.
+            'front_page' => (int) get_option('page_on_front'),
+            'posts_page' => (int) get_option('page_for_posts'),
+            'sticky' => array_map('intval', (array) get_option('sticky_posts', [])),
+            // Brackets are only a shortcode when something answers to the name.
+            'shortcodes' => array_keys($GLOBALS['shortcode_tags']),
+            'options' => (object) $this->options(),
         ]);
+    }
+
+    /** What the site's own options pages hold, which shortcodes and templates print. */
+    private function options(): array
+    {
+        $values = [];
+        foreach (function_exists('acf_get_options_pages') ? (acf_get_options_pages() ?: []) : [] as $page) {
+            foreach (acf_get_field_groups(['options_page' => $page['menu_slug']]) as $group) {
+                foreach (acf_get_fields($group) ?: [] as $field) {
+                    $values[$field['name']] = get_option("options_{$field['name']}");
+                }
+            }
+        }
+
+        return $values;
     }
 
     private function users(): void
     {
         foreach (get_users(['orderby' => 'ID']) as $user) {
-            $this->write('user', ['id' => $user->ID, 'name' => $user->display_name]);
+            $wrote = (int) count_user_posts($user->ID, 'post', true);
+            $this->write('user', [
+                'id' => $user->ID,
+                'name' => $user->display_name,
+                'posts' => $wrote,
+                // The page of somebody's posts, which anybody can open. Nobody else has one.
+                'url' => $wrote > 0 ? get_author_posts_url($user->ID) : '',
+                'meta' => (object) array_filter(['_fixture_key' => get_user_meta($user->ID, '_fixture_key', true)]),
+            ]);
         }
     }
 
@@ -84,7 +115,9 @@ final class Extract
     private function attachments(): void
     {
         foreach ($this->rows("post_type = 'attachment'") as $post) {
-            $path = (string) get_attached_file((int) $post->ID);
+            // WordPress shrinks a large picture, and calls the small one the file. This is the other.
+            $path = (string) (wp_get_original_image_path((int) $post->ID) ?: get_attached_file((int) $post->ID));
+            $file = (string) get_post_meta((int) $post->ID, '_wp_attached_file', true);
             $there = $path !== '' && is_file($path);
             $parent = (int) $post->post_parent;
             $sizes = wp_get_attachment_metadata((int) $post->ID)['sizes'] ?? [];
@@ -97,7 +130,8 @@ final class Extract
                 'alt' => (string) get_post_meta((int) $post->ID, '_wp_attachment_image_alt', true),
                 'media_type' => $post->post_mime_type,
                 // Relative to the uploads folder, and null when the file has gone missing.
-                'file' => (string) get_post_meta((int) $post->ID, '_wp_attached_file', true),
+                'file' => $file,
+                'original' => $file === '' ? '' : ltrim(dirname($file) . '/' . basename($path), './'),
                 'sha256' => $there ? hash_file('sha256', $path) : null,
                 'bytes' => $there ? filesize($path) : null,
                 'sizes' => array_values(array_unique(array_column($sizes, 'file'))),
@@ -138,6 +172,9 @@ final class Extract
                 'url' => (string) get_permalink($id),
                 'terms' => (object) $terms,
                 'content' => $post->post_content,
+                // Counted, and not read: a revision holds words that somebody took out.
+                'revisions' => count(wp_get_post_revisions($id, ['check_enabled' => false])),
+                'autosaves' => count(array_filter(wp_get_post_revisions($id, ['check_enabled' => false]), 'wp_is_post_autosave')),
                 'blocks' => $this->blocks(parse_blocks($post->post_content)),
                 'fields' => $this->groupsFor(['post_id' => $id, 'post_type' => $post->post_type]),
             ] + $this->meta(get_post_meta($id)));
@@ -158,12 +195,24 @@ final class Extract
             $out[] = [
                 'name' => $block['blockName'] ?? 'classic',
                 'attributes' => (object) $block['attrs'],
-                'html' => $block['blockName'] === null ? wpautop($block['innerHTML']) : trim($block['innerHTML']),
+                'html' => $block['blockName'] === null ? wpautop($block['innerHTML']) : trim($this->html($block)),
                 'inner' => $this->blocks($block['innerBlocks']),
             ];
         }
 
         return $out;
+    }
+
+    /** A block's saved HTML, with the blocks inside it in their places. */
+    private function html(array $block): string
+    {
+        $inner = $block['innerBlocks'];
+        $html = '';
+        foreach ($block['innerContent'] as $part) {
+            $html .= $part ?? $this->html(array_shift($inner));
+        }
+
+        return $html;
     }
 
     /**

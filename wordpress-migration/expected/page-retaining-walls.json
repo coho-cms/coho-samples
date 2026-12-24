@@ -1,0 +1,32 @@
+{
+  "type": "page",
+  "slug": "services-structures-retaining-walls",
+  "fields": {
+    "_name": "Retaining walls",
+    "path": {
+      "en-US": "/services/structures/retaining-walls/"
+    },
+    "title": {
+      "en-US": "Retaining walls"
+    },
+    "parent": "entry:services-structures",
+    "sortOrder": 1,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "Gravity walls, cantilever walls, and an honest opinion of the one you have."
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "sharedSectionLink",
+        "section": "entry:safety-notice"
+      }
+    ],
+    "seoDescription": {
+      "en-US": "Gravity walls, cantilever walls, and an honest opinion of the one you have."
+    }
+  }
+}

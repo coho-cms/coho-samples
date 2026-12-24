@@ -237,11 +237,11 @@ One line, about a survey nail.
 
 In defense of walls.
 
-**Why it is here.** Links by number and to the staging site, six tags where the samples allow five, and a slug that a page and a tag have too.
+**Why it is here.** Links by number and to the staging site, six tags where the samples allow five, until two of the six turn out to be one, and a slug that a page and a tag have too.
 
 - Trap `link-by-number`, in ?p=106: should end as **converted**.
 - Trap `link-to-staging`, in body: should end as **converted**.
-- Trap `six-tags`, in tags: should end as **reported**.
+- Trap `six-tags`, in tags: should end as **adapted**.
 - Trap `slug-taken`, in retaining-walls: should end as **adapted**.
 
 ### `page-about`
@@ -503,11 +503,19 @@ The posts page.
 
 - Trap `body-nobody-sees`, in body: should end as **excluded**.
 
-### `page-services` and 7 more
+### `page-services`
+
+“Services”: page, publish, 2019-02-18, number 2020. Patterns: TYPE-02, BODY-06, URL-01.
+
+The top of the services pages.
+
+**Why it is here.** The root of the tree, so its address is its own slug, and nothing has to change.
+
+### `page-traffic` and 6 more
 
 page, publish, 2019-02-18. Patterns: TYPE-02, BODY-06, URL-01.
 
-Also `page-traffic`, `page-structures`, `page-junction-design`, `page-signal-timing`, `page-culverts`, `page-sustainable-drainage`, `page-retaining-walls`.
+Also `page-structures`, `page-junction-design`, `page-signal-timing`, `page-culverts`, `page-sustainable-drainage`, `page-retaining-walls`.
 
 The services pages, three levels of them, rewritten in one week in February.
 

@@ -16,3 +16,13 @@ What surprised us while building this, for whoever writes it up.
 - **Merging a second import works.** A change in WordPress and a change in Coho to the same
   entry both survive, and only a change to the same field is a conflict. Tried by hand on
   2026-12-23. `make drift` will make it repeatable.
+- **WordPress shrinks a large picture and calls the small one the file.** The original is beside
+  it, and only the picture's metadata says so. Five of ours were smaller than what was uploaded.
+- **A block's HTML has holes in it.** WordPress keeps the blocks inside a block apart from its
+  own HTML, so a list read the easy way has no items.
+- **Six tags became five.** One post had six where the field takes five, until "Drainage" and
+  "drainage " turned out to be one tag. We had expected to have to drop one.
+- **Slugs collide more than you would think.** WordPress lets a page, a category, a tag, and a
+  sector share one. Seven items here needed another slug. Their addresses did not change.
+- **An author is a login.** One is called admin and wrote eight posts, one never had a page, and
+  one is "Tom O." where the team page says "Tom Okafor". Only the login's number matches them.

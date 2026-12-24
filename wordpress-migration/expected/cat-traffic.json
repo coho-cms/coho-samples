@@ -1,0 +1,13 @@
+{
+  "type": "category",
+  "slug": "traffic",
+  "fields": {
+    "_name": "Traffic",
+    "path": {
+      "en-US": "/category/traffic/"
+    },
+    "name": {
+      "en-US": "Traffic"
+    }
+  }
+}

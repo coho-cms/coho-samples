@@ -1,0 +1,19 @@
+{
+  "type": "blogPost",
+  "slug": "what-the-council-said",
+  "fields": {
+    "_name": "What the council said",
+    "path": {
+      "en-US": "/2014/07/what-the-council-said/"
+    },
+    "title": {
+      "en-US": "What the council said"
+    },
+    "body": {
+      "en-US": "We asked for a meeting about the wall. The council said, “We don’t have a wall.”\n\nWe sent a photograph.\n\nThey said it was a very good photograph, and that it was not their wall. It took until October to find out whose it was. It was ours to fix either way."
+    },
+    "layout": "standard",
+    "publishedAt": "2014-07-21T14:30:00Z",
+    "author": "entry:marguerite-spall"
+  }
+}

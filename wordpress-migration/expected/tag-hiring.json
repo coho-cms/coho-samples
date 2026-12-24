@@ -1,0 +1,11 @@
+{
+  "type": "tag",
+  "slug": "hiring",
+  "fields": {
+    "_name": "Hiring",
+    "path": {
+      "en-US": "/tag/hiring/"
+    },
+    "name": "Hiring"
+  }
+}

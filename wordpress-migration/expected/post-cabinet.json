@@ -1,0 +1,32 @@
+{
+  "type": "blogPost",
+  "slug": "what-is-in-the-gray-cabinet",
+  "fields": {
+    "_name": "What is in the gray cabinet",
+    "path": {
+      "en-US": "/2019/09/what-is-in-the-gray-cabinet/"
+    },
+    "title": {
+      "en-US": "What is in the gray cabinet"
+    },
+    "summary": {
+      "en-US": "Every signal junction has one. Hardly anybody has seen inside."
+    },
+    "body": {
+      "en-US": "Every signal junction has a gray cabinet on the corner. It holds the controller, which decides who goes.\n\n> It is a clock that has met some traffic.\n>\n> — Priya Shah\n\n## What it knows\n\n| It is told | It decides |\n| --- | --- |\n| A car is waiting | Whether to give it a turn |\n| Nobody is waiting | Whether to skip that arm |\n| Somebody pressed the button | When to let them cross |\n\nIt does not know about the football. You have to tell it about the football."
+    },
+    "layout": "standard",
+    "publishedAt": "2019-09-02T14:30:00Z",
+    "author": "entry:priya-shah",
+    "categories": [
+      "entry:signals"
+    ],
+    "tags": [
+      "entry:traffic-tag"
+    ],
+    "image": "asset:signal-cabinet-2204",
+    "seoDescription": {
+      "en-US": "Every signal junction has a gray cabinet. This is what is inside."
+    }
+  }
+}

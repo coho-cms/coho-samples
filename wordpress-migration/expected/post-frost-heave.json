@@ -1,0 +1,30 @@
+{
+  "type": "blogPost",
+  "slug": "frost-heave-explained-slowly",
+  "fields": {
+    "_name": "Frost heave, explained slowly",
+    "path": {
+      "en-US": "/2014/12/frost-heave-explained-slowly/"
+    },
+    "title": {
+      "en-US": "Frost heave, explained slowly"
+    },
+    "body": {
+      "en-US": "People think a road lifts in winter because water swells when it freezes. It does swell, by about a tenth, and that is not enough.\n\n### What really happens\n\nAs the ground freezes from the top, water is drawn up from below and freezes in layers. Each layer is a lens of ice, and it keeps growing for as long as the cold lasts and the water keeps coming.\n\n### Three things it needs\n\nCold, water, and a soil fine enough to draw one up to meet the other. Take away any one and the road stays where you put it.\n\nYou cannot do much about the cold. That leaves drains and stone, which is most of what we do.\n\n> Keep the water out and the winter is somebody else's problem.\n>\n> — Marguerite Spall"
+    },
+    "layout": "standard",
+    "publishedAt": "2014-12-08T15:30:00Z",
+    "author": "entry:marguerite-spall",
+    "categories": [
+      "entry:field-notes"
+    ],
+    "tags": [
+      "entry:drainage-tag",
+      "entry:winter"
+    ],
+    "image": "asset:frost-heave-146",
+    "seoTitle": {
+      "en-US": "Frost Heave: Causes, Ice Lenses and How to Prevent It"
+    }
+  }
+}

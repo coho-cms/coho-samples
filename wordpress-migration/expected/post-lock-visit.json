@@ -1,0 +1,28 @@
+{
+  "type": "blogPost",
+  "slug": "a-day-out-at-the-lock",
+  "fields": {
+    "_name": "A day out at the lock",
+    "path": {
+      "en-US": "/2014/05/a-day-out-at-the-lock/"
+    },
+    "title": {
+      "en-US": "A day out at the lock"
+    },
+    "body": {
+      "en-US": "We went to look at a canal lock. Nobody was paying us to.\n\nA lock is two gates and some patience. The gates meet at an angle, pointing at the higher water, so the water that wants to get through is what holds them shut.\n\n![An arch dam, cut open to show the turbines](asset:01-dam-142 \"The dam\")\n\n![A canal lock between two water levels](asset:02-canal-lock-143 \"The lock\")\n\n![Lock gates, closed against the higher water](asset:lock-gates-144)\n\nWe have since used that idea in a flap valve, and told nobody where it came from."
+    },
+    "layout": "standard",
+    "publishedAt": "2014-05-19T16:00:00Z",
+    "author": "entry:marguerite-spall",
+    "categories": [
+      "entry:field-notes"
+    ],
+    "tags": [
+      "entry:history"
+    ],
+    "seoDescription": {
+      "en-US": "A lock is two gates and some patience."
+    }
+  }
+}

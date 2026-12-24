@@ -1,0 +1,12 @@
+{
+  "type": "tag",
+  "slug": "drainage-tag",
+  "fields": {
+    "_name": "Drainage",
+    "path": {
+      "en-US": "/tag/drainage/"
+    },
+    "name": "Drainage",
+    "description": "What happens to the water once the road is down."
+  }
+}

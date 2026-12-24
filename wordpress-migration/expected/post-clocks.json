@@ -1,0 +1,28 @@
+{
+  "type": "blogPost",
+  "slug": "the-clocks-went-back",
+  "fields": {
+    "_name": "The clocks went back, and so did the signals",
+    "path": {
+      "en-US": "/2014/11/the-clocks-went-back/"
+    },
+    "title": {
+      "en-US": "The clocks went back, and so did the signals"
+    },
+    "body": {
+      "en-US": "I am standing at a junction at half past one in the morning, for the second time tonight.\n\nSignals keep a timetable. When the clocks change, the controller has to change with them, and an old one sometimes needs to be told. This one did.\n\nIf your road is busy at the wrong hour next week, look up. It may not be the drivers."
+    },
+    "layout": "standard",
+    "publishedAt": "2014-11-02T07:30:00Z",
+    "author": "entry:priya-shah",
+    "categories": [
+      "entry:signals"
+    ],
+    "tags": [
+      "entry:traffic-tag"
+    ],
+    "seoDescription": {
+      "en-US": "Signals keep a timetable, and an old controller has to be told about the clocks."
+    }
+  }
+}

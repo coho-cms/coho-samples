@@ -1,0 +1,24 @@
+{
+  "type": "blogPost",
+  "slug": "mill-lane-car-park-drawings",
+  "fields": {
+    "_name": "Mill Lane car park: drawings",
+    "path": {
+      "en-US": "/2017/09/mill-lane-car-park-drawings/"
+    },
+    "title": {
+      "en-US": "Mill Lane car park: drawings"
+    },
+    "body": {
+      "en-US": "The drawings for the car park are ready. There are 48 spaces, two of them wide enough for the minibus.\n\n[Site plan (PDF)](asset:site-plan-1021)\\\nAll sheets (zip)\n\nThe earlier [site plan](asset:site-plan-1020) is for Elm Street. Please check which one you have open."
+    },
+    "layout": "standard",
+    "publishedAt": "2017-09-11T20:00:00Z",
+    "tags": [
+      "entry:drainage-tag"
+    ],
+    "seoDescription": {
+      "en-US": "The drawings for the Mill Lane car park."
+    }
+  }
+}

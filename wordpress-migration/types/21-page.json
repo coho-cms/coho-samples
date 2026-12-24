@@ -1,0 +1,11 @@
+{
+  "_name": "Page",
+  "traits": ["seo", "routable"],
+  "fields": [
+    { "id": "title", "name": "Title", "type": "text", "required": true, "localized": true, "max": 140 },
+    { "id": "parent", "name": "Parent page", "type": "reference", "of": ["page"] },
+    { "id": "sortOrder", "name": "Sort order", "type": "integer" },
+    { "id": "image", "name": "Image", "type": "asset", "accept": ["image/*"] },
+    { "id": "sections", "name": "Sections", "type": "repeater", "of": ["hero", "richText", "pullQuote", "imageGallery", "callToAction", "contentList", "sharedSectionLink"] }
+  ]
+}

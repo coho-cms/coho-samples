@@ -1,0 +1,13 @@
+{
+  "type": "category",
+  "slug": "structures-category",
+  "fields": {
+    "_name": "Structures & walls",
+    "path": {
+      "en-US": "/category/structures/"
+    },
+    "name": {
+      "en-US": "Structures & walls"
+    }
+  }
+}

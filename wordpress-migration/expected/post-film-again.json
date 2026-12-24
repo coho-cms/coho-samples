@@ -1,0 +1,22 @@
+{
+  "type": "blogPost",
+  "slug": "that-film-again",
+  "fields": {
+    "_name": "That film again",
+    "path": {
+      "en-US": "/2019/07/that-film-again/"
+    },
+    "title": {
+      "en-US": "That film again"
+    },
+    "body": {
+      "en-US": "Two of you asked for the link from [five years ago](/2014/06/two-films-worth-ten-minutes/). Here it is.\n\n<https://vimeo.com/76979871>"
+    },
+    "layout": "standard",
+    "publishedAt": "2019-07-08T14:00:00Z",
+    "author": "entry:priya-shah",
+    "categories": [
+      "entry:signals"
+    ]
+  }
+}

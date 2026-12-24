@@ -1,0 +1,7 @@
+{
+  "_name": "Shared section",
+  "fields": [
+    { "id": "title", "name": "Title", "type": "text", "required": true, "localized": true, "max": 140 },
+    { "id": "body", "name": "Body", "type": "longText", "required": true, "localized": true, "textFormat": "markdown" }
+  ]
+}

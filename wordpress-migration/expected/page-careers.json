@@ -1,0 +1,26 @@
+{
+  "type": "page",
+  "slug": "careers",
+  "fields": {
+    "_name": "Careers",
+    "path": {
+      "en-US": "/careers/"
+    },
+    "title": {
+      "en-US": "Careers"
+    },
+    "sortOrder": 50,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "We hire about one person a year, and we take our time over it.\n\nIf you like being outdoors and do not mind being told you are wrong, write to us from the [contact page](/contact/)."
+        }
+      }
+    ],
+    "seoDescription": {
+      "en-US": "We hire about one person a year, and we take our time over it."
+    }
+  }
+}

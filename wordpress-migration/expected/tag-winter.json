@@ -1,0 +1,11 @@
+{
+  "type": "tag",
+  "slug": "winter",
+  "fields": {
+    "_name": "Winter",
+    "path": {
+      "en-US": "/tag/winter/"
+    },
+    "name": "Winter"
+  }
+}

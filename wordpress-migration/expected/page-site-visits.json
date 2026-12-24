@@ -1,0 +1,31 @@
+{
+  "type": "page",
+  "slug": "site-visits",
+  "fields": {
+    "_name": "Site visits",
+    "path": {
+      "en-US": "/site-visits/"
+    },
+    "title": {
+      "en-US": "Site visits"
+    },
+    "sortOrder": 60,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "We like visitors. We like them more when we know they are coming."
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "sharedSectionLink",
+        "section": "entry:safety-notice"
+      }
+    ],
+    "seoDescription": {
+      "en-US": "How to visit one of our sites, and what to wear."
+    }
+  }
+}

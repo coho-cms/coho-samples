@@ -1,0 +1,32 @@
+{
+  "type": "blogPost",
+  "slug": "retaining-walls-blog-post",
+  "fields": {
+    "_name": "Retaining walls – a short defence",
+    "path": {
+      "en-US": "/2015/02/retaining-walls/"
+    },
+    "title": {
+      "en-US": "Retaining walls – a short defence"
+    },
+    "body": {
+      "en-US": "A retaining wall is blamed for a great many things that are the fault of water.\n\n![Arrows show the soil pushing on a wall](asset:retaining-wall-148)\n\nDry soil leans on a wall. Wet soil leans a good deal harder, and the water in it leans as well. So most of designing a wall is giving the water a way out: a drain behind it, and holes that somebody has not painted over.\n\nWe looked at the same thing from underneath in [A word for clay pipe](/2014/06/a-word-for-clay-pipe/), and in [the one about frost](/2014/12/frost-heave-explained-slowly/)."
+    },
+    "layout": "standard",
+    "publishedAt": "2015-02-09T15:30:00Z",
+    "author": "entry:marguerite-spall",
+    "categories": [
+      "entry:structures-category"
+    ],
+    "tags": [
+      "entry:drainage-tag",
+      "entry:surveys",
+      "entry:winter",
+      "entry:history",
+      "entry:retaining-walls"
+    ],
+    "seoDescription": {
+      "en-US": "A wall is blamed for a great many things that are the fault of water."
+    }
+  }
+}

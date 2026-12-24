@@ -16,7 +16,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 
 @dataclass(frozen=True)
@@ -43,13 +43,30 @@ class Site:
         self.posts = {r["id"]: r for r in self.records if r["kind"] == "post"}
         self.terms = {r["id"]: r for r in self.records if r["kind"] == "term"}
         self.attachments = {r["id"]: r for r in self.records if r["kind"] == "attachment"}
+        self.users = {r["id"]: r for r in self.records if r["kind"] == "user"}
         self.host = urlsplit(self.info["address"]).netloc
+        # The site's other names, which are still in old bodies. Add any that yours has had.
+        self.hosts = {self.host, f"www.{self.host}", f"staging.{self.host}"}
+        self.uploads = urlsplit(self.info["uploads"]).path + "/"
         self.language = self.info["language"]
         # Every address a visitor could open. A link to anything else goes in the report.
         self.paths = {"/"} | {
-            self.path_of(r) for r in [*self.posts.values(), *self.terms.values()]
-            if r["url"] and r.get("status", "publish") == "publish"
+            self.path_of(r) for r in [*self.posts.values(), *self.terms.values(), *self.users.values()]
+            if r["url"] and r.get("status", "publish") == "publish" and not r.get("has_password") and r.get("type") != "wp_block"
         }
+        # Every file by every address it has, since WordPress makes smaller copies and links to those.
+        self.files: dict[str, int] = {}
+        for number, a in self.attachments.items():
+            folder = a["file"].rpartition("/")[0]
+            for name in [a["file"], a["original"], *(f"{folder}/{size}" for size in a["sizes"])]:
+                self.files[name] = number
+
+    def is_here(self, url: str) -> bool:
+        return urlsplit(url).netloc in {"", *self.hosts}
+
+    def file_at(self, url: str) -> int | None:
+        path = unquote(urlsplit(url).path)
+        return self.files.get(path.removeprefix(self.uploads)) if self.is_here(url) else None
 
     def path_of(self, record: dict[str, Any]) -> str:
         return urlsplit(record["url"]).path or "/"
@@ -59,18 +76,24 @@ class Fields:
     """One item's custom fields, by its definitions."""
 
     # Rows WordPress keeps on an item for itself, and rows read by name elsewhere.
-    KNOWN = {"_thumbnail_id", "_edit_lock", "_edit_last", "_fixture_key", "_wp_page_template"}
+    KNOWN = {"_thumbnail_id", "_edit_lock", "_edit_last", "_fixture_key"}
 
     def __init__(self, site: Site, record: dict[str, Any]) -> None:
         self.meta: dict[str, Any] = record["meta"]
         self.html: dict[str, str] = record["html"]
         self.used: set[str] = set()
+        self.damaged: list[str] = record["damaged"]
         self.values: dict[str, Any] = {}
         for key in record["fields"]:
             self.values |= self._all(site.groups[key], "")
 
     def __getitem__(self, name: str) -> Any:
         return self.values[name]
+
+    def raw(self, key: str) -> Any:
+        """A row that no definition describes, by its own name."""
+        self.used.add(key)
+        return self.meta.get(key)
 
     def _all(self, definitions: list[dict[str, Any]], prefix: str) -> dict[str, Any]:
         return {d["name"]: self._read(d, prefix + d["name"]) for d in definitions}
@@ -120,7 +143,7 @@ class Fields:
 
         return [
             key for key, value in self.meta.items()
-            if key not in self.used and key not in self.KNOWN and not is_partner(key, value) and not is_empty_frame(key, value)
+            if key not in self.used and key not in self.damaged and key not in self.KNOWN and not is_partner(key, value) and not is_empty_frame(key, value)
         ]
 
 

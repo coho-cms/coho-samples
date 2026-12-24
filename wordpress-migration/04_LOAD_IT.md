@@ -12,14 +12,19 @@ make verify PROJECT=spall-ravel
 
 ```
 Made the branch import/wordpress, from v0.0.x.
-20 files uploaded, and 0 there already.
-  types           15 created     0 updated     0 unchanged
-  category         6 created     0 updated     0 unchanged
+32 files uploaded, and 0 there already.
+  types           22 created     0 updated     0 unchanged
+  category        13 created     0 updated     0 unchanged
+  tag             12 created     0 updated     0 unchanged
   office           3 created     0 updated     0 unchanged
-  teamMember       4 created     0 updated     0 unchanged
+  teamMember       5 created     0 updated     0 unchanged
   project         10 created     0 updated     0 unchanged
-  in all          38 created     0 updated     0 unchanged
-23 entries read back as they were sent.
+  sharedSection     1 created     0 updated     0 unchanged
+  page            18 created     0 updated     0 unchanged
+  blogPost        30 created     0 updated     0 unchanged
+  in all         114 created     0 updated     0 unchanged
+15 files named in bodies are recorded.
+92 entries read back as they were sent.
 ```
 
 It all goes to a branch of its own, called `import/wordpress`. Look at it there, and merge it
@@ -29,7 +34,7 @@ version branch.
 Run it again, and it writes nothing:
 
 ```
-  in all           0 created     0 updated    38 unchanged
+  in all           0 created     0 updated   114 unchanged
 ```
 
 ## Rehearse it, and then do it again
@@ -58,5 +63,5 @@ stays in Coho until you delete it.
 
 ## What you have now
 
-Ten projects, with their people, offices, and drawings, and nothing in them that knows it came
-from WordPress. Which framework reads them is up to you.
+Thirty posts, eighteen pages, and ten projects, with their people, offices, and pictures, and
+nothing in them that knows it came from WordPress. Which framework reads them is up to you.

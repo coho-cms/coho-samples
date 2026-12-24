@@ -1,0 +1,26 @@
+{
+  "type": "page",
+  "slug": "downloads",
+  "fields": {
+    "_name": "Downloads",
+    "path": {
+      "en-US": "/downloads/"
+    },
+    "title": {
+      "en-US": "Downloads"
+    },
+    "sortOrder": 40,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "## For clients\n\n[Capability statement (PDF)](asset:capability-statement-1026)\n\n## For the office\n\nFee proposal template (Word)\\\nSite induction form (Word)\\\nElm Street levels (zip)"
+        }
+      }
+    ],
+    "seoDescription": {
+      "en-US": "Our capability statement, and the forms the office uses."
+    }
+  }
+}

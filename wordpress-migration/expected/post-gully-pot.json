@@ -1,0 +1,29 @@
+{
+  "type": "blogPost",
+  "slug": "the-gully-pot-does-one-job",
+  "fields": {
+    "_name": "The gully pot does one job",
+    "path": {
+      "en-US": "/2014/10/the-gully-pot-does-one-job/"
+    },
+    "title": {
+      "en-US": "The gully pot does one job"
+    },
+    "body": {
+      "en-US": "A gully pot is a bucket under a grating. Its job is to catch the grit before the grit reaches the pipe.\n\n![A gully pot in section](asset:gully-pot-147)\n\nIt can only do that if somebody empties it.\n\nNobody rings me until it rains.\n\nWe now ask when the pots were last emptied before we look at anything else. It has saved two clients a new pipe."
+    },
+    "layout": "standard",
+    "publishedAt": "2014-10-06T14:30:00Z",
+    "author": "entry:marguerite-spall",
+    "categories": [
+      "entry:drainage"
+    ],
+    "tags": [
+      "entry:drainage-tag",
+      "entry:surveys"
+    ],
+    "seoDescription": {
+      "en-US": "A gully pot catches the grit before the pipe does, if somebody empties it."
+    }
+  }
+}

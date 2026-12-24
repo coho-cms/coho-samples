@@ -1,0 +1,32 @@
+{
+  "type": "page",
+  "slug": "services-structures",
+  "fields": {
+    "_name": "Structures",
+    "path": {
+      "en-US": "/services/structures/"
+    },
+    "title": {
+      "en-US": "Structures"
+    },
+    "parent": "entry:services",
+    "sortOrder": 3,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "Small ones. Retaining walls, headwalls, and the odd footbridge. If it needs a crane with a name, ring somebody else."
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "sharedSectionLink",
+        "section": "entry:safety-notice"
+      }
+    ],
+    "seoDescription": {
+      "en-US": "Retaining walls, headwalls, and the odd footbridge."
+    }
+  }
+}

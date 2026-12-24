@@ -1,0 +1,25 @@
+{
+  "type": "blogPost",
+  "slug": "two-films-worth-ten-minutes",
+  "fields": {
+    "_name": "Two films worth ten minutes",
+    "path": {
+      "en-US": "/2014/06/two-films-worth-ten-minutes/"
+    },
+    "title": {
+      "en-US": "Two films worth ten minutes"
+    },
+    "body": {
+      "en-US": "Somebody asked what we watch at lunch.\n\n<https://vimeo.com/76979871>\n\nThe second one is on YouTube.\n\n<https://www.youtube.com/watch?v=M7lc1UVf-VE>\n\nNeither is about traffic signals. We needed a rest."
+    },
+    "layout": "standard",
+    "publishedAt": "2014-06-02T14:00:00Z",
+    "author": "entry:priya-shah",
+    "categories": [
+      "entry:signals"
+    ],
+    "seoDescription": {
+      "en-US": "Two films we watch at lunch. Neither is about traffic signals."
+    }
+  }
+}

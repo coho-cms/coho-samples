@@ -1,0 +1,12 @@
+{
+  "type": "tag",
+  "slug": "traffic-tag",
+  "fields": {
+    "_name": "Traffic",
+    "path": {
+      "en-US": "/tag/traffic/"
+    },
+    "name": "Traffic",
+    "description": "Signals, roundabouts, flow and the people who sit in it."
+  }
+}

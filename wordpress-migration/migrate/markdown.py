@@ -2,6 +2,8 @@
 HTML to Markdown, for the HTML a WordPress body really has. Small on purpose: a tag it does
 not know is named in `unknown`, with its text kept, so the report can say so. A library that
 quietly dropped it would look better and be worse.
+
+What a link or a picture should become is not decided here. The caller says, with two functions.
 """
 
 from __future__ import annotations
@@ -9,11 +11,21 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
-from typing import Callable
+from typing import Any, Callable
 
 VOID = {"br", "hr", "img", "input", "source", "wbr"}
-BLOCKS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "blockquote", "hr", "div"}
-INLINE = {"em", "i", "strong", "b", "a", "br", "code", "span"}
+BLOCKS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "blockquote", "hr", "div", "figure", "table"}
+INLINE = {"em", "i", "strong", "b", "a", "br", "code", "span", "img", "cite", "figcaption"}
+
+
+@dataclass
+class Markdown:
+    text: str
+    unknown: list[str]
+    # Tables that had merged cells, which Markdown has no way to say.
+    flattened: int
+    # Captions with emphasis or a link in them, which a picture's title has no room for.
+    plainer: int = 0
 
 
 @dataclass
@@ -46,18 +58,47 @@ class Tree(HTMLParser):
         self.open[-1].children.append(data)
 
 
-def to_markdown(html: str, link: Callable[[str], str] = lambda url: url) -> tuple[str, list[str]]:
-    """The Markdown, and the tags that had no Markdown to become. [link] rewrites each address."""
+def tree_of(html: str) -> Node:
     tree = Tree()
     tree.feed(html)
     tree.close()
+    return tree.root
+
+
+def to_text(html: str) -> str:
+    """The words, on one line."""
+    return " ".join(text_of(tree_of(re.sub(r"</(p|h\d|li|div)>|<br ?/?>", " ", html))).split())
+
+
+def to_markdown(
+    html: str,
+    link: Callable[[str], str | None] = lambda url: url,
+    image: Callable[[dict[str, str]], tuple[str, str] | None] = lambda attributes: (attributes.get("src", ""), attributes.get("alt", "")),
+) -> Markdown:
+    """
+    [link] gives the address to use, or nothing, and then only the words stay. [image] is given
+    the tag's attributes, and gives an address and alternative text, or nothing.
+    """
     unknown: list[str] = []
+    flattened = plainer = 0
+
+    def picture(node: Node, caption: str = "") -> str:
+        found = image(node.attributes)
+        if not found:
+            return ""
+        source, alt = found
+        title = ' "' + caption.replace("\\", "").replace('"', '\\"') + '"' if caption else ""
+        return f"![{escape(alt)}]({source}{title})"
 
     def inline(nodes: list[Node | str]) -> str:
         out = ""
         for node in nodes:
             if isinstance(node, str):
-                out += escape(re.sub(r"\s+", " ", node))
+                words = escape(re.sub(r"\s+", " ", node))
+                out += words.lstrip() if out.endswith("\\\n") else words
+                continue
+            if node.tag == "img":
+                out += picture(node)
                 continue
             inside = inline(node.children)
             if node.tag in ("em", "i"):
@@ -69,14 +110,64 @@ def to_markdown(html: str, link: Callable[[str], str] = lambda url: url) -> tupl
             elif node.tag == "br":
                 out = out.rstrip(" ") + "\\\n"
             elif node.tag == "a" and node.attributes.get("href"):
-                out += f"[{inside}]({link(node.attributes['href'])})"
+                href = node.attributes["href"]
+                if find(node, "img") and re.search(r"\.(jpe?g|png|gif|webp|svg)$", href, re.I):
+                    # A picture that opens itself, larger. Coho serves it at any size.
+                    out += inside
+                elif text_of(node).strip() == href:
+                    out += f"<{link(href) or href}>"
+                else:
+                    to = link(href)
+                    out += f"[{inside.strip()}]({to})" if to else inside
             else:
                 if node.tag not in INLINE:
                     unknown.append(node.tag)
                 out += inside
         return out
 
+    def table(node: Node) -> list[str]:
+        """Merged cells are filled in, so that every cell says what it said by where it was."""
+        nonlocal flattened
+        rows = [r for part in node.children if isinstance(part, Node) for r in ([part] if part.tag == "tr" else part.children) if isinstance(r, Node) and r.tag == "tr"]
+        grid: dict[tuple[int, int], str] = {}
+        after: list[str] = []
+        merged = False
+        heads = 1
+        for y, row in enumerate(rows):
+            x = 0
+            cells = [c for c in row.children if isinstance(c, Node) and c.tag in ("td", "th")]
+            for cell in cells:
+                while (y, x) in grid:
+                    x += 1
+                wide, high = (int(cell.attributes.get(k) or 1) for k in ("colspan", "rowspan"))
+                merged = merged or wide > 1 or high > 1
+                if y == 0:
+                    heads = max(heads, high)
+                words = cell_words(cell)
+                if y >= heads and len(cells) == 1 and wide > 1 and wide >= max(k[1] for k in grid) + 1:
+                    # One cell across the whole table is a note about it, and not a row in it.
+                    after.append(words)
+                    continue
+                for dy in range(high):
+                    for dx in range(wide):
+                        grid[y + dy, x + dx] = words
+        flattened += merged
+        if not grid:
+            return after
+        width = max(x for _, x in grid) + 1
+        tall = sorted({y for y, _ in grid})
+        head = [": ".join(dict.fromkeys(re.sub(r"\*\*", "", grid.get((y, x), "")) for y in tall[:heads])) for x in range(width)]
+        lines = [head, ["---"] * width] + [[grid.get((y, x), "") for x in range(width)] for y in tall[heads:]]
+        return ["\n".join("| " + " | ".join(line) + " |" for line in lines), *after]
+
+    def cell_words(cell: Node) -> str:
+        flat: list[Node | str] = []
+        for child in cell.children:
+            flat += [*child.children, " "] if isinstance(child, Node) and child.tag in ("p", "div") else [child]
+        return " ".join(inline(flat).replace("\\\n", " ").replace("|", "\\|").split())
+
     def blocks(nodes: list[Node | str]) -> list[str]:
+        nonlocal plainer
         out: list[str] = []
         loose: list[Node | str] = []
 
@@ -99,7 +190,10 @@ def to_markdown(html: str, link: Callable[[str], str] = lambda url: url) -> tupl
             elif node.tag == "hr":
                 out.append("---")
             elif node.tag == "blockquote":
-                out.append("\n".join(f"> {line}".rstrip() for line in "\n\n".join(blocks(node.children)).split("\n")))
+                who = find(node, "cite", deep=False)
+                said = [n for n in node.children if n is not who]
+                by = [f"— {inline(who.children).strip()}"] if who and text_of(who).strip() else []
+                out.append("\n".join(f"> {line}".rstrip() for line in "\n\n".join(blocks(said) + by).split("\n")))
             elif node.tag in ("ul", "ol"):
                 items = [n for n in node.children if isinstance(n, Node) and n.tag == "li"]
                 rows = []
@@ -110,12 +204,31 @@ def to_markdown(html: str, link: Callable[[str], str] = lambda url: url) -> tupl
                     body = "".join(("" if i == 0 else "\n" if re.match(r"- |\d+\. ", part) else "\n\n") + part for i, part in enumerate(parts))
                     rows.append(mark + re.sub(r"\n(?=[^\n])", "\n" + " " * len(mark), body))
                 out.append("\n".join(rows))
+            elif node.tag == "table":
+                out += table(node)
+            elif node.tag == "figure" and (caption := find(node, "figcaption", deep=False)):
+                pictures = find(node, "img")
+                rest = [n for n in node.children if n is not caption]
+                words = text_of(caption).strip()
+                if len(pictures) == 1 and not find(node, "table"):
+                    plainer += any(isinstance(c, Node) for c in caption.children)
+                    out += [shown] if (shown := picture(pictures[0], " ".join(words.split()))) else []
+                else:
+                    out += [*blocks(rest), *([lead(inline(caption.children).strip())] if words else [])]
             else:
                 out += blocks(node.children)
         settle()
         return out
 
-    return "\n\n".join(blocks(tree.root.children)), sorted(set(unknown))
+    text = "\n\n".join(blocks(tree_of(html).children))
+    return Markdown(text, sorted(set(unknown)), flattened, plainer)
+
+
+def find(node: Node, tag: str, deep: bool = True) -> Any:
+    """Every [tag] inside, or with [deep] off, the first one directly inside."""
+    if not deep:
+        return next((c for c in node.children if isinstance(c, Node) and c.tag == tag), None)
+    return [n for c in node.children if isinstance(c, Node) for n in ([c] if c.tag == tag else []) + find(c, tag)]
 
 
 def text_of(node: Node) -> str:

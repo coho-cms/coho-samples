@@ -1,0 +1,29 @@
+{
+  "type": "blogPost",
+  "slug": "we-are-looking-for-a-drainage-engineer",
+  "fields": {
+    "_name": "We are looking for a drainage engineer",
+    "path": {
+      "en-US": "/2019/08/we-are-looking-for-a-drainage-engineer/"
+    },
+    "title": {
+      "en-US": "We are looking for a drainage engineer"
+    },
+    "body": {
+      "en-US": "Somebody who will lift a cover and look, and then write down what was there.\n\n[How to apply](/careers/)"
+    },
+    "layout": "standard",
+    "publishedAt": "2019-08-05T14:00:00Z",
+    "categories": [
+      "entry:news"
+    ],
+    "tags": [
+      "entry:drainage-tag",
+      "entry:hiring"
+    ],
+    "featured": true,
+    "seoDescription": {
+      "en-US": "Somebody who will lift a cover and look, and then write down what was there."
+    }
+  }
+}

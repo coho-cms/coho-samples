@@ -1,0 +1,13 @@
+{
+  "type": "sharedSection",
+  "slug": "safety-notice",
+  "fields": {
+    "_name": "Safety notice",
+    "title": {
+      "en-US": "Safety notice"
+    },
+    "body": {
+      "en-US": "**Coming to one of our sites?** Sign in first. Boots, hat, and vest go on before the gate, not after it. If you cannot find anybody, ring 555-0142 and wait where you are."
+    }
+  }
+}

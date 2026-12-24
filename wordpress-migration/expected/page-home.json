@@ -1,0 +1,67 @@
+{
+  "type": "page",
+  "slug": "home",
+  "fields": {
+    "_name": "Home",
+    "path": {
+      "en-US": "/"
+    },
+    "title": {
+      "en-US": "Home"
+    },
+    "sortOrder": 0,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "hero",
+        "heading": {
+          "en-US": "Junctions, drains, and small structures"
+        },
+        "image": "asset:03-interchange-2201"
+      },
+      {
+        "_id": "sections-1",
+        "_type": "richText",
+        "body": {
+          "en-US": "We are a civil engineering practice of twelve people. We look before we draw.\n\n## Lately"
+        }
+      },
+      {
+        "_id": "sections-2",
+        "_type": "contentList",
+        "contentType": "blogPost",
+        "count": 3
+      },
+      {
+        "_id": "sections-3",
+        "_type": "richText",
+        "body": {
+          "en-US": "## From the drainage desk"
+        }
+      },
+      {
+        "_id": "sections-4",
+        "_type": "contentList",
+        "contentType": "blogPost",
+        "count": 2,
+        "category": "entry:drainage"
+      },
+      {
+        "_id": "sections-5",
+        "_type": "callToAction",
+        "heading": {
+          "en-US": "Have a wet road?"
+        },
+        "text": {
+          "en-US": "Send us a photograph of it, on the day it was wet."
+        },
+        "linkLabel": {
+          "en-US": "Write to us"
+        },
+        "linkUrl": {
+          "en-US": "/contact/"
+        }
+      }
+    ]
+  }
+}

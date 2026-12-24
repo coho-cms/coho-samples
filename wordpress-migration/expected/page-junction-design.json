@@ -1,0 +1,32 @@
+{
+  "type": "page",
+  "slug": "services-traffic-junction-design",
+  "fields": {
+    "_name": "Junction design",
+    "path": {
+      "en-US": "/services/traffic/junction-design/"
+    },
+    "title": {
+      "en-US": "Junction design"
+    },
+    "parent": "entry:services-traffic",
+    "sortOrder": 1,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "Roundabouts, crossroads, and the ones that are neither. We model every arm at its peak, and we walk it at the hour it is worst."
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "sharedSectionLink",
+        "section": "entry:safety-notice"
+      }
+    ],
+    "seoDescription": {
+      "en-US": "Every arm modelled at its peak, and walked at the hour it is worst."
+    }
+  }
+}

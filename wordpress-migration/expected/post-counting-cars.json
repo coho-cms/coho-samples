@@ -1,0 +1,33 @@
+{
+  "type": "blogPost",
+  "slug": "counting-cars-by-hand",
+  "fields": {
+    "_name": "Counting cars by hand",
+    "path": {
+      "en-US": "/2014/04/counting-cars-by-hand/"
+    },
+    "title": {
+      "en-US": "Counting cars by hand"
+    },
+    "summary": {
+      "en-US": "A counter in the road tells you how many. A person with a clipboard tells you why. We still count one peak by hand on every job. It takes a flask, a folding chair, and somebody to take over at half past eight."
+    },
+    "body": {
+      "en-US": "A counter in the road tells you how many. A person with a clipboard tells you why.\n\nWe still count one peak by hand on every job. It takes a flask, a folding chair, and somebody to take over at half past eight.\n\n![Twelve groups of five on a tally sheet](asset:tally-sheet-141 \"Sixty cars, and one very long lorry.\")\n\nWhat the clipboard caught last week, and the counter did not:\n\n- a school crossing that ran four minutes late\n- a delivery van in the left lane from eight until nine\n- everybody turning round in the garage forecourt\n\nNone of that is in the numbers. All of it is in the design."
+    },
+    "layout": "standard",
+    "publishedAt": "2014-04-14T14:00:00Z",
+    "author": "entry:priya-shah",
+    "categories": [
+      "entry:field-notes",
+      "entry:traffic"
+    ],
+    "tags": [
+      "entry:traffic-tag",
+      "entry:surveys"
+    ],
+    "seoDescription": {
+      "en-US": "Why we still count one peak by hand on every job."
+    }
+  }
+}

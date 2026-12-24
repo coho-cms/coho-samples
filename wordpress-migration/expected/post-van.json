@@ -1,0 +1,30 @@
+{
+  "type": "blogPost",
+  "slug": "in-praise-of-the-van",
+  "fields": {
+    "_name": "In praise of the van",
+    "path": {
+      "en-US": "/2019/10/in-praise-of-the-van/"
+    },
+    "title": {
+      "en-US": "In praise of the van"
+    },
+    "body": {
+      "en-US": "![The van, parked level for once](asset:survey-van-2205)\n\nIt has a camera on a hundred meters of cable, two pumps, and a smell.\n\nWe have found more under roads with that camera than with any set of drawings.\n\nMileage: **do not ask**"
+    },
+    "layout": "standard",
+    "publishedAt": "2019-10-14T14:30:00Z",
+    "author": "entry:tom-okafor",
+    "categories": [
+      "entry:field-notes"
+    ],
+    "tags": [
+      "entry:culvert",
+      "entry:surveys"
+    ],
+    "image": "asset:survey-van-2205",
+    "seoDescription": {
+      "en-US": "A camera on a hundred meters of cable, two pumps, and a smell."
+    }
+  }
+}

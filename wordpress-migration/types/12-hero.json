@@ -1,0 +1,9 @@
+{
+  "_name": "Hero",
+  "kind": "component",
+  "fields": [
+    { "id": "heading", "name": "Heading", "type": "text", "required": true, "localized": true, "max": 140 },
+    { "id": "text", "name": "Text", "type": "longText", "localized": true, "textFormat": "markdown" },
+    { "id": "image", "name": "Image", "type": "asset", "accept": ["image/*"] }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "category",
+  "slug": "drainage",
+  "fields": {
+    "_name": "Drainage",
+    "path": {
+      "en-US": "/category/drainage/"
+    },
+    "name": {
+      "en-US": "Drainage"
+    }
+  }
+}

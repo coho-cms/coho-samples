@@ -1,0 +1,24 @@
+{
+  "type": "page",
+  "slug": "notes",
+  "fields": {
+    "_name": "Field notes",
+    "path": {
+      "en-US": "/notes/"
+    },
+    "title": {
+      "en-US": "Field notes"
+    },
+    "sortOrder": 30,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "contentList",
+        "contentType": "blogPost"
+      }
+    ],
+    "seoDescription": {
+      "en-US": "What we saw, and what we made of it."
+    }
+  }
+}

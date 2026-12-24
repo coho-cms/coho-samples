@@ -1,0 +1,18 @@
+{
+  "type": "blogPost",
+  "slug": "fog",
+  "fields": {
+    "_name": "Fog",
+    "path": {
+      "en-US": "/2017/11/fog/"
+    },
+    "title": {
+      "en-US": "Fog"
+    },
+    "body": {
+      "en-US": "The level could not see the staff, and the staff could not see the level.\n\n![Fog over a car park](https://photos.example.net/weather/fog-0117.jpg)\n\nWe went home. Survey tomorrow."
+    },
+    "layout": "standard",
+    "publishedAt": "2017-11-06T21:00:00Z"
+  }
+}

@@ -23,13 +23,14 @@ import argparse
 import html
 import json
 import os
+import re
 import sys
 import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from convert import Converter, Item, definitions
+from convert import Converter, Item, definitions, later, strings
 from source import Site
 
 HERE = Path(__file__).resolve().parent.parent
@@ -38,7 +39,7 @@ EXPECTED = HERE / "expected"
 LEDGER = HERE / "migrate" / "ledger.json"
 
 # Each tier links to the ones before it, and to itself.
-TIERS = ["category", "office", "teamMember", "project"]
+TIERS = ["category", "tag", "office", "teamMember", "project", "sharedSection", "page", "blogPost"]
 TRAITS = {"seo", "routable"}
 
 
@@ -95,6 +96,16 @@ def check(args: argparse.Namespace) -> None:
             what = "is not expected" if key not in theirs else "is missing" if key not in ours else "is not as expected"
             problems.append(f"{key} {what}: see expected/{key}.json")
 
+    # Three of the posts are also in the blog samples, typed in by hand. They have to come out the same.
+    sys.path.insert(0, str(HERE / "tools"))
+    from fixture import SAMPLES, SHARED
+
+    for key, path in SHARED.items():
+        ours_too, by_hand = ours[key]["fields"], json.loads((SAMPLES / path).read_text())
+        for name in ("title", "summary", "body", "publishedAt"):
+            if ours_too.get(name) != by_hand[name]:
+                problems.append(f"{key}: its {name} is not the one in {path}")
+
     # Every trap set on an item that was handled has to end the way its record says.
     by_key = {i.key: i for i in items if i.key}
     traps = 0
@@ -109,7 +120,7 @@ def check(args: argparse.Namespace) -> None:
                     problems.append(f"{key}: the trap {trap['id']} should be {trap['expect']} at {trap['where']}, and is {', '.join(sorted(got))}")
     if problems:
         sys.exit("\n".join(problems))
-    print(f"{len(ours)} entries are as expected, and {traps} traps ended as their records say.")
+    print(f"{len(ours)} entries are as expected, {len(SHARED)} match the blog samples, and {traps} traps ended as their records say.")
 
 
 def expect(args: argparse.Namespace) -> None:
@@ -248,6 +259,7 @@ def send(coho: Any, ref: Any, entries: list[dict[str, Any]]) -> dict[str, Any]:
 def verify(args: argparse.Namespace) -> None:
     _, project, ref = branch(args)
     items = converted(args, project.id)
+    assets_there = json.loads((DATA / "assets.json").read_text())["ids"]
     there = {e.id: e for e in ref.entries.iterate()}
     sent = {i.entry["id"]: i.entry for i in items if i.entry}
     problems = [f"{e['slug']} is not on the branch" for id_, e in sent.items() if id_ not in there]
@@ -255,8 +267,17 @@ def verify(args: argparse.Namespace) -> None:
         if id_ in there:
             got = {k: v for k, v in there[id_].fields.items() if k not in ("_slug", "_bodyAssets")}
             problems += [f"{entry['slug']}: {k} is not what was sent" for k in sorted(got.keys() | entry["body"].keys()) if got.get(k) != entry["body"].get(k)]
+    # A body names a picture by its slug, and a site is only sent the ones that Coho wrote down.
+    ids = {i.asset["slug"]: assets_there[i.source.split(":")[1]] for i in items if i.asset}
+    pictures = 0
+    for id_, entry in sent.items():
+        named = {ids[slug] for text in strings(entry["body"]) for slug in re.findall(r"\]\(asset:([a-z0-9-]+)", text)}
+        pictures += len(named)
+        if id_ in there and named - set(there[id_].fields.get("_bodyAssets") or []):
+            problems.append(f"{entry['slug']}: Coho did not record the files in its body, so a site cannot show them")
     if problems:
         sys.exit("\n".join(problems))
+    print(f"{pictures} files named in bodies are recorded.")
     extra = len(there.keys() - sent.keys())
     print(f"{len(sent)} entries read back as they were sent." + (f" {extra} others are on the branch." if extra else ""))
 
@@ -270,7 +291,7 @@ def report(args: argparse.Namespace) -> None:
     items = Converter(source, ledger=ledger()).run()
     done = {i.source for i in items}
     waiting = Counter(
-        r.get("type", "attachment") for r in source.records
+        (later(r) if r["kind"] == "post" else None) or r.get("type", "unused attachment") for r in source.records
         if r["kind"] in ("post", "term", "attachment") and f"{r['kind']}:{r['id']}" not in done
     )
     counts = Counter(i.outcome for i in items)

@@ -1,0 +1,11 @@
+{
+  "type": "tag",
+  "slug": "forms",
+  "fields": {
+    "_name": "Forms",
+    "path": {
+      "en-US": "/tag/forms/"
+    },
+    "name": "Forms"
+  }
+}

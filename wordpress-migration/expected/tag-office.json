@@ -1,0 +1,11 @@
+{
+  "type": "tag",
+  "slug": "office-tag",
+  "fields": {
+    "_name": "Office",
+    "path": {
+      "en-US": "/tag/office/"
+    },
+    "name": "Office"
+  }
+}

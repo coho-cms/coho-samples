@@ -1,0 +1,11 @@
+{
+  "type": "teamMember",
+  "slug": "marguerite-spall",
+  "fields": {
+    "_name": "Marguerite Spall",
+    "path": {
+      "en-US": "/author/mspall/"
+    },
+    "fullName": "Marguerite Spall"
+  }
+}

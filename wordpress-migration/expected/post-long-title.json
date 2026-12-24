@@ -1,0 +1,24 @@
+{
+  "type": "blogPost",
+  "slug": "please-read-this-before-you-come-to-site",
+  "fields": {
+    "_name": "Please read this before you come to site, before you park, and before you ask Tom where the drawings are, because the answer is that they are in the van and the van is in Mill Lane",
+    "path": {
+      "en-US": "/2017/06/please-read-this-before-you-come-to-site/"
+    },
+    "title": {
+      "en-US": "Please read this before you come to site, before you park, and before you ask Tom where the drawings are, because the answer is that they…"
+    },
+    "body": {
+      "en-US": "The title covers it.\n\nIf you have read this far: boots, hat, and vest. The [downloads page](/downloads/) has the form."
+    },
+    "layout": "standard",
+    "publishedAt": "2017-06-19T20:00:00Z",
+    "categories": [
+      "entry:news"
+    ],
+    "tags": [
+      "entry:office-tag"
+    ]
+  }
+}

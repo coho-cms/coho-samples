@@ -1,0 +1,25 @@
+{
+  "type": "blogPost",
+  "slug": "office-news",
+  "fields": {
+    "_name": "Office news (#1002)",
+    "path": {
+      "en-US": "/2017/04/office-news/"
+    },
+    "title": {
+      "en-US": "Office news"
+    },
+    "body": {
+      "en-US": "Three things.\n\n1. The new fee proposal template is up. Please stop using the old one.\n2. So is the site induction form.\n3. The kettle is not a planning matter."
+    },
+    "layout": "standard",
+    "publishedAt": "2017-04-03T20:00:00Z",
+    "categories": [
+      "entry:news"
+    ],
+    "tags": [
+      "entry:office-tag",
+      "entry:forms"
+    ]
+  }
+}

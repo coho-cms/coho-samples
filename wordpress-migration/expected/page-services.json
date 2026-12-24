@@ -1,0 +1,34 @@
+{
+  "type": "page",
+  "slug": "services",
+  "fields": {
+    "_name": "Services",
+    "path": {
+      "en-US": "/services/"
+    },
+    "title": {
+      "en-US": "Services"
+    },
+    "sortOrder": 20,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "We do three things, and we do them for people who own roads.\n\n- [Traffic](/services/traffic/): junctions, and the signals on them\n- [Drainage](/services/drainage/): where the water goes, and where it should\n- [Structures](/services/structures/): walls, and what is behind them"
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "sharedSectionLink",
+        "section": "entry:safety-notice"
+      }
+    ],
+    "seoTitle": {
+      "en-US": "Civil Engineering Services"
+    },
+    "seoDescription": {
+      "en-US": "Traffic, drainage, and structures. Three things, for people who own roads."
+    }
+  }
+}

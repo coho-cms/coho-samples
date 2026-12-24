@@ -1,0 +1,26 @@
+{
+  "type": "blogPost",
+  "slug": "we-have-an-office-in-leipzig",
+  "fields": {
+    "_name": "We have an office in Leipzig",
+    "path": {
+      "en-US": "/2024/02/we-have-an-office-in-leipzig/"
+    },
+    "title": {
+      "en-US": "We have an office in Leipzig"
+    },
+    "body": {
+      "en-US": "It has [an address](/offices/leipzig/), two desks, and a view of another office.\n\nThe drains are excellent. We checked before we signed."
+    },
+    "layout": "standard",
+    "publishedAt": "2024-02-05T15:00:00Z",
+    "author": "entry:anja-vogt",
+    "categories": [
+      "entry:news"
+    ],
+    "tags": [
+      "entry:office-tag"
+    ],
+    "image": "asset:leipzig-office-5020"
+  }
+}

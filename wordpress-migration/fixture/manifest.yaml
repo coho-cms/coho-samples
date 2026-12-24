@@ -127,11 +127,11 @@ records:
   - key: post-retaining-walls
     patterns: [URL-02, TAX-01, DATA-02]
     story: In defense of walls.
-    why: Links by number and to the staging site, six tags where the samples allow five, and a slug that a page and a tag have too.
+    why: Links by number and to the staging site, six tags where the samples allow five, until two of the six turn out to be one, and a slug that a page and a tag have too.
     traps:
       - { id: link-by-number, where: "?p=106", expect: converted }
       - { id: link-to-staging, where: body, expect: converted }
-      - { id: six-tags, where: tags, expect: reported }
+      - { id: six-tags, where: tags, expect: adapted }
       - { id: slug-taken, where: retaining-walls, expect: adapted }
     articles: [wp-urls, wp-taxonomies]
   - key: page-about
@@ -284,7 +284,12 @@ records:
     why: It has a body, and WordPress has never shown it.
     traps: [{ id: body-nobody-sees, where: body, expect: excluded }]
     articles: [wp-audit]
-  - keys: [page-services, page-traffic, page-structures, page-junction-design, page-signal-timing, page-culverts, page-sustainable-drainage, page-retaining-walls]
+  - key: page-services
+    patterns: [TYPE-02, BODY-06, URL-01]
+    story: The top of the services pages.
+    why: The root of the tree, so its address is its own slug, and nothing has to change.
+    articles: [wp-urls]
+  - keys: [page-traffic, page-structures, page-junction-design, page-signal-timing, page-culverts, page-sustainable-drainage, page-retaining-walls]
     patterns: [TYPE-02, BODY-06, URL-01]
     story: The services pages, three levels of them, rewritten in one week in February.
     why: The tree is in the addresses. Every page ends with the safety notice, and several share a slug with a category, a tag, or a sector.

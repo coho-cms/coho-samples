@@ -1,0 +1,13 @@
+{
+  "type": "category",
+  "slug": "news",
+  "fields": {
+    "_name": "News",
+    "path": {
+      "en-US": "/category/news/"
+    },
+    "name": {
+      "en-US": "News"
+    }
+  }
+}

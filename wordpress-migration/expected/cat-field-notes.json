@@ -1,0 +1,16 @@
+{
+  "type": "category",
+  "slug": "field-notes",
+  "fields": {
+    "_name": "Field notes",
+    "path": {
+      "en-US": "/category/field-notes/"
+    },
+    "name": {
+      "en-US": "Field notes"
+    },
+    "description": {
+      "en-US": "What we saw, and what we made of it."
+    }
+  }
+}

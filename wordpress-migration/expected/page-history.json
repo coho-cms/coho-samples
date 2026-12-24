@@ -1,0 +1,27 @@
+{
+  "type": "page",
+  "slug": "about-our-history",
+  "fields": {
+    "_name": "Our history",
+    "path": {
+      "en-US": "/about/our-history/"
+    },
+    "title": {
+      "en-US": "Our history"
+    },
+    "parent": "entry:about",
+    "sortOrder": 1,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "The firm began in 2014, in a room over a bakery. The rent was fair and the drawings smelled of bread.\n\nMarguerite Spall retired in 2020. She has kept a key."
+        }
+      }
+    ],
+    "seoDescription": {
+      "en-US": "From a room over a bakery in 2014 to most of a second floor."
+    }
+  }
+}

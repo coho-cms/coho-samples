@@ -1,0 +1,30 @@
+{
+  "type": "blogPost",
+  "slug": "ten-years-of-bad-junctions",
+  "fields": {
+    "_name": "Ten years of bad junctions",
+    "path": {
+      "en-US": "/2014/03/ten-years-of-bad-junctions/"
+    },
+    "title": {
+      "en-US": "Ten years of bad junctions"
+    },
+    "body": {
+      "en-US": "Before we had a company we kept a list. It was of junctions that did not work, and what people did instead.\n\n![A plan of a crossroads with two short stop lines](asset:junction-sketch-140)\n\nDrivers are honest critics. If the lane they want is not there, they make one, and the worn verge shows you where.\n\n## Added in 2020\n\nSix years on, four of the ten have been rebuilt. One of them was ours, and it is back on the list.\n\n- The two with worn verges now have a lane where the verge was.\n- The one with the hidden stop line has a visible one."
+    },
+    "layout": "standard",
+    "publishedAt": "2014-03-31T14:00:00Z",
+    "author": "entry:marguerite-spall",
+    "categories": [
+      "entry:field-notes",
+      "entry:junctions-category"
+    ],
+    "tags": [
+      "entry:traffic-tag",
+      "entry:history"
+    ],
+    "seoDescription": {
+      "en-US": "A list of ten junctions that did not work, and what drivers did instead."
+    }
+  }
+}

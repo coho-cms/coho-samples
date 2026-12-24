@@ -1,0 +1,32 @@
+{
+  "type": "page",
+  "slug": "services-traffic-signal-timing",
+  "fields": {
+    "_name": "Signal timing",
+    "path": {
+      "en-US": "/services/traffic/signal-timing/"
+    },
+    "title": {
+      "en-US": "Signal timing"
+    },
+    "parent": "entry:services-traffic",
+    "sortOrder": 2,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "Before you rebuild a junction, let us look at its timings. It is the cheapest thing we do, and sometimes the only thing you need."
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "sharedSectionLink",
+        "section": "entry:safety-notice"
+      }
+    ],
+    "seoDescription": {
+      "en-US": "Before you rebuild a junction, let us look at its timings."
+    }
+  }
+}

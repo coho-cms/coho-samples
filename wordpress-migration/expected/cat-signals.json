@@ -1,0 +1,14 @@
+{
+  "type": "category",
+  "slug": "signals",
+  "fields": {
+    "_name": "Signals",
+    "path": {
+      "en-US": "/category/traffic/signals/"
+    },
+    "name": {
+      "en-US": "Signals"
+    },
+    "parent": "entry:traffic"
+  }
+}

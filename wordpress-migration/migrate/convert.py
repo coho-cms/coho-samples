@@ -7,6 +7,7 @@ the same site gives the same entries, and a second load writes nothing.
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import unicodedata
@@ -16,7 +17,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
-from markdown import to_markdown
+from bodies import Bodies, before_more
+from markdown import to_text
 from source import Fields, Ref, Rich, Site, plain
 
 # Never change this: every ID in Coho is made from it.
@@ -32,8 +34,25 @@ ASSET_TYPES = {
     "video/mp4", "video/quicktime", "video/webm", "audio/mpeg", "audio/wav", "application/pdf",
 }
 
-# The blocks whose HTML is words, and so is Markdown.
-TEXT_BLOCKS = {"classic", "core/paragraph", "core/heading", "core/list"}
+# What to call the ones that are often met.
+WORDS_FOR = {
+    "application/zip": "zip files",
+    "application/msword": "Word documents",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "Word documents",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel workbooks",
+}
+
+# The type that each kind of thing becomes, in the order they get to choose a slug.
+TYPE_OF = {
+    "sector": "category", "category": "category", "post_tag": "tag", "team_member": "teamMember", "office": "office",
+    "project": "project", "wp_block": "sharedSection", "page": "page", "post": "blogPost",
+}
+
+# Accounts that are not a person. What they posted has no author, rather than a wrong one.
+NOT_PEOPLE = {"admin"}
+
+# A category that WordPress gives to a post when nobody chose one.
+NO_CATEGORY = {"uncategorized"}
 
 
 @dataclass
@@ -74,6 +93,9 @@ class Converter:
         self.ledger = ledger or {}
         self.model = definitions()
         self.items: dict[str, Item] = {}
+        self.bodies = Bodies(self)
+        # Things that are one thing: a tag typed twice, and a login with a page about its owner.
+        self.same: dict[tuple[str, int], tuple[str, int]] = {}
         # One space for every slug on a branch: types, entries, and assets.
         self.slugs: dict[str, str] = {slug: "a type" for slug in self.model}
         for source, kept in self.ledger.items():
@@ -82,16 +104,19 @@ class Converter:
 
     def run(self) -> list[Item]:
         self.claim()
+        self.people()
         for term in self.site.terms.values():
-            if term["type"] == "sector":
-                self.convert("term", term, self.category)
-            elif term["type"] == "project_stage":
-                item = self.item("term", term)
-                item.note("adapted", "TAX-03", "", "A fixed list, so it is a choice on the project and not an entry.")
+            if term["type"] in ("project_stage", "post_format"):
+                self.fixed_list(term)
+            elif term["type"] in TYPE_OF and not self.left_out(term):
+                self.convert("term", term, self.tag if term["type"] == "post_tag" else self.category)
+        handlers = {
+            "team_member": self.team_member, "office": self.office, "project": self.project,
+            "wp_block": self.shared_section, "page": self.page, "post": self.blog_post,
+        }
         for post in self.site.posts.values():
-            handler = {"team_member": self.team_member, "office": self.office, "project": self.project}.get(post["type"])
-            if handler:
-                self.convert("post", post, handler)
+            if post["type"] in handlers and not later(post):
+                self.convert("post", post, handlers[post["type"]])
         self.name_them_apart()
         self.check()
         for item in self.items.values():
@@ -103,6 +128,7 @@ class Converter:
     # NAMES
 
     def entry_id(self, kind: str, number: int) -> str:
+        kind, number = self.same.get((kind, number), (kind, number))
         return str(uuid.uuid5(NAMESPACE, f"wp:{self.site.host}:{kind}:{number}"))
 
     def slug_for(self, source: str, wanted: str, type_slug: str, number: int) -> str:
@@ -110,21 +136,64 @@ class Converter:
         kept = self.ledger.get(source, {}).get("slug")
         if kept:
             return kept
-        for candidate in (wanted, f"{wanted}-{slugify(type_slug)}", f"{wanted}-{number}"):
+        for candidate in (wanted, f"{wanted}-{hyphens(type_slug)}", f"{wanted}-{number}"):
             if candidate and self.slugs.setdefault(candidate, source) == source:
                 return candidate
         raise ValueError(f"no slug is free for {source}")
 
     def claim(self) -> None:
         """Slugs first, for everything, so that a link can be made to an item not yet converted."""
-        types = {"sector": "category", "team_member": "teamMember", "office": "office", "project": "project"}
         self.targets: dict[tuple[str, int], tuple[str, str]] = {}
-        for kind, records in (("post", self.site.posts), ("term", self.site.terms)):
-            for number, record in records.items():
-                type_slug = types.get(record["type"])
-                if type_slug and record.get("status", "publish") == "publish" and not record.get("has_password"):
-                    slug = self.slug_for(f"{kind}:{number}", slugify(record["slug"]), type_slug, number)
-                    self.targets[kind, number] = (type_slug, slug)
+        self.wanted: dict[str, tuple[str, str]] = {}
+        self.pair_up()
+        everything = [("term", r) for r in self.site.terms.values()] + [("post", r) for r in self.site.posts.values()]
+        for wordpress, type_slug in TYPE_OF.items():
+            for kind, record in everything:
+                if record["type"] == wordpress and is_public(record) and not later(record) and (kind, record["id"]) not in self.same:
+                    if kind == "term" and self.why_not(record):
+                        continue
+                    self.take(kind, record["id"], type_slug, self.wanted_slug(record))
+        for one, other in self.same.items():
+            if other in self.targets:
+                self.targets[one] = self.targets[other]
+
+    def take(self, kind: str, number: int, type_slug: str, wanted: str) -> None:
+        source = f"{kind}:{number}"
+        slug = self.slug_for(source, wanted, type_slug, number)
+        self.targets[kind, number] = (type_slug, slug)
+        self.wanted[source] = (wanted, slug)
+
+    def wanted_slug(self, record: dict[str, Any]) -> str:
+        """A page's is its whole path, since two pages may share the end of one."""
+        if record["type"] == "page" and record["id"] != self.site.info["front_page"]:
+            return slugify(self.site.path_of(record))
+        # A slug in another script is kept percent-encoded, and the title may have a word to use.
+        return slugify(record["slug"] if "%" not in record["slug"] else record["title"]) or f"{hyphens(TYPE_OF[record['type']])}-{record['id']}"
+
+    def note_slug(self, item: Item, record: dict[str, Any]) -> None:
+        wanted, slug = self.wanted[item.source]
+        if wanted != record["slug"]:
+            item.note("adapted", "URL-01", "post_name", f"Its slug is {slug} now. Its address is in path, and has not changed.")
+        if slug != wanted:
+            item.note("adapted", "URL-01", wanted, f"Something else has this slug, so this one is {slug}.")
+
+    def pair_up(self) -> None:
+        """Tags whose names differ only by a space or a capital are one tag, the oldest of them."""
+        first: dict[str, int] = {}
+        for number, term in self.site.terms.items():
+            if term["type"] == "post_tag":
+                name = " ".join(plain(term["name"]).lower().split())
+                if name in first:
+                    self.same["term", number] = ("term", first[name])
+                first.setdefault(name, number)
+        self.alike = {n for name, n in first.items() if f"{name}s" in first or name.endswith("s") and name[:-1] in first}
+
+    def why_not(self, term: dict[str, Any]) -> str | None:
+        if term["type"] == "category" and term["slug"] in NO_CATEGORY:
+            return "It means that nobody chose a category."
+        if term["type"] == "post_tag" and term["count"] == 0:
+            return "Nothing has it."
+        return None
 
     def name_them_apart(self) -> None:
         """An internal name is unique within its type. Every holder of a repeated one gets its number."""
@@ -135,7 +204,7 @@ class Converter:
         for items in holders.values():
             for item in items if len(items) > 1 else []:
                 item.entry["body"]["_name"] += f" (#{item.source.split(':')[1]})"
-                item.note("adapted", "TYPE-01", "post_title", "Another item has this title, so its internal name has its number after it.")
+                item.note("adapted", "TYPE-01", "title", "Another item has this title, so its internal name has its number after it.")
 
     # ITEMS
     # ITEMS
@@ -148,6 +217,51 @@ class Converter:
             self.items[source] = Item(source, record.get("type", kind), title, record["meta"].get("_fixture_key", ""))
         return self.items[source]
 
+    def fixed_list(self, term: dict[str, Any]) -> None:
+        item = self.item("term", term)
+        if term["type"] == "post_format":
+            item.outcome = "excluded"
+            item.note("excluded", "TYPE-03", "", "It told the old theme to draw a post another way.")
+        else:
+            item.note("adapted", "TAX-03", "", "A fixed list, so it is a choice on the project and not an entry.")
+
+    def left_out(self, term: dict[str, Any]) -> bool:
+        """Whether a term makes no entry, with its reason noted. A tag has notes of its own first."""
+        item, number = self.item("term", term), term["id"]
+        others = [n for (_, n), (_, to) in self.same.items() if to == number and self.site.terms.get(n, {}).get("type") == "post_tag"]
+        if ("term", number) in self.same or others:
+            names = ", ".join(repr(self.site.terms[n]["name"]) for n in others or [self.same["term", number][1]])
+            item.note("adapted", "TAX-01", "name", f"One tag with {names}. Everything that had either has the one that is left.")
+        if number in self.alike:
+            item.note("reported", "TAX-01", "name", "Another tag has nearly this name. Are they one? A program cannot say.")
+        why = self.why_not(term)
+        if why:
+            item.outcome = "excluded"
+            item.note("excluded", "TAX-01", "the term", why)
+        return why is not None or ("term", number) in self.same
+
+    def people(self) -> None:
+        """An author is a login in WordPress, and a person in Coho."""
+        pages = {int(p["meta"]["login"]): n for n, p in self.site.posts.items() if p["type"] == "team_member" and is_public(p) and p["meta"].get("login")}
+        for number, user in self.site.users.items():
+            source = f"user:{number}"
+            item = self.items[source] = Item(source, "user", plain(user["name"]), user["meta"].get("_fixture_key", ""))
+            if number in pages:
+                self.same["user", number] = ("post", pages[number])
+                self.targets["user", number] = self.targets["post", pages[number]]
+            elif user["name"] in NOT_PEOPLE:
+                item.note("adapted", "USER-01", "post_author", f"Not a person. Its {user['posts']} posts have no author now.")
+            elif user["posts"] == 0:
+                item.outcome = "excluded"
+                item.note("excluded", "USER-01", "", "It has written nothing.")
+            else:
+                item.note("adapted", "USER-01", "post_author", "There is no page about them, so the entry has a name and nothing else.")
+                self.take("user", number, "teamMember", slugify(item.title))
+                item.entry = {
+                    "id": self.entry_id("user", number), "kind": "entry", "type": "teamMember", "slug": self.targets["user", number][1],
+                    "body": {"_name": item.title, "path": self.words(self.site.path_of(user)), "fullName": item.title},
+                }
+
     def convert(self, kind: str, record: dict[str, Any], handler: Any) -> None:
         item = self.item(kind, record)
         status = record.get("status", "publish")
@@ -155,18 +269,24 @@ class Converter:
             item.outcome = "excluded"
             item.note("excluded", "STATE-03", "post_status", "It is in the trash.")
             return
-        if status == "private" or record.get("has_password"):
-            item.outcome = "excluded"
-            item.note("excluded", "STATE-02", "post_status", "It is not public. A person decides.")
-            return
-        if status != "publish":
+        if not is_public(record):
+            # The status of a page with a password is publish, so this cannot ask that alone.
             item.outcome = "reported"
-            item.note("reported", "STATE-01", "post_status", f"It is {status}, which this does not load yet.")
+            item.note("reported", "STATE-02", "post_status", "It is not public, so it was left behind. A person decides.")
             return
         fields = Fields(self.site, record)
         body = handler(item, record, fields)
+        for count, where, why in (
+            (record.get("autosaves"), "the autosave", "Words that somebody typed and never published."),
+            (record.get("revisions", 0) - record.get("autosaves", 0), "the revisions", "What it used to say. Keep the WordPress backup for that."),
+        ):
+            if count:
+                item.note("excluded", "STATE-03", where, why)
+        self.note_slug(item, record)
         for key in fields.left():
-            if key.startswith("_"):
+            if key.startswith("_yoast"):
+                item.note("excluded", "SEO-03", key, "A setting of the SEO plugin, with no field here.")
+            elif key.startswith("_"):
                 item.note("excluded", "ACF-05", key, "A plugin's note to itself.")
             else:
                 item.note("excluded", "ACF-09", key, "No definition on the site answers to it, so nothing shows it.")
@@ -185,9 +305,100 @@ class Converter:
             "name": self.words(item.title),
             "description": self.words(plain(term["description"])),
             "parent": self.link(item, "term", Ref("parent", term["parent"]) if term["parent"] else None),
-            "color": f["color"],
-            "icon": self.file(item, f["icon"], "image/"),
+            "color": f.values.get("color"),
+            "icon": self.file(item, f.values.get("icon"), "image/"),
         }
+
+    def tag(self, item: Item, term: dict[str, Any], f: Fields) -> dict[str, Any]:
+        return {
+            "_name": item.title,
+            "path": self.words(self.site.path_of(term)),
+            "name": item.title,
+            "description": plain(term["description"]),
+        }
+
+    def shared_section(self, item: Item, post: dict[str, Any], f: Fields) -> dict[str, Any]:
+        """A block used on many pages. It stays one thing, and the pages point at it."""
+        return {"_name": item.title, "title": self.words(item.title), "body": self.words(self.bodies.article(item, post))}
+
+    def page(self, item: Item, post: dict[str, Any], f: Fields) -> dict[str, Any]:
+        template = f.raw("_wp_page_template")
+        if template and template != "default":
+            item.note("excluded", "TYPE-03", "_wp_page_template", f"It was drawn with {template}. How a page is drawn is the new site's to say.")
+        if post["id"] == self.site.info["posts_page"]:
+            item.note("excluded", "BODY-07", "body", "WordPress lists the posts here, and has never shown this body.")
+            sections = [row("sections", 0, "contentList", contentType="blogPost")]
+        else:
+            sections = self.bodies.sections(item, post)
+        return {
+            "_name": item.title,
+            "path": self.words(self.site.path_of(post)),
+            "title": self.title(item, post),
+            "parent": self.link(item, "post", Ref("post_parent", post["parent"]) if post["parent"] else None),
+            "sortOrder": post["order"],
+            "image": self.file(item, self.thumbnail(post), "image/"),
+            "sections": sections,
+        } | self.seo(item, f)
+
+    def blog_post(self, item: Item, post: dict[str, Any], f: Fields) -> dict[str, Any]:
+        summary = plain(post["excerpt"])
+        if not summary and (summary := before_more(post) or ""):
+            item.note("adapted", "BODY-09", "<!--more-->", "What came before it is the summary now, and is still in the body.")
+        if f.raw("_wp_old_slug"):
+            item.note("adapted", "URL-03", "_wp_old_slug", f"Its address used to end in {f.raw('_wp_old_slug')}. Redirect that one.")
+        tags = post["terms"].get("post_tag", [])
+        for t in tags:
+            if ("term", t) in self.same:
+                kept = self.same["term", t][1]
+                both = " It had both." if kept in tags else ""
+                item.note("adapted", "TAX-01", "tags", f"{self.site.terms[t]['name']!r} is {self.site.terms[kept]['name']!r} now.{both}")
+        chosen = [t for t in post["terms"].get("category", []) if ("term", t) in self.targets]
+        return {
+            "_name": item.title or first_words(post),
+            "path": self.words(self.site.path_of(post)),
+            "title": self.title(item, post),
+            "summary": self.words(summary),
+            "body": self.words(self.bodies.article(item, post)),
+            "layout": "standard",
+            "publishedAt": post["date_gmt"].replace(" ", "T") + "Z",
+            "author": self.entry_id("user", post["author"]) if ("user", post["author"]) in self.targets else None,
+            "categories": self.links(item, "categories", "term", [Ref(f"category[{i}]", t) for i, t in enumerate(chosen)]),
+            "tags": self.links(item, "tags", "term", [Ref(f"post_tag[{i}]", t) for i, t in enumerate(tags)]),
+            "featured": post["id"] in self.site.info["sticky"] or None,
+            "image": self.file(item, self.thumbnail(post), "image/"),
+        } | self.seo(item, f)
+
+    def title(self, item: Item, post: dict[str, Any]) -> dict[str, str] | None:
+        title = item.title
+        if not title:
+            title = first_words(post)
+            item.note("adapted", "TYPE-01", "title", "It had none, so it has its own first words.")
+        most = self.most("title", TYPE_OF[post["type"]])
+        if len(title) > most:
+            item.note("reported", "TYPE-01", "title", f"{len(title)} characters, and the field takes {most}. It was cut short, and the whole of it is its internal name.")
+            title = title[:most].rpartition(" ")[0].rstrip(" ,;:") + "…"
+        return self.words(title)
+
+    def seo(self, item: Item, f: Fields) -> dict[str, Any]:
+        """What somebody wrote for a search engine. What a template made, the new site makes for itself."""
+        out: dict[str, Any] = {}
+        for key, name in (("_yoast_wpseo_title", "seoTitle"), ("_yoast_wpseo_metadesc", "seoDescription")):
+            text = plain(f.raw(key) or "")
+            words = re.sub(r"(\s*%%\w+%%)+\s*$", "", text)
+            if words != text:
+                item.note("adapted", "SEO-02", key, "Its ending came from a template, for the site's name. The new site adds its own.")
+            most = self.most(name, "seo")
+            if len(words) > most:
+                item.note("reported", "SEO-01", key, f"{len(words)} characters, and the field takes {most}. Left empty. It said: {words}")
+            elif "%%" in words:
+                item.note("reported", "SEO-02", key, f"Part of a template is in the middle of it. Left empty. It said: {words}")
+            else:
+                out[name] = self.words(words)
+        if canonical := f.raw("_yoast_wpseo_canonical"):
+            item.note("reported", "SEO-03", "_yoast_wpseo_canonical", f"It tells search engines to read {canonical} in its place. There is no field for that.")
+        if f.raw("_yoast_wpseo_meta-robots-noindex") == "1":
+            item.note("reported", "SEO-03", "_yoast_wpseo_meta-robots-noindex", "It asks search engines to stay away. There is no field for that.")
+        return out
 
     def team_member(self, item: Item, post: dict[str, Any], f: Fields) -> dict[str, Any]:
         if f["login"]:
@@ -198,7 +409,7 @@ class Converter:
             "fullName": item.title,
             "title": self.words(f["job_title"]),
             "disciplines": f["disciplines"],
-            "bio": self.words(self.body(item, post)),
+            "bio": self.words(self.bodies.article(item, post)),
             "yearsExperience": f["years_experience"],
             "photo": self.file(item, self.thumbnail(post), "image/"),
         }
@@ -208,7 +419,7 @@ class Converter:
             "_name": item.title,
             "path": self.words(self.site.path_of(post)),
             "title": self.words(item.title),
-            "body": self.words(self.body(item, post)),
+            "body": self.words(self.bodies.article(item, post)),
             "headOffice": f["is_head_office"],
             "phone": f["phone"],
             "address": self.address("address", f["address"]),
@@ -230,7 +441,7 @@ class Converter:
             "path": self.words(self.site.path_of(post)),
             "title": self.words(item.title),
             "summary": self.words(plain(post["excerpt"])),
-            "body": self.words(self.body(item, post)),
+            "body": self.words(self.bodies.article(item, post)),
             "reference": f["reference"],
             "stage": stages[0] if stages else None,
             "featured": f["featured"],
@@ -289,34 +500,40 @@ class Converter:
         """A localized value. One language for now, and adding one changes nothing here."""
         return {self.site.language: text} if text else None
 
-    def body(self, item: Item, post: dict[str, Any]) -> str:
-        parts = []
-        for block in post["blocks"]:
-            if block["name"] not in TEXT_BLOCKS:
-                item.note("reported", "BODY-02", block["name"], "No rule for this block yet. Its words were kept.")
-            parts.append(self.markdown(item, Rich("post_content", block["html"])))
-        return "\n\n".join(p for p in parts if p)
-
     def markdown(self, item: Item, rich: Rich | None) -> str:
-        if not rich:
-            return ""
-        text, unknown = to_markdown(rich.html, lambda url: self.address_of(item, rich.where, url))
-        for tag in unknown:
-            item.note("reported", "BODY-02", rich.where, f"<{tag}> has no Markdown. Its words were kept.")
-        return text
+        return self.bodies.markdown(item, rich.html, rich.where) if rich else ""
 
-    def address_of(self, item: Item, where: str, url: str) -> str:
-        """A link to the site itself loses the site: the path is what survives the move."""
+    def address_of(self, item: Item, where: str, url: str) -> str | None:
+        """
+        A link to the site itself loses the site: the path is what survives the move. A link to
+        a file becomes the asset, and a link to a file that did not move becomes nothing.
+        """
+        url = html.unescape(url)
         parts = urlsplit(url)
-        if parts.netloc and parts.netloc != self.site.host or parts.scheme not in ("", "http", "https"):
+        if parts.scheme not in ("", "http", "https") or not self.site.is_here(url):
             return url
+        if parts.path.startswith(self.site.uploads):
+            number = self.site.file_at(url)
+            if number is None:
+                item.note("reported", "MEDIA-05", where, f"It links to {parts.path}, which is not in the media library.")
+                return None
+            media = self.stored(item, Ref(where, number), "")
+            return f"asset:{media.asset['slug']}" if media else None
         path = parts.path or "/"
-        number = parse_qs(parts.query).get("p")
+        number = parse_qs(parts.query).get("p") or parse_qs(parts.query).get("page_id")
         if number and int(number[0]) in self.site.posts:
             path = self.site.path_of(self.site.posts[int(number[0])])
         if path not in self.site.paths:
             item.note("reported", "URL-02", where, f"It links to {path}, which nobody can open.")
         return path + (f"#{parts.fragment}" if parts.fragment else "")
+
+    def most(self, name: str, type_slug: str) -> int:
+        return next(f for f in self.model[type_slug]["fields"] if f["id"] == name)["max"]
+
+    def section_of(self, index: int, component: str, values: dict[str, Any]) -> dict[str, Any]:
+        """A section from a body. The model says which of its values are words in a language."""
+        localized = {f["id"] for f in self.model[component]["fields"] if f.get("localized")}
+        return row("sections", index, component, **{k: self.words(v) if k in localized else v for k, v in values.items()})
 
     def link(self, item: Item, kind: str, ref: Ref | None) -> str | None:
         if ref is None:
@@ -330,11 +547,12 @@ class Converter:
 
     def links(self, item: Item, name: str, kind: str, refs: list[Ref]) -> list[str]:
         """Every link that still goes somewhere, up to as many as the field takes."""
-        good = [(ref, one) for ref in refs if (one := self.link(item, kind, ref))]
+        good = list({one: (ref, one) for ref in reversed(refs) if (one := self.link(item, kind, ref))}.values())[::-1]
         most = next(f for f in self.model[self.targets[tuple_of(item)][0]]["fields"] if f["id"] == name).get("max", len(good))
         if len(good) > most:
             where = good[0][0].where.split("[")[0]
-            over = ", ".join(f"“{plain(self.site.posts[ref.id]['title'])}”" for ref, _ in good[most:])
+            records = self.site.posts if kind == "post" else self.site.terms
+            over = ", ".join(f"“{plain(records[ref.id].get('title') or records[ref.id]['name'])}”" for ref, _ in good[most:])
             item.note("reported", "ACF-03", where, f"{len(good)} where the field takes {most}. Left off: {over}.")
         return [one for _, one in good[:most]]
 
@@ -343,40 +561,53 @@ class Converter:
         return Ref("_thumbnail_id", int(number)) if number else None
 
     def file(self, item: Item, ref: Ref | None, accept: str | tuple[str, ...]) -> str | None:
-        """The asset a file became, or nothing and a note. Only a file that something uses is uploaded."""
-        if ref is None:
+        """The ID of the asset that a file became, for a field."""
+        media = self.stored(item, ref, accept) if ref else None
+        if not media:
             return None
+        return f"asset:{media.asset['slug']}" if self.asset_ids is None else self.asset_ids[ref.id]
+
+    def stored(self, item: Item, ref: Ref, accept: str | tuple[str, ...]) -> Item | None:
+        """The file as an asset, or nothing and a note. Only a file that something uses is uploaded."""
         found = self.site.attachments.get(ref.id)
         if not found:
             item.note("reported", "MEDIA-05", ref.where, f"It points to file {ref.id}, which is gone.")
             return None
         media = self.item("attachment", found)
         if media.asset is None and not media.notes:
-            if found["parent_status"] == "private" or found["parent_has_password"]:
-                media.note("reported", "MEDIA-05", "", "It belongs to a page that is not public. An asset is public to anybody with its address.")
-            elif found["sha256"] is None:
-                media.note("reported", "MEDIA-05", "", "The file is not on the disk.")
-            elif found["media_type"] not in ASSET_TYPES:
-                media.note("reported", "MEDIA-04", "", f"Coho does not keep {found['media_type']}. Put it somewhere else, and link to it.")
-            else:
-                name = slugify(Path(found["file"]).stem) or "file"
-                media.asset = {
-                    "file": found["file"], "sha256": found["sha256"], "title": plain(found["title"]) or None, "alt": plain(found["alt"]) or None,
-                    "slug": self.slug_for(media.source, f"{name}-{ref.id}", "asset", ref.id),
-                }
-                same = sum(Path(a["file"]).name == Path(found["file"]).name for a in self.site.attachments.values())
-                if same > 1:
-                    media.note("adapted", "MEDIA-02", "the file name", f"{same} files are called {Path(found['file']).name}, so its slug has its number in it.")
-        name = Path(found["file"]).name
+            self.keep(media, found)
+        name = Path(found["original"]).name
         if media.asset is None:
             item.note("reported", media.notes[0]["pattern"], ref.where, f"{name}: {media.notes[0]['why']}")
             return None
+        # An icon stands beside the name it is for, so a reader who cannot see it misses nothing.
+        if found["media_type"].startswith("image/") and not plain(found["alt"]) and ref.where != "icon" and not any(n["where"] == "alt" for n in media.notes):
+            media.note("reported", "MEDIA-03", "alt", "It has no alternative text, and it is more than decoration here.")
         if not found["media_type"].startswith(accept):
             item.note("reported", "MEDIA-04", ref.where, f"{name} is {found['media_type']}, which this field does not take.")
             return None
-        if self.asset_ids is None:
-            return f"asset:{media.asset['slug']}"
-        return self.asset_ids[ref.id]
+        return media
+
+    def keep(self, media: Item, found: dict[str, Any]) -> None:
+        if found["parent_status"] == "private" or found["parent_has_password"]:
+            media.note("reported", "MEDIA-05", "", "It belongs to a page that is not public. An asset is public to anybody with its address.")
+        elif found["sha256"] is None:
+            media.note("reported", "MEDIA-05", "", "The file is not on the disk.")
+        elif found["media_type"] not in ASSET_TYPES:
+            media.note("reported", "MEDIA-04", "", f"Coho does not keep {WORDS_FOR.get(found['media_type'], found['media_type'])}. Put it somewhere else, and link to it.")
+        else:
+            path = Path(found["original"])
+            alt = plain(found["alt"])
+            media.asset = {
+                "file": found["original"], "sha256": found["sha256"], "title": plain(found["title"]) or None, "alt": alt or None,
+                "slug": self.slug_for(media.source, f"{slugify(path.stem) or 'file'}-{found['id']}", "asset", found["id"]),
+            }
+            if re.fullmatch(r"(DSC|IMG|DSCN|P|PXL)[_-]?\d+", alt, re.I) or alt in (path.name, path.stem):
+                media.asset["alt"] = None
+                media.note("reported", "MEDIA-03", "alt", f"Its alternative text was “{alt}”, which is a file name. Left empty, for somebody who can see it.")
+            same = sum(Path(a["original"]).name == path.name for a in self.site.attachments.values())
+            if same > 1:
+                media.note("adapted", "MEDIA-02", "the file name", f"{same} files are called {path.name}, so its slug has its number in it.")
 
     # CHECKS
     # CHECKS
@@ -391,7 +622,7 @@ class Converter:
                 continue
             problems += [f"{item.source} ({item.title}): {p}" for p in refusals(self.model, item.entry["type"], item.entry["body"])]
             problems += [f"{item.source} ({item.title}): {p}" for p in self.leftovers(item.entry["body"])]
-            for path in item.entry["body"]["path"].values():
+            for path in item.entry["body"].get("path", {}).values():
                 if path in paths:
                     problems.append(f"{item.source} and {paths[path]} both have the path {path}")
                 paths[path] = item.source
@@ -405,6 +636,25 @@ class Converter:
             "a block's comment": "<!-- /?wp:", "an HTML entity": r"&(amp|lt|gt|quot|nbsp|#\d+|#x[0-9a-fA-F]+);",
         }
         return [f"{what} is still in {text[:80]!r}" for what, pattern in never.items() for text in strings(body) if re.search(pattern, text)]
+
+
+def is_public(record: dict[str, Any]) -> bool:
+    return record.get("status", "publish") == "publish" and not record.get("has_password")
+
+
+def later(record: dict[str, Any]) -> str | None:
+    """What this does not handle yet, by name. The report counts it, and nothing pretends it moved."""
+    if record.get("status") in ("draft", "pending", "future"):
+        return f"{record['status']} {record['type']}"
+    return f"Elementor {record['type']}" if "_elementor_data" in record["meta"] else None
+
+
+def first_words(post: dict[str, Any]) -> str:
+    return re.split(r"(?<=[.!?])\s", to_text(post["blocks"][0]["html"]))[0].rstrip(".")
+
+
+def hyphens(type_slug: str) -> str:
+    return re.sub(r"(?=[A-Z])", "-", type_slug).lower()
 
 
 def strings(value: Any) -> list[str]:

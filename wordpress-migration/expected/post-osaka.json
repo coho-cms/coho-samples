@@ -1,0 +1,29 @@
+{
+  "type": "blogPost",
+  "slug": "the-footbridges-of-osaka",
+  "fields": {
+    "_name": "大阪の歩道橋: the footbridges of Osaka",
+    "path": {
+      "en-US": "/2015/05/%e5%a4%a7%e9%98%aa%e3%81%ae%e6%ad%a9%e9%81%93%e6%a9%8b/"
+    },
+    "title": {
+      "en-US": "大阪の歩道橋: the footbridges of Osaka"
+    },
+    "body": {
+      "en-US": "A holiday, in theory.\n\nA 歩道橋 is a footbridge over a road, and a big junction may have one that goes all the way round, with a stair at every corner. You climb once and choose your street from above.\n\nThey are hard on anybody with a pushchair. They are also never blocked by a queue of traffic. We came home with sixty photographs and an argument we have not finished."
+    },
+    "layout": "standard",
+    "publishedAt": "2015-05-11T14:30:00Z",
+    "author": "entry:marguerite-spall",
+    "categories": [
+      "entry:structures-category"
+    ],
+    "tags": [
+      "entry:history"
+    ],
+    "image": "asset:footbridge-149",
+    "seoDescription": {
+      "en-US": "Climb once, and choose your street from above."
+    }
+  }
+}

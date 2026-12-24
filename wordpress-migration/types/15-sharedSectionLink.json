@@ -1,0 +1,7 @@
+{
+  "_name": "Shared section, by link",
+  "kind": "component",
+  "fields": [
+    { "id": "section", "name": "Section", "type": "reference", "required": true, "of": ["sharedSection"] }
+  ]
+}

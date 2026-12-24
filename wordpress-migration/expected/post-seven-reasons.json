@@ -1,0 +1,25 @@
+{
+  "type": "blogPost",
+  "slug": "7-reasons-drainage-partner",
+  "fields": {
+    "_name": "7 reasons your business needs a drainage partner",
+    "path": {
+      "en-US": "/2021/05/7-reasons-drainage-partner/"
+    },
+    "title": {
+      "en-US": "7 reasons your business needs a drainage partner"
+    },
+    "body": {
+      "en-US": "The agency wrote this one. We asked for fewer reasons.\n\nThere is one reason. Your road is under water. [Start here](/is-your-road-flooding/)."
+    },
+    "layout": "standard",
+    "publishedAt": "2021-05-03T15:00:00Z",
+    "tags": [
+      "entry:drainage-tag"
+    ],
+    "image": "asset:ditch-3020",
+    "seoDescription": {
+      "en-US": "Looking for a drainage partner? We have 7 reasons."
+    }
+  }
+}
