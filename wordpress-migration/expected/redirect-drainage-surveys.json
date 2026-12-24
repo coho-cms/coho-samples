@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-drainage-surveys",
+  "fields": {
+    "_name": "/drainage-surveys/",
+    "from": "/drainage-surveys/",
+    "to": "/services/drainage/culverts/"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-category-uncategorized",
+  "fields": {
+    "_name": "/category/uncategorized/",
+    "from": "/category/uncategorized/",
+    "to": "/notes/"
+  }
+}

@@ -4,7 +4,7 @@
     "project": "01920000-0000-7000-8000-00000000c0b1",
     "ref": "import/wordpress",
     "immutable": false,
-    "schemaHash": "sha256:d262582e0a95cfe636a5728541d73210fd11c2dbf04235bc9b86a51fc395bcca"
+    "schemaHash": "sha256:5e8e01a6d12675e0a0ca6bce3d2a1c5a486b6718cada26d7aca51af13c906e04"
   },
   "types": {
     "blogPost": {
@@ -757,6 +757,42 @@
         }
       ]
     },
+    "redirect": {
+      "slug": "redirect",
+      "name": "Redirect",
+      "version": "01a2a634-76c1-7b89-a056-dddb0338afd4",
+      "fields": [
+        {
+          "id": "from",
+          "name": "Old address",
+          "kind": "text",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "max": 500
+        },
+        {
+          "id": "to",
+          "name": "New address, or empty if it is gone",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 500
+        },
+        {
+          "id": "temporary",
+          "name": "Temporary",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false
+        }
+      ]
+    },
     "sharedSection": {
       "slug": "sharedSection",
       "name": "Shared section",
@@ -781,6 +817,39 @@
           "localized": true,
           "sortable": false,
           "textFormat": "markdown"
+        }
+      ]
+    },
+    "siteNavigation": {
+      "slug": "siteNavigation",
+      "name": "Site navigation",
+      "version": "01a2a634-769f-77a5-b772-8c41557cc667",
+      "singleton": true,
+      "entrySlug": "site-navigation",
+      "fields": [
+        {
+          "id": "main",
+          "name": "Main menu",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "navItem"
+          ]
+        },
+        {
+          "id": "footer",
+          "name": "Footer menu",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "navItem"
+          ]
         }
       ]
     },
@@ -1176,6 +1245,64 @@
           "required": false,
           "localized": false,
           "sortable": false
+        }
+      ]
+    },
+    "navItem": {
+      "slug": "navItem",
+      "name": "Navigation item",
+      "version": "01a2a634-7644-7974-a17a-bf1795655a42",
+      "fields": [
+        {
+          "id": "label",
+          "name": "Label",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 80
+        },
+        {
+          "id": "entry",
+          "name": "Page",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "of": [
+            "blogPost",
+            "category",
+            "office",
+            "page",
+            "project",
+            "tag",
+            "teamMember"
+          ]
+        },
+        {
+          "id": "address",
+          "name": "Address, if it is not a page",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 500
+        },
+        {
+          "id": "items",
+          "name": "Items under it",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "navItem"
+          ]
         }
       ]
     },

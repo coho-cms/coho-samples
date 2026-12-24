@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio-weir-street-roundabout",
+  "fields": {
+    "_name": "/portfolio/weir-street-roundabout/",
+    "from": "/portfolio/weir-street-roundabout/",
+    "to": "/projects/weir-street-roundabout/"
+  }
+}

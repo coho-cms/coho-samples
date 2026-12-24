@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-type-video",
+  "fields": {
+    "_name": "/type/video/",
+    "from": "/type/video/",
+    "to": "/notes/"
+  }
+}

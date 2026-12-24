@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-tag-drainage-2",
+  "fields": {
+    "_name": "/tag/drainage-2/",
+    "from": "/tag/drainage-2/",
+    "to": "/tag/drainage/"
+  }
+}

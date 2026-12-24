@@ -1,0 +1,8 @@
+{
+  "type": "redirect",
+  "slug": "redirect-competition",
+  "fields": {
+    "_name": "/competition/",
+    "from": "/competition/"
+  }
+}

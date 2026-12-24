@@ -28,7 +28,15 @@ What surprised us while building this, for whoever writes it up.
   one is "Tom O." where the team page says "Tom Okafor". Only the login's number matches them.
 - **An address needs a list.** Coho reads an entry by id or by slug, and not by a field, so a
   site that keeps WordPress's addresses reads them all and keeps a list. Fine for this many.
-- **A short link looks as if it works.** `/?p=106` shows the home page on the new site, with a
-  200, so a check that only counts errors does not see it.
+- **A short link looks as if it works.** `/?p=106` showed the home page on the new site, with a
+  200, so a check that only counts errors did not see it. It has a redirect now.
 - **Laravel takes the slash off.** `redirect()`, `url()`, and the test client all remove one from
   the end of an address, and WordPress has one on every address.
+- **A redirect rule can hide a page.** The plugin's rules come before the content, so a rule for
+  an address that has a page means nobody has seen the page. A chain has to stop there too.
+- **Most old addresses were never in the plugin.** It had 25 rules. The lists by author, stage,
+  and format, an old slug, and the second half of a post needed 15 more, and nobody had made them.
+- **A menu item with no title is normal.** WordPress keeps the label only if it differs from the
+  page's own, so an empty one means "whatever the page is called".
+- **A component can hold itself.** `navItem` has a list of `navItem`, so a menu can have more
+  levels without a change to the model. Its label is localized, and the lists are not.

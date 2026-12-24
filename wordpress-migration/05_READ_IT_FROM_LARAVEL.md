@@ -105,30 +105,47 @@ Add a component to the model, and a view with its name, and editors can use it.
 - **What a list shows.** Ten posts on a page, newest first, and a category includes the ones
   under it, because that is what WordPress did and people have links to it.
 
-## What does not answer yet
+## The menus are content
 
-We asked both sites for each of the 117 addresses that we could find on the old one. 96 answer
-on both. These do not answer here yet:
+The layout asks for the menus, and knows nothing of what is in them:
+
+```blade
+@include('parts.menu', ['items' => $library->menu('main')])
+```
+
+An item with no label takes the name of the page it points at. Every page needs the menus, so
+they are kept for a minute, as the addresses are. A change to one can take that long to show.
+
+## Old addresses
+
+When nothing is at an address, the site looks for a `redirect` entry before it says so. One
+that has a new address sends people there in one step, and one that has none answers that the
+page is gone, which tells a search engine to stop asking.
+
+What is here now comes first. If somebody makes a page at an address that redirects, they get
+their page.
+
+We asked both sites for each of the 117 addresses that we could find on the old one. 96 are a
+page on both, and 14 are one redirect to a page here. These are the other seven:
 
 | | How many | What it needs |
 |---|---|---|
 | Pages made with Elementor | 3 | Migrating |
-| Lists by author, stage, or post format | 10 | A redirect, or a decision to let them go |
-| Categories and tags that were empty or merged | 4 | A redirect, for the merged ones |
-| The second half of a post that was in two parts | 1 | A redirect to the post, which is whole now |
-| `/?p=106`, a short link | 1 | A redirect. It shows the home page |
+| Tags that nothing had | 2 | Nothing. They were empty lists |
 | The client area | 1 | Nothing. It had a password, so it was left behind |
 | A brochure from 2016 | 1 | Nothing. It was a broken link on WordPress too |
 
-The rules in the redirect plugin are not moved either, and the menus are in
-[`config/site.php`](laravel/config/site.php), typed by hand. All of this is the next part of the
-migration. The site has no form, no comments, and no search.
+The addresses of the files themselves, under `/wp-content/uploads/`, are not among them. If
+other sites link to your PDFs, those need redirects too, and your web host is the place for them.
+
+The site's name and description are still in [`config/site.php`](laravel/config/site.php), until
+the settings move. The site has no form, no comments, and no search.
 
 ## Now change your mind
 
 Suppose that next year somebody would rather use Next.js. The entries stay where they are, and
-so do the editors. What you write again is what is in `laravel/`: about a thousand lines, and
-400 of them are views. You could run both for a while, and move one section of the site at a
+so do the editors. What you write again is what is in `laravel/`: about 1,100 lines and
+a stylesheet, and 450 of those lines are views. You could run both for a while, and move one section of the site at a
 time, because both would be reading the same content.
 
 That is what the migration was for. Taking the content out of WordPress was the hard part, and

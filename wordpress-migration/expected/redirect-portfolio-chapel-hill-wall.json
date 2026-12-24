@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio-chapel-hill-wall",
+  "fields": {
+    "_name": "/portfolio/chapel-hill-wall/",
+    "from": "/portfolio/chapel-hill-wall/",
+    "to": "/projects/chapel-hill-wall/"
+  }
+}

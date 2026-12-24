@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-blog",
+  "fields": {
+    "_name": "/blog/",
+    "from": "/blog/",
+    "to": "/notes/"
+  }
+}

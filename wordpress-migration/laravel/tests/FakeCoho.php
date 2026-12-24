@@ -62,7 +62,7 @@ final class FakeCoho implements ClientInterface
         $path = $request->getUri()->getPath();
         $depth = (int) ($query['depth'] ?? 0);
 
-        if (preg_match('#/entries/([^/]+)$#', $path, $match) === 1 && isset($this->entries[$match[1]]))
+        if (preg_match('#/entries(?:-by-slug)?/([^/]+)$#', $path, $match) === 1 && isset($this->entries[$match[1]]))
         {
             return self::json($this->graph([$match[1]], $depth));
         }
@@ -155,6 +155,7 @@ final class FakeCoho implements ClientInterface
                 {
                     array_push($next, ...array_filter([$section['section'] ?? null, $section['category'] ?? null]));
                 }
+                array_push($next, ...self::inMenu([...$entries[$id]['fields']['main'] ?? [], ...$entries[$id]['fields']['footer'] ?? []]));
             }
             $next = array_values(array_unique(array_filter($next, fn (string $id): bool => !isset($entries[$id]))));
             if ($at >= $depth)
@@ -166,6 +167,23 @@ final class FakeCoho implements ClientInterface
         }
 
         return ['roots' => $roots, 'entries' => $entries, 'unresolved' => (object) $unresolved];
+    }
+
+    /**
+     * The entries that menu items point at, at every level.
+     *
+     * @param list<array<string, mixed>> $items
+     * @return list<string>
+     */
+    private static function inMenu(array $items): array
+    {
+        $found = [];
+        foreach ($items as $item)
+        {
+            array_push($found, ...array_filter([$item['entry'] ?? null]), ...self::inMenu($item['items'] ?? []));
+        }
+
+        return $found;
     }
 
     /** @return array<string, mixed> */

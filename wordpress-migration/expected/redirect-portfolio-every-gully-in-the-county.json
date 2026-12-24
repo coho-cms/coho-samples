@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio-every-gully-in-the-county",
+  "fields": {
+    "_name": "/portfolio/every-gully-in-the-county/",
+    "from": "/portfolio/every-gully-in-the-county/",
+    "to": "/projects/every-gully-in-the-county/"
+  }
+}

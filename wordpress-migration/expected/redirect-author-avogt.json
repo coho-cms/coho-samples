@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-author-avogt",
+  "fields": {
+    "_name": "/author/avogt/",
+    "from": "/author/avogt/",
+    "to": "/people/anja-vogt/"
+  }
+}

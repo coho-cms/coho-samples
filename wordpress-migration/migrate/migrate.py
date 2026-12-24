@@ -39,7 +39,7 @@ EXPECTED = HERE / "expected"
 LEDGER = HERE / "migrate" / "ledger.json"
 
 # Each tier links to the ones before it, and to itself.
-TIERS = ["category", "tag", "office", "teamMember", "project", "sharedSection", "page", "blogPost"]
+TIERS = ["category", "tag", "office", "teamMember", "project", "sharedSection", "page", "blogPost", "siteNavigation", "redirect"]
 TRAITS = {"seo", "routable"}
 
 
@@ -226,7 +226,7 @@ def load(args: argparse.Namespace) -> None:
     total: Counter[str] = Counter()
 
     def say(name: str, counts: Any) -> None:
-        print(f"  {name:<12}" + "".join(f"{counts[k]:>6} {k}" for k in ("created", "updated", "unchanged")))
+        print(f"  {name:<16}" + "".join(f"{counts[k]:>6} {k}" for k in ("created", "updated", "unchanged")))
 
     try:
         total.update(types := put_types(ref))
@@ -288,23 +288,25 @@ def verify(args: argparse.Namespace) -> None:
 
 def report(args: argparse.Namespace) -> None:
     source = site()
-    items = Converter(source, ledger=ledger()).run()
+    converter = Converter(source, ledger=ledger())
+    items = converter.run()
     done = {i.source for i in items}
     waiting = Counter(
         (later(r) if r["kind"] == "post" else None) or r.get("type", "unused attachment") for r in source.records
         if r["kind"] in ("post", "term", "attachment") and f"{r['kind']}:{r['id']}" not in done
-    )
+    ) + converter.waiting
     counts = Counter(i.outcome for i in items)
     rows = [
         {
             "source": i.source, "type": i.type, "title": i.title, "outcome": i.outcome, "slug": (i.entry or i.asset or {}).get("slug"),
-            "edit": f"{args.wordpress or source.info['address']}/wp-admin/post.php?post={i.source.split(':')[1]}&action=edit" if not i.source.startswith("term") else None,
+            "edit": f"{args.wordpress or source.info['address']}/wp-admin/{screen}" if (screen := edit_screen(i)) else None,
             "notes": i.notes,
         }
         for i in items
     ]
-    (DATA / "report.json").write_text(json.dumps({"counts": counts, "not_handled_yet": waiting, "items": rows}, indent=1, ensure_ascii=False))
-    (DATA / "report.html").write_text(page(source, counts, waiting, rows))
+    lost = converter.lost()
+    (DATA / "report.json").write_text(json.dumps({"counts": counts, "not_handled_yet": waiting, "lost_addresses": lost, "items": rows}, indent=1, ensure_ascii=False))
+    (DATA / "report.html").write_text(page(source, counts, waiting, lost, rows))
 
     print(", ".join(f"{counts[o]} {o}" for o in ("converted", "adapted", "reported", "excluded")))
     for i in items:
@@ -313,10 +315,22 @@ def report(args: argparse.Namespace) -> None:
                 print(f"  {i.title}: {n['where'] + ': ' if n['where'] else ''}{n['why']}")
     if waiting:
         print("Not handled yet: " + ", ".join(f"{n} {t}" for t, n in waiting.most_common()))
+    if lost:
+        print("Old addresses with nothing at them: " + ", ".join(lost))
     print("All of it is in data/report.html.")
 
 
-def page(source: Site, counts: Counter[str], waiting: Counter[str], rows: list[dict[str, Any]]) -> str:
+def edit_screen(item: Item) -> str | None:
+    """Where in WordPress a person can fix it."""
+    kind, _, number = item.source.partition(":")
+    if item.type == "nav_menu_item":
+        return "nav-menus.php"
+    if kind in ("post", "attachment"):
+        return f"post.php?post={number}&action=edit"
+    return {"user": f"user-edit.php?user_id={number}", "site": "tools.php?page=redirection.php"}.get(kind)
+
+
+def page(source: Site, counts: Counter[str], waiting: Counter[str], lost: list[str], rows: list[dict[str, Any]]) -> str:
     e = html.escape
     body = []
     for outcome in ("reported", "adapted", "excluded", "converted"):
@@ -332,6 +346,7 @@ def page(source: Site, counts: Counter[str], waiting: Counter[str], rows: list[d
 <style>body{{font:16px/1.5 system-ui;margin:2rem auto;max-width:70rem;padding:0 1rem}}td{{vertical-align:top;padding:.4rem 1rem .4rem 0;border-top:1px solid #ddd}}ul{{margin:0;padding-left:1rem}}small{{color:#666}}</style>
 <h1>What moved from {e(html.unescape(source.info['name']))}</h1>
 <p>{len(rows)} items: {", ".join(f"{counts[o]} {o}" for o in ("converted", "adapted", "reported", "excluded"))}.{f" Not handled yet: {left}." if left else ""}</p>
+{f"<p>Old addresses with nothing at them: {', '.join(f'<code>{e(a)}</code>' for a in lost)}.</p>" if lost else ""}
 {"".join(body)}</html>
 """
 

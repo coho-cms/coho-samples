@@ -3,9 +3,9 @@
 This takes the content out of WordPress and gives it types. It needs no Coho account, so you
 can get it right before anything is loaded anywhere.
 
-It covers the posts, the pages, the terms, and the firm's portfolio. Menus, drafts, the three
-pages made with Elementor, and the site's settings come next, and until then the report counts
-them as not handled.
+It covers the posts, the pages, the terms, the firm's portfolio, the menus, and the redirects.
+Drafts, the three pages made with Elementor, and the site's settings come next, and until then
+the report counts them as not handled.
 
 ```bash
 make extract
@@ -48,6 +48,8 @@ draws it, or how many columns the photos are in.
 | A block used on many pages | An entry of its own, and the pages point at it |
 | A list that builds itself, such as the latest posts | A component with the list's settings |
 | An author, who is a login | A person |
+| The menus | One entry, with items inside items |
+| A redirect rule | An entry, with an old address and a new one |
 
 ## Bodies
 
@@ -74,6 +76,42 @@ A shortcode is a call to code that may be gone, so every one of them needs a rul
 
 Your site has shortcodes of its own. Add a rule for each one that the audit lists.
 
+## Menus
+
+A WordPress menu item is a post, and what it links to is a number in a row beside it. In Coho
+both menus are one entry, `siteNavigation`, and an item points at the page itself. Rename the
+page, or move it, and the menu follows. An item has a label only if somebody typed one, and
+an address only if there is no entry to point at, as for `/projects/`.
+
+Three of the seventeen items did not come: one points at a page with a password, one at a
+brochure that went years ago, and one at a project in the trash, which WordPress had been hiding.
+
+## Old addresses
+
+Every entry keeps its address, in `path`. The rest need a redirect, and they come from two
+places. Some are the redirect plugin's 25 rules:
+
+| The rule | What it becomes |
+|---|---|
+| `/jobs/` to `/careers/` | The same |
+| `/surveys/` to `/drainage-surveys/`, which goes to another page | One step, straight to the page |
+| `/visit/` to `/visitors/`, which goes back to `/visit/` | Nothing, and a line in the report |
+| Everything under `/portfolio/`, by a pattern | One for each of the ten projects it could reach |
+| `/competition/`, which says that it is gone | One with no new address, so the site can say so too |
+| Three that go to the Elementor pages | Nothing until those pages move |
+
+The others were never written down. WordPress sends an old slug on by itself, answers at
+`/?p=106`, and makes a list for each author, stage, and post format. An author's list goes to
+that person's page now, and the rest go to the whole list.
+
+They are entries, of a type called `redirect`, and not a file for the web server. So the next
+front end has them as well, and an editor who moves a page can add one. If you have many
+thousands, or your host has a good place for them, write them there from the same data.
+
+The rules in [`migrate/redirects.py`](migrate/redirects.py) read the Redirection plugin's table.
+Yoast, Rank Math, and web servers keep theirs elsewhere, and need a few lines of their own in
+the extractor.
+
 ## Convert
 
 [`migrate/convert.py`](migrate/convert.py) has one function a type. This is the file to change
@@ -94,7 +132,7 @@ A row that no definition claims is always in the report. Nothing is dropped in s
 ## Report
 
 ```
-78 converted, 34 adapted, 27 reported, 7 excluded
+122 converted, 51 adapted, 30 reported, 8 excluded
   The gully pot does one job: [/spall_qoute]: Nothing answers to this name. It said [/spall_qoute]. The words around it were kept.
   Fog: the image: It is on photos.example.net, and could go at any time. It still points there.
   Client area: post_status: It is not public, so it was left behind. A person decides.
@@ -102,8 +140,11 @@ A row that no definition claims is always in the report. Nothing is dropped in s
   Weir Street roundabout: related_projects: 4 where the field takes 3. Left off: “Elm Street culvert”.
 ```
 
-These are some of the 27. They are decisions, and a script should not make them. `data/report.html` lists every item,
+These are some of the 30. They are decisions, and a script should not make them. `data/report.html` lists every item,
 with a link to its edit screen in WordPress. Fix what you can there, and run it again.
+
+It ends with the old addresses that nothing answers at. Here there are two, both for tags that
+nothing had.
 
 ## Check
 

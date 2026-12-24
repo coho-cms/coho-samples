@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio-canal-footbridge",
+  "fields": {
+    "_name": "/portfolio/canal-footbridge/",
+    "from": "/portfolio/canal-footbridge/",
+    "to": "/projects/canal-footbridge/"
+  }
+}

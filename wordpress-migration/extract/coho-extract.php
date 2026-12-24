@@ -36,6 +36,7 @@ final class Extract
         $this->terms();
         $this->attachments();
         $this->posts();
+        $this->redirects();
     }
 
     private function site(): void
@@ -49,11 +50,28 @@ final class Extract
             // Two pages that are not only pages: the home page, and the one that lists the posts.
             'front_page' => (int) get_option('page_on_front'),
             'posts_page' => (int) get_option('page_for_posts'),
+            // The lists WordPress makes with no page behind them, such as every project.
+            'archives' => (object) $this->archives(),
+            // Which menu the theme puts where. A menu in no place is on no page.
+            'menus' => (object) array_filter(array_map('intval', get_nav_menu_locations())),
             'sticky' => array_map('intval', (array) get_option('sticky_posts', [])),
             // Brackets are only a shortcode when something answers to the name.
             'shortcodes' => array_keys($GLOBALS['shortcode_tags']),
             'options' => (object) $this->options(),
         ]);
+    }
+
+    private function archives(): array
+    {
+        $archives = [];
+        foreach (get_post_types(['public' => true], 'objects') as $type) {
+            $address = $type->has_archive ? get_post_type_archive_link($type->name) : false;
+            if ($address) {
+                $archives[$type->name] = ['url' => $address, 'name' => $type->labels->archives === $type->labels->all_items ? $type->labels->name : $type->labels->archives];
+            }
+        }
+
+        return $archives;
     }
 
     /** What the site's own options pages hold, which shortcodes and templates print. */
@@ -274,6 +292,36 @@ final class Extract
                 array_values($field['layouts'] ?? [])
             ), 'fields', 'name'),
         ]), array_values($fields));
+    }
+
+    /**
+     * The rules of the Redirection plugin, in the order it tries them. Another plugin keeps
+     * its own somewhere else: write a function like this one for it.
+     */
+    private function redirects(): void
+    {
+        global $wpdb;
+
+        $table = $wpdb->prefix . 'redirection_items';
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) {
+            return;
+        }
+        $rules = $wpdb->get_results(
+            "SELECT i.*, g.status AS group_status FROM $table i LEFT JOIN {$wpdb->prefix}redirection_groups g ON g.id = i.group_id ORDER BY g.position, i.position, i.id"
+        );
+        foreach ($rules as $rule) {
+            $this->write('redirect', [
+                'id' => (int) $rule->id,
+                'enabled' => $rule->status === 'enabled' && $rule->group_status === 'enabled',
+                'from' => $rule->url,
+                'is_pattern' => (bool) $rule->regex,
+                // `url` for an address alone. Anything else also asks about the visitor.
+                'match' => $rule->match_type,
+                'action' => $rule->action_type,
+                'code' => (int) $rule->action_code,
+                'to' => (string) $rule->action_data,
+            ]);
+        }
     }
 
     private function rows(string $where): array

@@ -13,18 +13,20 @@ make verify PROJECT=spall-ravel
 ```
 Made the branch import/wordpress, from v0.0.x.
 32 files uploaded, and 0 there already.
-  types           22 created     0 updated     0 unchanged
-  category        13 created     0 updated     0 unchanged
-  tag             12 created     0 updated     0 unchanged
-  office           3 created     0 updated     0 unchanged
-  teamMember       5 created     0 updated     0 unchanged
-  project         10 created     0 updated     0 unchanged
-  sharedSection     1 created     0 updated     0 unchanged
-  page            18 created     0 updated     0 unchanged
-  blogPost        30 created     0 updated     0 unchanged
-  in all         114 created     0 updated     0 unchanged
+  types               25 created     0 updated     0 unchanged
+  category            13 created     0 updated     0 unchanged
+  tag                 12 created     0 updated     0 unchanged
+  office               3 created     0 updated     0 unchanged
+  teamMember           5 created     0 updated     0 unchanged
+  project             10 created     0 updated     0 unchanged
+  sharedSection        1 created     0 updated     0 unchanged
+  page                18 created     0 updated     0 unchanged
+  blogPost            30 created     0 updated     0 unchanged
+  siteNavigation       1 created     0 updated     0 unchanged
+  redirect            44 created     0 updated     0 unchanged
+  in all             162 created     0 updated     0 unchanged
 15 files named in bodies are recorded.
-92 entries read back as they were sent.
+137 entries read back as they were sent.
 ```
 
 It all goes to a branch of its own, called `import/wordpress`. Look at it there, and merge it
@@ -34,7 +36,7 @@ version branch.
 Run it again, and it writes nothing:
 
 ```
-  in all           0 created     0 updated   114 unchanged
+  in all               0 created     0 updated   162 unchanged
 ```
 
 ## Rehearse it, and then do it again
@@ -63,6 +65,6 @@ stays in Coho until you delete it.
 
 ## What you have now
 
-Thirty posts, eighteen pages, and ten projects, with their people, offices, and pictures, and
-nothing in them that knows it came from WordPress. Which framework reads them is up to you.
+Thirty posts, eighteen pages, and ten projects, with their people, offices, pictures, menus, and
+old addresses, and nothing in them that knows it came from WordPress. Which framework reads them is up to you.
 [Next, we read them from Laravel](05_READ_IT_FROM_LARAVEL.md).

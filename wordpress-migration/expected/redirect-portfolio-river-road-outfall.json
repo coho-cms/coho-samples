@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio-river-road-outfall",
+  "fields": {
+    "_name": "/portfolio/river-road-outfall/",
+    "from": "/portfolio/river-road-outfall/",
+    "to": "/projects/river-road-outfall/"
+  }
+}

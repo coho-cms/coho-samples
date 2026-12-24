@@ -34,8 +34,17 @@ class SiteController extends Controller
     /** Whatever is at this address. */
     public function show(Request $request): View|RedirectResponse
     {
-        [$path, $number] = self::split(rawurldecode($request->getPathInfo()));
+        // With the base, since /index.php/about/ is an old address and not another name for /about/.
+        $address = rawurldecode($request->getBaseUrl() . $request->getPathInfo());
+        [$path, $number] = self::split($address);
         $routes = $this->library->routes();
+
+        // A link by number, such as /?p=106, is an address with nothing but its query to know it by.
+        $query = $request->getQueryString();
+        if ($query !== null && ($old = $this->library->redirect("{$address}?{$query}")) !== null)
+        {
+            return self::moved($old, null);
+        }
 
         // WordPress ends an address with a slash, and so do the links other people have. An
         // address without one is sent to the one with it, so that a page has one address.
@@ -43,7 +52,11 @@ class SiteController extends Controller
         {
             return self::withSlash($request);
         }
-        abort_unless(isset($routes[$path]), 404);
+        // What is here now comes before what used to be.
+        if (!isset($routes[$path]))
+        {
+            return self::moved($this->library->redirect($address) ?? abort(404), $query);
+        }
 
         // Depth 1 brings what the entry links to: an author, a team, a shared section.
         $entry = $this->coho->byId($routes[$path]['id'], depth: 1);
@@ -143,6 +156,21 @@ class SiteController extends Controller
         $family = $this->library->family($category);
 
         return $this->library->posts(fn (BlogPost $post): bool => Library::links($post->categories, $family));
+    }
+
+    /**
+     * To where something is now, with whatever the link had after a question mark.
+     *
+     * @param array{to: ?string, temporary: bool} $redirect
+     */
+    private static function moved(array $redirect, ?string $query): RedirectResponse
+    {
+        $to = $redirect['to'] ?? abort(410);
+
+        return new RedirectResponse(
+            $to . ($query === null || str_contains($to, '?') || str_contains($to, '#') ? '' : "?{$query}"),
+            $redirect['temporary'] ? 302 : 301,
+        );
     }
 
     private static function withSlash(Request $request): RedirectResponse

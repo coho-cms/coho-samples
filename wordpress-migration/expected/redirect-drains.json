@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-drains",
+  "fields": {
+    "_name": "/drains/",
+    "from": "/drains/",
+    "to": "/services/drainage/"
+  }
+}

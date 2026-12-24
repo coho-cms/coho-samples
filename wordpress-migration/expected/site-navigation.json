@@ -1,0 +1,99 @@
+{
+  "type": "siteNavigation",
+  "slug": "site-navigation",
+  "fields": {
+    "_name": "Site navigation",
+    "main": [
+      {
+        "_id": "main-6032",
+        "_type": "navItem",
+        "label": {
+          "en-US": "Home"
+        },
+        "entry": "entry:home"
+      },
+      {
+        "_id": "main-6033",
+        "_type": "navItem",
+        "label": {
+          "en-US": "About"
+        },
+        "entry": "entry:about",
+        "items": [
+          {
+            "_id": "items-6034",
+            "_type": "navItem",
+            "entry": "entry:about-our-history"
+          }
+        ]
+      },
+      {
+        "_id": "main-6035",
+        "_type": "navItem",
+        "entry": "entry:services",
+        "items": [
+          {
+            "_id": "items-6036",
+            "_type": "navItem",
+            "entry": "entry:services-traffic"
+          },
+          {
+            "_id": "items-6037",
+            "_type": "navItem",
+            "entry": "entry:services-drainage"
+          },
+          {
+            "_id": "items-6038",
+            "_type": "navItem",
+            "label": {
+              "en-US": "Walls & structures"
+            },
+            "entry": "entry:services-structures"
+          }
+        ]
+      },
+      {
+        "_id": "main-6039",
+        "_type": "navItem",
+        "label": {
+          "en-US": "Projects"
+        },
+        "address": "/projects/"
+      },
+      {
+        "_id": "main-6040",
+        "_type": "navItem",
+        "entry": "entry:notes",
+        "items": [
+          {
+            "_id": "items-6041",
+            "_type": "navItem",
+            "entry": "entry:news"
+          }
+        ]
+      },
+      {
+        "_id": "main-6042",
+        "_type": "navItem",
+        "entry": "entry:contact"
+      }
+    ],
+    "footer": [
+      {
+        "_id": "footer-6043",
+        "_type": "navItem",
+        "entry": "entry:downloads"
+      },
+      {
+        "_id": "footer-6044",
+        "_type": "navItem",
+        "entry": "entry:careers"
+      },
+      {
+        "_id": "footer-6045",
+        "_type": "navItem",
+        "entry": "entry:site-visits"
+      }
+    ]
+  }
+}

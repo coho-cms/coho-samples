@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-walls",
+  "fields": {
+    "_name": "/walls/",
+    "from": "/walls/",
+    "to": "/services/structures/retaining-walls/"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-p-106",
+  "fields": {
+    "_name": "/?p=106",
+    "from": "/?p=106",
+    "to": "/2014/06/a-word-for-clay-pipe/"
+  }
+}

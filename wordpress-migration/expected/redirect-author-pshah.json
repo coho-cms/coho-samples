@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-author-pshah",
+  "fields": {
+    "_name": "/author/pshah/",
+    "from": "/author/pshah/",
+    "to": "/people/priya-shah/"
+  }
+}

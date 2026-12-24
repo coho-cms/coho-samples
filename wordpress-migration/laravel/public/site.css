@@ -125,6 +125,37 @@ main,
   color: var(--accent);
 }
 
+/* What is under a menu item: a panel for a pointer or a keyboard, and always there for a finger. */
+
+.masthead li {
+  position: relative;
+}
+
+.masthead li ul {
+  display: block;
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) and (min-width: 48rem) {
+  .masthead li ul {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: -0.875rem;
+    display: none;
+    min-width: 12rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-size: 0.9375rem;
+  }
+
+  .masthead li:hover > ul,
+  .masthead li:focus-within > ul {
+    display: block;
+  }
+}
+
 main {
   padding-block: 2.5rem 4rem;
 }

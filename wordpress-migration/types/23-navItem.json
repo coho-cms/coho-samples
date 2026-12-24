@@ -1,0 +1,10 @@
+{
+  "_name": "Navigation item",
+  "kind": "component",
+  "fields": [
+    { "id": "label", "name": "Label", "type": "text", "localized": true, "max": 80 },
+    { "id": "entry", "name": "Page", "type": "reference", "of": ["page", "category", "tag", "project", "blogPost", "teamMember", "office"] },
+    { "id": "address", "name": "Address, if it is not a page", "type": "text", "max": 500 },
+    { "id": "items", "name": "Items under it", "type": "repeater", "of": ["navItem"] }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-author-admin",
+  "fields": {
+    "_name": "/author/admin/",
+    "from": "/author/admin/",
+    "to": "/notes/"
+  }
+}

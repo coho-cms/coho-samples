@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio-elm-street",
+  "fields": {
+    "_name": "/portfolio/elm-street/",
+    "from": "/portfolio/elm-street/",
+    "to": "/projects/elm-street-culvert/"
+  }
+}

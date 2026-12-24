@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio-the-drain-under-the-bakery",
+  "fields": {
+    "_name": "/portfolio/the-drain-under-the-bakery/",
+    "from": "/portfolio/the-drain-under-the-bakery/",
+    "to": "/projects/the-drain-under-the-bakery/"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-author-tokafor",
+  "fields": {
+    "_name": "/author/tokafor/",
+    "from": "/author/tokafor/",
+    "to": "/people/tom-okafor/"
+  }
+}

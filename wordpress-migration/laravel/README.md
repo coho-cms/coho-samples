@@ -8,14 +8,14 @@ laravel/
 ├── app/
 │   ├── Content/            classes for the content types, made by coho-codegen
 │   ├── Http/Controllers/   finds what is at an address, and picks its view
-│   ├── Library.php         what the site asks of the content: addresses and lists
+│   ├── Library.php         what the site asks of the content: addresses, redirects, lists, and menus
 │   ├── Listing.php         one page of a list of posts
 │   ├── Markdown/           how a picture in a body is shown
 │   └── Site.php            titles, dates, money, and Markdown as HTML
-├── config/site.php         the menus and the site's name, until they are entries too
+├── config/site.php         the site's name, until its settings are an entry too
 ├── resources/views/
 │   ├── sections/           a view for each component, with its name
-│   └── parts/              lists of posts and projects, and galleries
+│   └── parts/              lists of posts and projects, galleries, and menus
 ├── public/site.css         how it all looks
 ├── coho-ir.json            the content model that the classes are made from
 └── tests/                  every page, read from ../expected

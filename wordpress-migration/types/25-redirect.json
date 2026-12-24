@@ -1,0 +1,8 @@
+{
+  "_name": "Redirect",
+  "fields": [
+    { "id": "from", "name": "Old address", "type": "text", "required": true, "max": 500 },
+    { "id": "to", "name": "New address, or empty if it is gone", "type": "text", "max": 500 },
+    { "id": "temporary", "name": "Temporary", "type": "boolean" }
+  ]
+}

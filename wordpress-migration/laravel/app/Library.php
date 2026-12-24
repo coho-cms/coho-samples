@@ -5,6 +5,7 @@ namespace App;
 use App\Content\BlogPost;
 use App\Content\Category;
 use App\Content\Coho;
+use App\Content\NavItem;
 use App\Content\Project;
 use Closure;
 use Coho\Delivery\Entry;
@@ -12,7 +13,8 @@ use Coho\Delivery\TypeReader;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * The questions this site asks of the content: what is at an address, and what is in a list.
+ * The questions this site asks of the content: what is at an address, what is in a list, and
+ * what is in a menu.
  */
 final class Library
 {
@@ -42,20 +44,55 @@ final class Library
      */
     public function routes(): array
     {
-        $from = implode(' ', [config('coho.project'), config('coho.ref'), config('coho.locale')]);
+        return self::kept('routes', fn (): array => self::addresses([
+            ...self::everything($this->coho->page),
+            ...self::everything($this->coho->office),
+            ...self::everything($this->coho->teamMember),
+            ...self::everything($this->coho->tag),
+            ...$this->categories(),
+            ...$this->projects(),
+            ...$this->posts(),
+        ]));
+    }
 
-        return Cache::remember("routes {$from}", config('site.routes_seconds'), function (): array
+    /**
+     * Where an old address goes now, or null if nobody has said. It goes nowhere when what was
+     * there is gone. A link that lost its slash on the way is the same link.
+     *
+     * @return array{to: ?string, temporary: bool}|null
+     */
+    public function redirect(string $address): ?array
+    {
+        $redirects = self::kept('redirects', function (): array
         {
-            return self::addresses([
-                ...self::everything($this->coho->page),
-                ...self::everything($this->coho->office),
-                ...self::everything($this->coho->teamMember),
-                ...self::everything($this->coho->tag),
-                ...$this->categories(),
-                ...$this->projects(),
-                ...$this->posts(),
-            ]);
+            $redirects = [];
+            foreach (self::everything($this->coho->redirect) as $each)
+            {
+                $redirects[rawurldecode($each->from)] = ['to' => $each->to, 'temporary' => $each->temporary === true];
+            }
+
+            return $redirects;
         });
+
+        return $redirects[$address] ?? $redirects["{$address}/"] ?? null;
+    }
+
+    /**
+     * A menu, by its name in Coho: `main` or `footer`.
+     *
+     * @return list<array{label: string, address: ?string, items: list<mixed>}>
+     */
+    public function menu(string $name): array
+    {
+        $menus = self::kept('menus', function (): array
+        {
+            // Depth 1 brings the pages the items point at, for their names and addresses.
+            $navigation = $this->coho->siteNavigation->get(depth: 1);
+
+            return ['main' => self::items($navigation->main ?? []), 'footer' => self::items($navigation->footer ?? [])];
+        });
+
+        return $menus[$name] ?? [];
     }
 
     /**
@@ -154,6 +191,48 @@ final class Library
         }
 
         return false;
+    }
+
+    /**
+     * An answer that every page needs, kept for a while. It is made of arrays and words, and not
+     * of entries, so that it can be kept anywhere.
+     *
+     * @template T of array
+     * @param Closure(): T $make
+     * @return T
+     */
+    private static function kept(string $what, Closure $make): array
+    {
+        $from = implode(' ', [config('coho.project'), config('coho.ref'), config('coho.locale')]);
+
+        return Cache::remember("{$what} {$from}", config('site.keep_seconds'), $make);
+    }
+
+    /**
+     * Menu items as words and addresses. One with no label has the name of its page, and one
+     * whose page has been deleted is left out.
+     *
+     * @param list<NavItem> $items
+     * @return list<array{label: string, address: ?string, items: list<mixed>}>
+     */
+    private static function items(array $items): array
+    {
+        $menu = [];
+        foreach ($items as $item)
+        {
+            $page = $item->entry instanceof Entry ? $item->entry : null;
+            $label = $item->label ?? ($page === null ? null : Site::title($page));
+            if ($label !== null && ($page !== null || $item->entry === null))
+            {
+                $menu[] = [
+                    'label' => $label,
+                    'address' => $page === null ? $item->address : Site::path($page),
+                    'items' => self::items($item->items),
+                ];
+            }
+        }
+
+        return $menu;
     }
 
     /**

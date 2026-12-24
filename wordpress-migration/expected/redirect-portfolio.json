@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio",
+  "fields": {
+    "_name": "/portfolio/",
+    "from": "/portfolio/",
+    "to": "/projects/"
+  }
+}

@@ -49,10 +49,13 @@ class Site:
         self.hosts = {self.host, f"www.{self.host}", f"staging.{self.host}"}
         self.uploads = urlsplit(self.info["uploads"]).path + "/"
         self.language = self.info["language"]
+        # Lists that WordPress makes with no page behind them, such as every project. The new site
+        # has to make them too.
+        self.lists = {self.path_of(a) for a in self.info["archives"].values()}
         # Every address a visitor could open. A link to anything else goes in the report.
-        self.paths = {"/"} | {
+        self.paths = {"/"} | self.lists | {
             self.path_of(r) for r in [*self.posts.values(), *self.terms.values(), *self.users.values()]
-            if r["url"] and r.get("status", "publish") == "publish" and not r.get("has_password") and r.get("type") != "wp_block"
+            if r["url"] and r.get("status", "publish") == "publish" and not r.get("has_password") and r.get("type") not in ("wp_block", "nav_menu", "nav_menu_item")
         }
         # Every file by every address it has, since WordPress makes smaller copies and links to those.
         self.files: dict[str, int] = {}

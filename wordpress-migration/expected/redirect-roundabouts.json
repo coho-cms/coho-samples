@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-roundabouts",
+  "fields": {
+    "_name": "/roundabouts/",
+    "from": "/roundabouts/",
+    "to": "/services/traffic/junction-design/"
+  }
+}

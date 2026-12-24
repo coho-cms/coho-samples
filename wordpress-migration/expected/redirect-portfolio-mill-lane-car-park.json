@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio-mill-lane-car-park",
+  "fields": {
+    "_name": "/portfolio/mill-lane-car-park/",
+    "from": "/portfolio/mill-lane-car-park/",
+    "to": "/projects/mill-lane-car-park/"
+  }
+}

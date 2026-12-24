@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio-harrow-road-signals",
+  "fields": {
+    "_name": "/portfolio/harrow-road-signals/",
+    "from": "/portfolio/harrow-road-signals/",
+    "to": "/projects/harrow-road-signals/"
+  }
+}

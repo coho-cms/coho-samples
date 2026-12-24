@@ -78,6 +78,7 @@ extract: ## write what is on the site to data/, with its files
 
 check: ## convert it, and compare with expected/. Needs no Coho account
 	@uv run -q --no-project python migrate/test_markdown.py
+	@uv run -q --no-project python migrate/test_addresses.py
 	@$(MIGRATE) check
 
 expect: ## write expected/ again, after a change you meant

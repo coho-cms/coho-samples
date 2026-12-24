@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-vacancies",
+  "fields": {
+    "_name": "/vacancies/",
+    "from": "/vacancies/",
+    "to": "/careers/"
+  }
+}

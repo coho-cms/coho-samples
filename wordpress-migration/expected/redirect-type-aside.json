@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-type-aside",
+  "fields": {
+    "_name": "/type/aside/",
+    "from": "/type/aside/",
+    "to": "/notes/"
+  }
+}

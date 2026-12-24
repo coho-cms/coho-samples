@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-news",
+  "fields": {
+    "_name": "/news/",
+    "from": "/news/",
+    "to": "/category/news/"
+  }
+}

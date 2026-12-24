@@ -48,7 +48,7 @@ patterns:
   SEO-03: { name: "Canonical, noindex, and social images", wordpress: "More of Yoast's rows, on a few items", coho: "Fields on the trait, only if used" }
   URL-01: { name: Permalinks, wordpress: "Worked out from a setting, the date, and the slug", coho: "Keep every address, stored as a path" }
   URL-02: { name: Links between pages, wordpress: "Whole addresses: http, www, staging, or ?p=106", coho: "Rewrite to paths from the root" }
-  URL-03: { name: Redirects, wordpress: "The plugin's own table, and _wp_old_slug", coho: "Export for the web host, without chains or loops" }
+  URL-03: { name: Redirects, wordpress: "The plugin's own table, and _wp_old_slug", coho: "A redirect type, without chains or loops, so that any front end has them" }
   I18N-01: { name: Translations, wordpress: "A separate post per language, linked by a term", coho: "One entry with localized fields", planned: phase 3 }
   I18N-02: { name: Translations that differ, wordpress: "Another slug, date, or image per language", coho: "A localized path; the default language wins for the rest", planned: phase 3 }
   I18N-03: { name: Only in German, wordpress: "A post with no translation", coho: "An entry with only de-DE values", planned: phase 3 }

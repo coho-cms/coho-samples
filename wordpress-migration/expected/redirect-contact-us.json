@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-contact-us",
+  "fields": {
+    "_name": "/contact-us/",
+    "from": "/contact-us/",
+    "to": "/contact/"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-portfolio-school-crossing-weir-street",
+  "fields": {
+    "_name": "/portfolio/school-crossing-weir-street/",
+    "from": "/portfolio/school-crossing-weir-street/",
+    "to": "/projects/school-crossing-weir-street/"
+  }
+}

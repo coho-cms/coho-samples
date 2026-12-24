@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-what-we-do",
+  "fields": {
+    "_name": "/what-we-do/",
+    "from": "/what-we-do/",
+    "to": "/services/"
+  }
+}

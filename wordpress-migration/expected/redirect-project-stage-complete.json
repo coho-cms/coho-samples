@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-project-stage-complete",
+  "fields": {
+    "_name": "/project_stage/complete/",
+    "from": "/project_stage/complete/",
+    "to": "/projects/"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "redirect",
+  "slug": "redirect-summer-2021",
+  "fields": {
+    "_name": "/summer-2021/",
+    "from": "/summer-2021/",
+    "to": "https://social.example/company/spall-ravel",
+    "temporary": true
+  }
+}

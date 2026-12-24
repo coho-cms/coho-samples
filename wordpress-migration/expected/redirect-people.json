@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-people",
+  "fields": {
+    "_name": "/people/",
+    "from": "/people/",
+    "to": "/about/"
+  }
+}

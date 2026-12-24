@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-2017-03-pipe-sizes",
+  "fields": {
+    "_name": "/2017/03/pipe-sizes/",
+    "from": "/2017/03/pipe-sizes/",
+    "to": "/2017/03/how-much-water-fits-down-a-pipe/"
+  }
+}

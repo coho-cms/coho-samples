@@ -12,6 +12,7 @@ import json
 import re
 import unicodedata
 import uuid
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from bodies import Bodies, before_more
 from markdown import to_text
+from menus import Menus
+from redirects import Redirects
 from source import Fields, Ref, Rich, Site, plain
 
 # Never change this: every ID in Coho is made from it.
@@ -98,6 +101,12 @@ class Converter:
         self.same: dict[tuple[str, int], tuple[str, int]] = {}
         # One space for every slug on a branch: types, entries, and assets.
         self.slugs: dict[str, str] = {slug: "a type" for slug in self.model}
+        # Coho gives the one entry of a singleton its slug, so nothing else may have it.
+        self.slugs |= {hyphens(slug): f"singleton:{slug}" for slug, d in self.model.items() if d.get("singleton")}
+        # Links by number that were in a body: "p=106", and the post it is.
+        self.by_number: dict[str, int] = {}
+        # What is left for a later part, for the report to count.
+        self.waiting: Counter[str] = Counter()
         for source, kept in self.ledger.items():
             if kept.get("slug"):
                 self.slugs[kept["slug"]] = source
@@ -118,6 +127,8 @@ class Converter:
             if post["type"] in handlers and not later(post):
                 self.convert("post", post, handlers[post["type"]])
         self.name_them_apart()
+        Menus(self).run()
+        Redirects(self).run()
         self.check()
         for item in self.items.values():
             item.settle()
@@ -127,7 +138,7 @@ class Converter:
     # NAMES
     # NAMES
 
-    def entry_id(self, kind: str, number: int) -> str:
+    def entry_id(self, kind: str, number: int | str) -> str:
         kind, number = self.same.get((kind, number), (kind, number))
         return str(uuid.uuid5(NAMESPACE, f"wp:{self.site.host}:{kind}:{number}"))
 
@@ -216,6 +227,36 @@ class Converter:
             title = plain(record.get("title") or record.get("name") or "")
             self.items[source] = Item(source, record.get("type", kind), title, record["meta"].get("_fixture_key", ""))
         return self.items[source]
+
+    def summary(self, source: str, kind: str, title: str, key: str) -> Item:
+        """An item for a thing that is many things, such as a plugin's rules, to hold the notes on them."""
+        self.items[source] = Item(source, kind, title, key)
+        return self.items[source]
+
+    def add(self, source: str, kind: str, title: str, type_slug: str, slug: str, body: dict[str, Any]) -> Item:
+        """An entry for something that has no post or term of its own in WordPress."""
+        slug = self.slug_for(source, slug, type_slug, len(self.items))
+        item = self.items[source] = Item(source, kind, title, slug)
+        where, _, name = source.partition(":")
+        item.entry = {
+            "id": self.entry_id(where, name), "kind": "entry", "type": type_slug, "slug": slug,
+            "body": {"_name": title} | {k: v for k, v in body.items() if v is not None and v != []},
+        }
+        return item
+
+    def paths(self) -> dict[str, str]:
+        """Every address that an entry has, and the entry's ID."""
+        return {path: i.entry["id"] for i in self.items.values() if i.entry for path in i.entry["body"].get("path", {}).values()}
+
+    def later_paths(self) -> set[str]:
+        return {self.site.path_of(p) for p in self.site.posts.values() if later(p) and p["url"]}
+
+    def lost(self) -> list[str]:
+        """Every old address that nothing answers at, for a person to look at."""
+        found = self.paths().keys() | self.later_paths() | self.site.lists | {
+            i.entry["body"]["from"] for i in self.items.values() if i.entry and i.entry["type"] == "redirect"
+        }
+        return sorted(self.site.paths - found)
 
     def fixed_list(self, term: dict[str, Any]) -> None:
         item = self.item("term", term)
@@ -345,7 +386,7 @@ class Converter:
         if not summary and (summary := before_more(post) or ""):
             item.note("adapted", "BODY-09", "<!--more-->", "What came before it is the summary now, and is still in the body.")
         if f.raw("_wp_old_slug"):
-            item.note("adapted", "URL-03", "_wp_old_slug", f"Its address used to end in {f.raw('_wp_old_slug')}. Redirect that one.")
+            item.note("adapted", "URL-03", "_wp_old_slug", f"Its address used to end in {f.raw('_wp_old_slug')}. That one redirects.")
         tags = post["terms"].get("post_tag", [])
         for t in tags:
             if ("term", t) in self.same:
@@ -523,6 +564,7 @@ class Converter:
         number = parse_qs(parts.query).get("p") or parse_qs(parts.query).get("page_id")
         if number and int(number[0]) in self.site.posts:
             path = self.site.path_of(self.site.posts[int(number[0])])
+            self.by_number[parts.query] = int(number[0])
         if path not in self.site.paths:
             item.note("reported", "URL-02", where, f"It links to {path}, which nobody can open.")
         return path + (f"#{parts.fragment}" if parts.fragment else "")
@@ -531,9 +573,13 @@ class Converter:
         return next(f for f in self.model[type_slug]["fields"] if f["id"] == name)["max"]
 
     def section_of(self, index: int, component: str, values: dict[str, Any]) -> dict[str, Any]:
-        """A section from a body. The model says which of its values are words in a language."""
+        """A section from a body."""
+        return self.part("sections", index, component, values)
+
+    def part(self, repeater: str, index: int, component: str, values: dict[str, Any]) -> dict[str, Any]:
+        """An item of a repeater. The model says which of its values are words in a language."""
         localized = {f["id"] for f in self.model[component]["fields"] if f.get("localized")}
-        return row("sections", index, component, **{k: self.words(v) if k in localized else v for k, v in values.items()})
+        return row(repeater, index, component, **{k: self.words(v) if k in localized else v for k, v in values.items()})
 
     def link(self, item: Item, kind: str, ref: Ref | None) -> str | None:
         if ref is None:

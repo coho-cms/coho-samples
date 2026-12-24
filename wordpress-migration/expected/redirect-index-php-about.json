@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-index-php-about",
+  "fields": {
+    "_name": "/index.php/about/",
+    "from": "/index.php/about/",
+    "to": "/about/"
+  }
+}

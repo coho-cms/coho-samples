@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-type-gallery",
+  "fields": {
+    "_name": "/type/gallery/",
+    "from": "/type/gallery/",
+    "to": "/notes/"
+  }
+}

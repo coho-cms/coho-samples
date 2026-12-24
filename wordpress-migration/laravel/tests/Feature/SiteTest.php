@@ -35,7 +35,7 @@ class SiteTest extends TestCase
             $path = $entry['fields']['path'] ?? null;
             if ($path === null)
             {
-                $this->assertSame('sharedSection', $entry['type'], "{$slug} has no address");
+                $this->assertContains($entry['type'], ['sharedSection', 'siteNavigation', 'redirect'], "{$slug} has no address");
                 continue;
             }
             $response = $this->get($path);
@@ -48,7 +48,7 @@ class SiteTest extends TestCase
             $response->assertSee('<link rel="canonical" href="' . rtrim(config('app.url'), '/') . $path . '">', false);
             $visited++;
         }
-        $this->assertSame(count($this->coho->entries) - 1, $visited);
+        $this->assertSame(91, $visited);
     }
 
     public function test_nothing_of_wordpress_and_no_dead_link_is_on_any_page(): void
@@ -83,6 +83,56 @@ class SiteTest extends TestCase
             $response = $this->get($asked);
             $this->assertSame([301, $sent], [$response->status(), $response->baseResponse->headers->get('Location')]);
         }
+    }
+
+    public function test_every_redirect_goes_in_one_step_to_something_that_is_there(): void
+    {
+        $gone = [];
+        $redirects = array_filter($this->coho->entries, fn (array $entry): bool => $entry['type'] === 'redirect');
+        $this->assertNotEmpty($redirects);
+        foreach ($redirects as $entry)
+        {
+            ['from' => $from, 'to' => $to, 'temporary' => $temporary] = $entry['fields'] + ['to' => null, 'temporary' => false];
+            $response = $this->get($from);
+            if ($to === null)
+            {
+                $response->assertStatus(410)->assertSee('has been taken down');
+                $gone[] = $from;
+                continue;
+            }
+            $this->assertSame([$temporary ? 302 : 301, $to], [$response->status(), $response->baseResponse->headers->get('Location')], $from);
+            if (str_starts_with($to, '/'))
+            {
+                $this->assertSame(200, $this->get($to)->status(), "{$from} goes to {$to}");
+            }
+        }
+        $this->assertSame(['/competition/'], $gone);
+    }
+
+    public function test_a_redirect_keeps_what_came_after_the_question_mark_and_forgives_a_lost_slash(): void
+    {
+        foreach (['/jobs' => '/careers/', '/jobs/?from=mail' => '/careers/?from=mail', '/?p=106' => '/2014/06/a-word-for-clay-pipe/'] as $asked => $sent)
+        {
+            $response = $this->get($asked);
+            $this->assertSame([301, $sent], [$response->status(), $response->baseResponse->headers->get('Location')]);
+        }
+        $this->get('/?from=mail')->assertOk();
+    }
+
+    public function test_the_menus_are_the_ones_in_the_content(): void
+    {
+        $this->get('/services/drainage/')->assertSeeInOrder([
+            'aria-label="Main"',
+            '<a href="/">Home</a>',
+            '<a href="/about/">About</a>', '<a href="/about/our-history/">Our history</a>',
+            // The one with no label has the page's own name, and the one with a label has that.
+            '<a href="/services/" aria-current="true">Services</a>', '<a href="/services/drainage/" aria-current="true">Drainage</a>',
+            '<a href="/services/structures/">Walls &amp; structures</a>',
+            '<a href="/projects/">Projects</a>',
+            '<a href="/category/news/">News</a>',
+            'aria-label="Footer"',
+            '<a href="/downloads/">Downloads</a>',
+        ], false);
     }
 
     public function test_an_address_in_another_script_answers_however_it_is_encoded(): void
