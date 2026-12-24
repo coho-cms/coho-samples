@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ana", "slug": "ana-reyes", "type": "teamMember", "locale": "en-US",
+    "fields": {
+      "fullName": "Ana Reyes",
+      "title": "Principal engineer",
+      "disciplines": ["structures"],
+      "bio": "Ana has spent **twenty years** on bridges.",
+      "yearsExperience": 20
+    }
+  },
+  { "id": "bridges", "slug": "bridges", "type": "tag", "fields": { "name": "Bridges" } },
+  { "id": "inspection", "slug": "inspection", "type": "tag", "fields": { "name": "Inspection" } },
+  {
+    "id": "post-1", "slug": "inspecting-a-truss-bridge", "type": "blogPost", "locale": "en-US",
+    "fields": {
+      "title": "Inspecting a truss bridge",
+      "summary": "What we look for, member by member.",
+      "body": "## Start at the bearings\n\nRust <em>hides</em> where water sits.\n\n<script>alert('no')</script>",
+      "layout": "standard",
+      "publishedAt": "2026-10-01T09:00:00Z",
+      "author": "ana",
+      "tags": ["bridges", "inspection", "gone"],
+      "related": ["post-2"],
+      "readingMinutes": 6,
+      "featured": true,
+      "seoDescription": "A field guide to truss bridge inspection."
+    }
+  },
+  {
+    "id": "post-2", "slug": "reading-a-load-rating", "type": "blogPost", "locale": "en-US",
+    "fields": {
+      "title": "Reading a load rating",
+      "summary": "The numbers on the plate, and what they promise.",
+      "body": "A rating is a promise with conditions.",
+      "layout": "wide",
+      "publishedAt": "2026-09-12T09:00:00Z",
+      "tags": [],
+      "related": []
+    }
+  }
+]

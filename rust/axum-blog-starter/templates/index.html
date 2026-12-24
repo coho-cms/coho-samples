@@ -1,0 +1,11 @@
+{# The home page: the latest posts. #}
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1 class="page-title">Latest posts</h1>
+    <ul class="post-list">
+        {% for post in posts %}
+            <li>{% include "card.html" %}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

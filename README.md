@@ -43,6 +43,10 @@ Working in Go? **[Setting up a Gin blog with the CLI](go/cli-gin-blog/README.md)
 the same six steps, with Go types generated straight into a Gin app, and `html/template`
 pages.
 
+Working in Rust? **[Setting up an Axum blog with the CLI](rust/cli-axum-blog/README.md)**
+takes the same six steps, with Rust types generated straight into an Axum site, and Askama
+templates the compiler checks.
+
 On the JVM? **[Setting up a Spring Boot blog service](java/cli-spring-blog/README.md)** takes
 them in Java, and **[Setting up a Ktor blog service](kotlin/cli-ktor-blog/README.md)** in
 Kotlin, each with a generated library and a web service that answers with JSON.
@@ -57,6 +61,7 @@ Kotlin, each with a generated library and a web service that answers with JSON.
 | **Python** | [openalex-research-catalog](python/openalex-research-catalog/README.md) | Tens of thousands of real entries from OpenAlex: a type tree four levels deep, linked authors, sources, and topics, and a project the size a real one reaches |
 | **PHP** | [cli-laravel-blog](php/cli-laravel-blog/README.md) | The same content model, typed PHP classes generated into the app, and a Laravel blog |
 | **Go** | [cli-gin-blog](go/cli-gin-blog/README.md) | The same content model, Go types generated into the app, and a Gin blog |
+| **Rust** | [cli-axum-blog](rust/cli-axum-blog/README.md) | The same content model, Rust types generated into the site, and an Axum blog |
 | **Java** | [cli-spring-blog](java/cli-spring-blog/README.md) | The same content model, a generated Java library, and a Spring Boot web service |
 | **Kotlin** | [cli-ktor-blog](kotlin/cli-ktor-blog/README.md) | The same content model, a generated Kotlin library, and a Ktor web service |
 
@@ -99,6 +104,7 @@ git clone https://github.com/coho-cms/coho-samples.git
 | [coho-template-python](https://github.com/coho-cms/coho-template-python) | The starting point for a Python content library |
 | [coho-delivery-sdk-php](https://github.com/coho-cms/coho-delivery-sdk-php) | The PHP delivery client, the code generator, and Blade components for images and downloads |
 | [coho-delivery-sdk-go](https://github.com/coho-cms/coho-delivery-sdk-go) | The Go delivery client, the code generator, and `html/template` functions for images and downloads |
+| [coho-delivery-sdk-rust](https://github.com/coho-cms/coho-delivery-sdk-rust) | The Rust delivery client, the code generator, and HTML helpers for images and downloads |
 | [coho-delivery-sdk-jvm](https://github.com/coho-cms/coho-delivery-sdk-jvm) | The Java and Kotlin delivery client, and the code generator |
 | [coho-template-java](https://github.com/coho-cms/coho-template-java) | The starting point for a Java content library |
 | [coho-template-kotlin](https://github.com/coho-cms/coho-template-kotlin) | The starting point for a Kotlin content library |
