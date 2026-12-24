@@ -1,0 +1,8 @@
+@extends('layout')
+
+@section('title', 'Something went wrong')
+
+@section('content')
+    <h1>Something went wrong</h1>
+    <p>This page could not be shown. <a href="/">Go to the home page</a>.</p>
+@endsection

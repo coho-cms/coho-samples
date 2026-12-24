@@ -1,7 +1,8 @@
 name: wordpress-migration
 
 # Builds the practice WordPress site, checks every pattern against its database, and builds
-# it again to see that it comes out the same. Converts it too, which needs no Coho account.
+# it again to see that it comes out the same. Converts it too, and visits every page of the
+# Laravel site that reads the result. None of it needs a Coho account.
 
 on:
   push:
@@ -45,3 +46,26 @@ jobs:
       - name: What the containers said
         if: failure()
         run: docker compose -f fixture/compose.yaml logs --tail 100
+
+  laravel:
+    name: visit every page of the Laravel site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: wordpress-migration/laravel
+    steps:
+      - uses: actions/checkout@v7
+
+      # PHP and Composer are on the runner.
+      - name: Install the packages
+        run: composer install --no-interaction --no-progress
+
+      - name: Visit every page
+        run: composer test
+
+      - name: Check the code against the content types
+        run: composer analyse
+
+      - name: Check that the classes are the ones the content model makes
+        run: vendor/bin/coho-codegen check

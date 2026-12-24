@@ -1,0 +1,182 @@
+<?php
+
+namespace Tests;
+
+use GuzzleHttp\Psr7\Response;
+use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
+
+/**
+ * Coho, for a test: it answers the site's reads from ../expected, which is what the migration
+ * makes of WordPress. So the tests visit the whole site, with no network and no account.
+ * Bound as the app's PSR-18 client, it is what the Coho client reads through.
+ */
+final class FakeCoho implements ClientInterface
+{
+    /** @var array<string, array<string, mixed>> By slug, which is the id here too. */
+    public readonly array $entries;
+
+    /** Set to answer every request with this status, as when a token is wrong. */
+    public ?int $failWith = null;
+
+    /** @var array<string, bool> Whether each asset is a PDF, by slug. */
+    private array $pdf = [];
+
+    public function __construct()
+    {
+        foreach (self::read(__DIR__ . '/../../migrate/ledger.json') as $from => $item)
+        {
+            if (str_starts_with($from, 'attachment:'))
+            {
+                $this->pdf[$item['slug']] = str_starts_with($item['key'], 'pdf-');
+            }
+        }
+
+        $entries = [];
+        foreach (glob(__DIR__ . '/../../expected/*.json') ?: [] as $file)
+        {
+            $entry = self::read($file);
+            $slugs = [];
+            $fields = $this->deliver($entry['fields'], $slugs);
+            $fields['_bodyAssets'] = array_map($this->asset(...), array_values(array_unique($slugs)));
+            $entries[$entry['slug']] = [
+                'id' => $entry['slug'],
+                'slug' => $entry['slug'],
+                'type' => $entry['type'],
+                'locale' => 'en-US',
+                'fields' => $fields,
+            ];
+        }
+        $this->entries = $entries;
+    }
+
+    public function sendRequest(RequestInterface $request): ResponseInterface
+    {
+        if ($this->failWith !== null)
+        {
+            return self::json(['code' => 'UNAUTHORIZED', 'title' => 'The token is not valid', 'status' => $this->failWith], $this->failWith);
+        }
+
+        parse_str($request->getUri()->getQuery(), $query);
+        $path = $request->getUri()->getPath();
+        $depth = (int) ($query['depth'] ?? 0);
+
+        if (preg_match('#/entries/([^/]+)$#', $path, $match) === 1 && isset($this->entries[$match[1]]))
+        {
+            return self::json($this->graph([$match[1]], $depth));
+        }
+
+        if (str_ends_with($path, '/entries'))
+        {
+            $field = ltrim($query['order'] ?? 'publishedAt', '-');
+            $found = array_values(array_filter($this->entries, fn (array $entry): bool => $entry['type'] === $query['type']));
+            usort($found, fn (array $a, array $b): int => ($a['fields'][$field] ?? null) <=> ($b['fields'][$field] ?? null));
+            if (str_starts_with($query['order'] ?? '', '-'))
+            {
+                $found = array_reverse($found);
+            }
+            $from = (int) ($query['offset'] ?? 0);
+            // Fewer than are asked for, as Coho may, so that the site has to ask again.
+            $page = array_slice($found, $from, 12);
+
+            return self::json($this->graph(array_column($page, 'id'), $depth) + ['hasMore' => $from + count($page) < count($found)]);
+        }
+
+        return self::json(['code' => 'NOT_FOUND', 'title' => 'Not found', 'status' => 404], 404);
+    }
+
+    /**
+     * What a field holds, as delivery gives it: one locale, ids for entries, and whole assets.
+     *
+     * @param list<string> $named The assets that Markdown names, added to as they are found.
+     */
+    private function deliver(mixed $value, array &$named): mixed
+    {
+        if (is_array($value))
+        {
+            if (array_keys($value) === ['en-US'])
+            {
+                return $this->deliver($value['en-US'], $named);
+            }
+            $delivered = [];
+            foreach ($value as $key => $each)
+            {
+                $delivered[$key] = $this->deliver($each, $named);
+            }
+
+            return $delivered;
+        }
+        if (!is_string($value))
+        {
+            return $value;
+        }
+        if (preg_match('/^(entry|asset):([a-z0-9-]+)$/D', $value, $match) === 1)
+        {
+            return $match[1] === 'entry' ? $match[2] : $this->asset($match[2]);
+        }
+        preg_match_all('/\]\(asset:([a-z0-9-]+)/', $value, $matches);
+        array_push($named, ...$matches[1]);
+
+        return $value;
+    }
+
+    /** @return array<string, mixed> */
+    private function asset(string $slug): array
+    {
+        $url = "https://assets.test/{$slug}";
+
+        return $this->pdf[$slug]
+            ? ['id' => $slug, 'slug' => $slug, 'title' => $slug, 'url' => "{$url}.pdf", 'file' => ['mediaType' => 'application/pdf', 'byteSize' => 1, 'filename' => "{$slug}.pdf"]]
+            : ['id' => $slug, 'slug' => $slug, 'title' => $slug, 'alt' => "About {$slug}", 'url' => "{$url}.png", 'imageUrl' => "{$url}/image", 'file' => ['mediaType' => 'image/png', 'byteSize' => 1, 'width' => 1600, 'height' => 1000, 'filename' => "{$slug}.png"]];
+    }
+
+    /**
+     * The entries with these ids, and what they link to, as far as the depth reaches.
+     *
+     * @param list<string> $roots
+     * @return array<string, mixed>
+     */
+    private function graph(array $roots, int $depth): array
+    {
+        $entries = [];
+        $unresolved = [];
+        for ($level = $roots, $at = 0; $level !== []; $at++)
+        {
+            $next = [];
+            foreach ($level as $id)
+            {
+                $entries[$id] = $this->entries[$id];
+                foreach (['parent', 'office', 'team', 'sectors', 'relatedProjects', 'author', 'categories', 'tags', 'related'] as $field)
+                {
+                    array_push($next, ...(array) ($entries[$id]['fields'][$field] ?? []));
+                }
+                foreach ($entries[$id]['fields']['sections'] ?? [] as $section)
+                {
+                    array_push($next, ...array_filter([$section['section'] ?? null, $section['category'] ?? null]));
+                }
+            }
+            $next = array_values(array_unique(array_filter($next, fn (string $id): bool => !isset($entries[$id]))));
+            if ($at >= $depth)
+            {
+                $unresolved = array_fill_keys($next, 'depth');
+                break;
+            }
+            $level = $next;
+        }
+
+        return ['roots' => $roots, 'entries' => $entries, 'unresolved' => (object) $unresolved];
+    }
+
+    /** @return array<string, mixed> */
+    private static function read(string $file): array
+    {
+        return json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+    }
+
+    /** @param array<string, mixed> $body */
+    private static function json(array $body, int $status = 200): ResponseInterface
+    {
+        return new Response($status, ['content-type' => $status < 400 ? 'application/json' : 'application/problem+json'], json_encode($body, JSON_THROW_ON_ERROR));
+    }
+}

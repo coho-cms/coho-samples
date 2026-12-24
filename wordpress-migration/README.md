@@ -42,8 +42,10 @@ You can also run two at once, or replace one later. The migration is the part yo
 4. **[Load it](04_LOAD_IT.md)**: put it on a branch in Coho, check it, and do it again when
    WordPress changes.
 
-Menus, drafts, the pages made with Elementor, and the site's settings are next, and then reading
-it all from Laravel.
+5. **[Read it from Laravel](05_READ_IT_FROM_LARAVEL.md)**: the same pages at the same addresses,
+   on a site that has never heard of WordPress.
+
+Menus, redirects, drafts, the pages made with Elementor, and the site's settings are next.
 
 ```
 wordpress-migration/
@@ -53,6 +55,7 @@ wordpress-migration/
 ├── types/               the content model
 ├── migrate/             converts, loads, verifies, and reports
 ├── expected/            what each entry should come out as
+├── laravel/             a site that reads the entries
 ├── fixture/
 │   ├── CONTENT.md       everything on the site, and why it is there
 │   ├── manifest.yaml    the same, for programs
@@ -68,7 +71,8 @@ wordpress-migration/
 
 You need [Docker](https://docs.docker.com/get-docker/), with about 2 GB free for its images,
 and `make`. From step 3 on, and to run the checks, you
-need [uv](https://docs.astral.sh/uv/). Only step 4 needs a Coho account.
+need [uv](https://docs.astral.sh/uv/). Step 5 needs PHP 8.3 and [Composer](https://getcomposer.org). Only
+steps 4 and 5 need a Coho account.
 
 ```bash
 git clone https://github.com/coho-cms/coho-samples.git

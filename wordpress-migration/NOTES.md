@@ -26,3 +26,9 @@ What surprised us while building this, for whoever writes it up.
   sector share one. Seven items here needed another slug. Their addresses did not change.
 - **An author is a login.** One is called admin and wrote eight posts, one never had a page, and
   one is "Tom O." where the team page says "Tom Okafor". Only the login's number matches them.
+- **An address needs a list.** Coho reads an entry by id or by slug, and not by a field, so a
+  site that keeps WordPress's addresses reads them all and keeps a list. Fine for this many.
+- **A short link looks as if it works.** `/?p=106` shows the home page on the new site, with a
+  200, so a check that only counts errors does not see it.
+- **Laravel takes the slash off.** `redirect()`, `url()`, and the test client all remove one from
+  the end of an address, and WordPress has one on every address.

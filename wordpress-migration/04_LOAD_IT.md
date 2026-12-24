@@ -65,3 +65,4 @@ stays in Coho until you delete it.
 
 Thirty posts, eighteen pages, and ten projects, with their people, offices, and pictures, and
 nothing in them that knows it came from WordPress. Which framework reads them is up to you.
+[Next, we read them from Laravel](05_READ_IT_FROM_LARAVEL.md).

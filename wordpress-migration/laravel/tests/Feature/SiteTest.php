@@ -1,0 +1,169 @@
+<?php
+
+namespace Tests\Feature;
+
+use Psr\Http\Client\ClientInterface;
+use Tests\FakeCoho;
+use Tests\TestCase;
+
+/** The whole site, read from what the migration makes: see tests/FakeCoho.php. */
+class SiteTest extends TestCase
+{
+    /**
+     * Addresses that the content links to and the migration has not moved yet. Take each one out
+     * when it answers: the test fails if one that is listed here does.
+     */
+    private const NOT_MOVED = [
+        '/is-your-road-flooding/', // made with Elementor
+    ];
+
+    private FakeCoho $coho;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->coho = new FakeCoho();
+        // Coho's service provider reads through the app's PSR-18 client, where it has one.
+        $this->app->instance(ClientInterface::class, $this->coho);
+    }
+
+    public function test_every_entry_answers_at_its_old_address(): void
+    {
+        $visited = 0;
+        foreach ($this->coho->entries as $slug => $entry)
+        {
+            $path = $entry['fields']['path'] ?? null;
+            if ($path === null)
+            {
+                $this->assertSame('sharedSection', $entry['type'], "{$slug} has no address");
+                continue;
+            }
+            $response = $this->get($path);
+            $this->assertSame(200, $response->status(), $path);
+            if ($path !== '/')
+            {
+                $response->assertSee('</h1>', false);
+                $response->assertSee($entry['fields']['title'] ?? $entry['fields']['fullName'] ?? $entry['fields']['name']);
+            }
+            $response->assertSee('<link rel="canonical" href="' . rtrim(config('app.url'), '/') . $path . '">', false);
+            $visited++;
+        }
+        $this->assertSame(count($this->coho->entries) - 1, $visited);
+    }
+
+    public function test_nothing_of_wordpress_and_no_dead_link_is_on_any_page(): void
+    {
+        $status = [];
+        $todo = ['/'];
+        foreach ($this->coho->entries as $entry)
+        {
+            $todo[] = $entry['fields']['path'] ?? '/';
+        }
+        while (($path = array_shift($todo)) !== null)
+        {
+            if (isset($status[$path]))
+            {
+                continue;
+            }
+            $response = $this->get($path);
+            $status[$path] = $response->status();
+            $html = (string) $response->getContent();
+            $this->assertDoesNotMatchRegularExpression('/asset:|entry:|wp-content|spallravel\.example|<!-- wp:|\[\/?(caption|gallery|embed|spall_|contact-form)|&amp;(amp|#?\w+);/', $html, $path);
+            preg_match_all('/ href="(\/[^"#]*)"/', $html, $links);
+            array_push($todo, ...array_map(html_entity_decode(...), $links[1]));
+        }
+        $dead = array_keys(array_filter($status, fn (int $each): bool => $each !== 200));
+        $this->assertSame(self::NOT_MOVED, $dead);
+    }
+
+    public function test_an_address_without_its_slash_goes_to_the_one_with_it(): void
+    {
+        foreach (['/about' => '/about/', '/projects?from=mail' => '/projects/?from=mail', '/notes/page/2' => '/notes/page/2/'] as $asked => $sent)
+        {
+            $response = $this->get($asked);
+            $this->assertSame([301, $sent], [$response->status(), $response->baseResponse->headers->get('Location')]);
+        }
+    }
+
+    public function test_an_address_in_another_script_answers_however_it_is_encoded(): void
+    {
+        $this->get('/2015/05/%E5%A4%A7%E9%98%AA%E3%81%AE%E6%AD%A9%E9%81%93%E6%A9%8B/')->assertOk()->assertSee('Osaka');
+    }
+
+    public function test_an_address_with_nothing_at_it_is_not_found(): void
+    {
+        foreach (['/nope/', '/about/page/2/', '/notes/page/4/', '/tag/drainage/page/9/', '/2026/10/elm-street-drainage/page/2/'] as $path)
+        {
+            $this->get($path)->assertNotFound()->assertSee('There is nothing at this address.');
+        }
+    }
+
+    public function test_the_notes_are_on_three_pages_as_they_were(): void
+    {
+        $this->get('/notes/')->assertSeeInOrder(['Civil works, from above', 'Page 1 of 3', '/notes/page/2/'], false)->assertDontSee('Newer');
+        $this->get('/notes/page/2/')->assertSee('href="/notes/" rel="prev"', false)->assertSee('/notes/page/3/', false)->assertSee('/notes/page/2/">', false);
+        $this->get('/notes/page/3/')->assertSee('Hello from Spall')->assertDontSee('Older');
+    }
+
+    public function test_the_home_page_lists_the_latest_posts_and_the_latest_about_drainage(): void
+    {
+        $html = (string) $this->get('/')->assertOk()->getContent();
+        $this->assertSame(2, substr_count($html, '<ul class="posts">'));
+        $this->assertSame(5, substr_count($html, '<time '));
+    }
+
+    public function test_a_category_has_the_posts_of_the_categories_under_it(): void
+    {
+        $under = array_filter($this->coho->entries, fn (array $entry): bool => in_array('junctions-category', $entry['fields']['categories'] ?? [], true)
+            && !in_array('traffic', $entry['fields']['categories'], true));
+        $this->assertNotEmpty($under);
+        $traffic = $this->get('/category/traffic/')->getContent() . $this->get('/category/traffic/page/2/')->getContent();
+        foreach ($under as $entry)
+        {
+            $this->assertStringContainsString($entry['fields']['path'], $traffic);
+        }
+    }
+
+    public function test_a_project_shows_what_were_rows_of_custom_fields(): void
+    {
+        $this->get('/projects/elm-street-culvert/')
+            ->assertSee('$184,000')
+            ->assertSee('March 6, 2023')
+            ->assertSee('<a href="/people/tom-okafor/">Tom Okafor</a>', false)
+            ->assertSee('A resident of number 12')
+            ->assertSeeInOrder(['Find it', 'Search the records', 'A letter saying there are none'])
+            ->assertSee('site-plan-1020.pdf?dl=1', false);
+    }
+
+    public function test_a_picture_in_a_body_has_a_size_from_the_site_and_a_caption_from_the_content(): void
+    {
+        $this->get('/2014/05/a-day-out-at-the-lock/')
+            ->assertSee('<figcaption>The dam</figcaption>', false)
+            ->assertSee('src="https://assets.test/01-dam-142/image?w=720&amp;fm=auto', false);
+    }
+
+    public function test_a_page_says_what_it_is_to_a_search_engine(): void
+    {
+        $this->get('/services/')
+            ->assertSee('<title>Civil Engineering Services | Spall &amp; Ravel Associates</title>', false)
+            ->assertSee('content="Traffic, drainage, and structures. Three things, for people who own roads."', false);
+        // Nobody wrote a title for this one, so it has its own.
+        $this->get('/services/drainage/')
+            ->assertSee('<title>Drainage | Spall &amp; Ravel Associates</title>', false)
+            ->assertSee('<li><a href="/services/">Services</a></li>', false);
+    }
+
+    public function test_html_typed_into_a_body_is_not_run(): void
+    {
+        $html = (string) \App\Site::prose($this->app->make(\App\Content\Coho::class)->byId('about'), "<script>alert(1)</script>\n\n[x](javascript:alert(1))");
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertStringNotContainsString('javascript:', $html);
+    }
+
+    public function test_a_refusal_from_coho_is_a_bad_gateway_and_not_a_stack_trace(): void
+    {
+        config(['app.debug' => false]);
+        $this->coho->failWith = 401;
+        $this->get('/')->assertStatus(502)->assertSee('its content could not be read');
+    }
+}

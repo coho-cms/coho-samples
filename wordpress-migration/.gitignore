@@ -1,4 +1,4 @@
-data/
+/data/
 fixture/dist/
 .DS_Store
 __pycache__/

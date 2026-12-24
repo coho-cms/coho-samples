@@ -1,0 +1,1351 @@
+{
+  "irVersion": "1.8",
+  "source": {
+    "project": "01920000-0000-7000-8000-00000000c0b1",
+    "ref": "import/wordpress",
+    "immutable": false,
+    "schemaHash": "sha256:d262582e0a95cfe636a5728541d73210fd11c2dbf04235bc9b86a51fc395bcca"
+  },
+  "types": {
+    "blogPost": {
+      "slug": "blogPost",
+      "name": "Blog post",
+      "version": "01a2a5d0-39ca-7b62-bf02-507abb5cd2ac",
+      "traits": [
+        "seo",
+        "routable"
+      ],
+      "fields": [
+        {
+          "id": "seoTitle",
+          "name": "SEO title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 60,
+          "trait": "seo"
+        },
+        {
+          "id": "seoDescription",
+          "name": "SEO description",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 160,
+          "trait": "seo"
+        },
+        {
+          "id": "path",
+          "name": "Path",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 500,
+          "trait": "routable"
+        },
+        {
+          "id": "title",
+          "name": "Title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 140
+        },
+        {
+          "id": "summary",
+          "name": "Summary",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "plain"
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "markdown"
+        },
+        {
+          "id": "layout",
+          "name": "Layout",
+          "kind": "choice",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "values": [
+            "landing",
+            "standard",
+            "wide"
+          ]
+        },
+        {
+          "id": "publishedAt",
+          "name": "Published at",
+          "kind": "datetime",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": true
+        },
+        {
+          "id": "author",
+          "name": "Author",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "of": [
+            "teamMember"
+          ]
+        },
+        {
+          "id": "categories",
+          "name": "Categories",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": true,
+          "of": [
+            "category"
+          ]
+        },
+        {
+          "id": "tags",
+          "name": "Tags",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": true,
+          "of": [
+            "tag"
+          ],
+          "max": 5
+        },
+        {
+          "id": "related",
+          "name": "Related posts",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": true,
+          "of": [
+            "blogPost"
+          ],
+          "max": 3
+        },
+        {
+          "id": "readingMinutes",
+          "name": "Reading time (minutes)",
+          "kind": "integer",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": true,
+          "min": 1
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "accept": [
+            "image/*"
+          ]
+        }
+      ]
+    },
+    "category": {
+      "slug": "category",
+      "name": "Category",
+      "version": "01a2a5d0-38e2-7c01-a88a-363554441251",
+      "traits": [
+        "routable"
+      ],
+      "fields": [
+        {
+          "id": "path",
+          "name": "Path",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 500,
+          "trait": "routable"
+        },
+        {
+          "id": "name",
+          "name": "Name",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 80
+        },
+        {
+          "id": "description",
+          "name": "Description",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "plain"
+        },
+        {
+          "id": "parent",
+          "name": "Parent",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "of": [
+            "category"
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 20
+        },
+        {
+          "id": "icon",
+          "name": "Icon",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "accept": [
+            "image/*"
+          ]
+        }
+      ]
+    },
+    "office": {
+      "slug": "office",
+      "name": "Office",
+      "version": "01a2a5d0-392f-74f9-bc4e-4487a5bf4245",
+      "traits": [
+        "routable"
+      ],
+      "fields": [
+        {
+          "id": "path",
+          "name": "Path",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 500,
+          "trait": "routable"
+        },
+        {
+          "id": "title",
+          "name": "Title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 140
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "markdown"
+        },
+        {
+          "id": "headOffice",
+          "name": "Head office",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false
+        },
+        {
+          "id": "phone",
+          "name": "Phone",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 40
+        },
+        {
+          "id": "address",
+          "name": "Address",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "address"
+          ],
+          "max": 1
+        },
+        {
+          "id": "postalAddress",
+          "name": "Postal address, if different",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "address"
+          ],
+          "max": 1
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "accept": [
+            "image/*"
+          ]
+        }
+      ]
+    },
+    "page": {
+      "slug": "page",
+      "name": "Page",
+      "version": "01a2a5d0-39a2-77d2-8ec7-8868157750e4",
+      "traits": [
+        "seo",
+        "routable"
+      ],
+      "fields": [
+        {
+          "id": "seoTitle",
+          "name": "SEO title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 60,
+          "trait": "seo"
+        },
+        {
+          "id": "seoDescription",
+          "name": "SEO description",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 160,
+          "trait": "seo"
+        },
+        {
+          "id": "path",
+          "name": "Path",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 500,
+          "trait": "routable"
+        },
+        {
+          "id": "title",
+          "name": "Title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 140
+        },
+        {
+          "id": "parent",
+          "name": "Parent page",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "of": [
+            "page"
+          ]
+        },
+        {
+          "id": "sortOrder",
+          "name": "Sort order",
+          "kind": "integer",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": true
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "accept": [
+            "image/*"
+          ]
+        },
+        {
+          "id": "sections",
+          "name": "Sections",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "callToAction",
+            "contentList",
+            "hero",
+            "imageGallery",
+            "pullQuote",
+            "richText",
+            "sharedSectionLink"
+          ]
+        }
+      ]
+    },
+    "project": {
+      "slug": "project",
+      "name": "Project",
+      "version": "01a2a5d0-3979-7632-90ee-6a8db77fc13b",
+      "traits": [
+        "seo",
+        "routable"
+      ],
+      "fields": [
+        {
+          "id": "seoTitle",
+          "name": "SEO title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 60,
+          "trait": "seo"
+        },
+        {
+          "id": "seoDescription",
+          "name": "SEO description",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 160,
+          "trait": "seo"
+        },
+        {
+          "id": "path",
+          "name": "Path",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 500,
+          "trait": "routable"
+        },
+        {
+          "id": "title",
+          "name": "Title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 140
+        },
+        {
+          "id": "summary",
+          "name": "Summary",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "plain"
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "markdown"
+        },
+        {
+          "id": "reference",
+          "name": "Our reference",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 40
+        },
+        {
+          "id": "stage",
+          "name": "Stage",
+          "kind": "choice",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "values": [
+            "active",
+            "complete",
+            "planned"
+          ]
+        },
+        {
+          "id": "featured",
+          "name": "Show on the home page",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false
+        },
+        {
+          "id": "startedAt",
+          "name": "Started",
+          "kind": "datetime",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": true
+        },
+        {
+          "id": "finishedAt",
+          "name": "Finished",
+          "kind": "datetime",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": true
+        },
+        {
+          "id": "publishedAt",
+          "name": "Published at",
+          "kind": "datetime",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": true
+        },
+        {
+          "id": "contractValue",
+          "name": "Contract value",
+          "kind": "number",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": true,
+          "min": 0
+        },
+        {
+          "id": "sortOrder",
+          "name": "Sort order",
+          "kind": "integer",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": true
+        },
+        {
+          "id": "office",
+          "name": "Office",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "of": [
+            "office"
+          ]
+        },
+        {
+          "id": "team",
+          "name": "Team",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": true,
+          "of": [
+            "teamMember"
+          ]
+        },
+        {
+          "id": "sectors",
+          "name": "Sectors",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": true,
+          "of": [
+            "category"
+          ]
+        },
+        {
+          "id": "relatedProjects",
+          "name": "Related projects",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": true,
+          "of": [
+            "project"
+          ],
+          "max": 3
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "accept": [
+            "image/*"
+          ]
+        },
+        {
+          "id": "drawing",
+          "name": "Main drawing",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "accept": [
+            "application/pdf"
+          ]
+        },
+        {
+          "id": "photos",
+          "name": "Photos",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": true,
+          "accept": [
+            "image/*"
+          ]
+        },
+        {
+          "id": "milestones",
+          "name": "Milestones",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "milestone"
+          ]
+        },
+        {
+          "id": "phases",
+          "name": "Phases",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "phase"
+          ]
+        },
+        {
+          "id": "sections",
+          "name": "Sections",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "callToAction",
+            "imageGallery",
+            "pullQuote",
+            "richText"
+          ]
+        }
+      ]
+    },
+    "sharedSection": {
+      "slug": "sharedSection",
+      "name": "Shared section",
+      "version": "01a2a5d0-3896-77d9-8fff-b1ab344a6c02",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 140
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "markdown"
+        }
+      ]
+    },
+    "tag": {
+      "slug": "tag",
+      "name": "Tag",
+      "version": "01a2a5d0-3909-7316-a655-04c7ec8a266c",
+      "traits": [
+        "routable"
+      ],
+      "fields": [
+        {
+          "id": "path",
+          "name": "Path",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 500,
+          "trait": "routable"
+        },
+        {
+          "id": "name",
+          "name": "Name",
+          "kind": "text",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "max": 40
+        },
+        {
+          "id": "description",
+          "name": "Description",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "textFormat": "plain"
+        }
+      ]
+    },
+    "teamMember": {
+      "slug": "teamMember",
+      "name": "Team member",
+      "version": "01a2a5d0-3953-7bb5-a18f-092bcaed6cc9",
+      "traits": [
+        "routable"
+      ],
+      "fields": [
+        {
+          "id": "path",
+          "name": "Path",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 500,
+          "trait": "routable"
+        },
+        {
+          "id": "fullName",
+          "name": "Full name",
+          "kind": "text",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "max": 120
+        },
+        {
+          "id": "title",
+          "name": "Title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 120
+        },
+        {
+          "id": "disciplines",
+          "name": "Disciplines",
+          "kind": "multichoice",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "values": [
+            "drainage",
+            "geotechnical",
+            "highways",
+            "structures",
+            "traffic"
+          ]
+        },
+        {
+          "id": "bio",
+          "name": "Bio",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "markdown"
+        },
+        {
+          "id": "yearsExperience",
+          "name": "Years of experience",
+          "kind": "integer",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": true,
+          "min": 0
+        },
+        {
+          "id": "photo",
+          "name": "Photo",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "accept": [
+            "image/*"
+          ]
+        }
+      ]
+    }
+  },
+  "components": {
+    "address": {
+      "slug": "address",
+      "name": "Address",
+      "version": "01a2a5d0-36f3-7b0b-a426-506997b1c17a",
+      "fields": [
+        {
+          "id": "street",
+          "name": "Street",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 200
+        },
+        {
+          "id": "city",
+          "name": "City",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 120
+        },
+        {
+          "id": "postcode",
+          "name": "Postcode",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 20
+        },
+        {
+          "id": "country",
+          "name": "Country",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 120
+        }
+      ]
+    },
+    "callToAction": {
+      "slug": "callToAction",
+      "name": "Call to action",
+      "version": "01a2a5d0-3822-7a90-b604-8288603615f2",
+      "fields": [
+        {
+          "id": "heading",
+          "name": "Heading",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 140
+        },
+        {
+          "id": "text",
+          "name": "Text",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "plain"
+        },
+        {
+          "id": "linkLabel",
+          "name": "Link label",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 80
+        },
+        {
+          "id": "linkUrl",
+          "name": "Link",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 500
+        }
+      ]
+    },
+    "contentList": {
+      "slug": "contentList",
+      "name": "Content list",
+      "version": "01a2a5d0-3870-73a2-9122-86cf926460a0",
+      "fields": [
+        {
+          "id": "contentType",
+          "name": "What it lists",
+          "kind": "choice",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "values": [
+            "blogPost"
+          ]
+        },
+        {
+          "id": "category",
+          "name": "Only this category",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "of": [
+            "category"
+          ]
+        },
+        {
+          "id": "count",
+          "name": "How many, if not all",
+          "kind": "integer",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "min": 1
+        }
+      ]
+    },
+    "deliverable": {
+      "slug": "deliverable",
+      "name": "Deliverable",
+      "version": "01a2a5d0-373a-77da-b6fe-b6c0515a3f7a",
+      "fields": [
+        {
+          "id": "name",
+          "name": "Name",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 200
+        },
+        {
+          "id": "file",
+          "name": "File",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "accept": [
+            "application/pdf",
+            "image/*"
+          ]
+        }
+      ]
+    },
+    "hero": {
+      "slug": "hero",
+      "name": "Hero",
+      "version": "01a2a5d0-384b-79f9-bb6d-e3e733fd6e37",
+      "fields": [
+        {
+          "id": "heading",
+          "name": "Heading",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 140
+        },
+        {
+          "id": "text",
+          "name": "Text",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "markdown"
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "accept": [
+            "image/*"
+          ]
+        }
+      ]
+    },
+    "imageGallery": {
+      "slug": "imageGallery",
+      "name": "Image gallery",
+      "version": "01a2a5d0-37fb-7066-a93c-c615587f37bd",
+      "fields": [
+        {
+          "id": "images",
+          "name": "Images",
+          "kind": "asset",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "many": true,
+          "accept": [
+            "image/*"
+          ]
+        }
+      ]
+    },
+    "milestone": {
+      "slug": "milestone",
+      "name": "Milestone",
+      "version": "01a2a5d0-3717-7273-a11c-41f59d696f1c",
+      "fields": [
+        {
+          "id": "date",
+          "name": "Date",
+          "kind": "datetime",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false
+        },
+        {
+          "id": "title",
+          "name": "Title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 200
+        },
+        {
+          "id": "done",
+          "name": "Done",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false
+        }
+      ]
+    },
+    "phase": {
+      "slug": "phase",
+      "name": "Phase",
+      "version": "01a2a5d0-378a-709b-b633-0b2f1c5aff43",
+      "fields": [
+        {
+          "id": "name",
+          "name": "Name",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 200
+        },
+        {
+          "id": "tasks",
+          "name": "Tasks",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "task"
+          ]
+        }
+      ]
+    },
+    "pullQuote": {
+      "slug": "pullQuote",
+      "name": "Pull quote",
+      "version": "01a2a5d0-37d3-7699-b39d-86e6c2e705d9",
+      "fields": [
+        {
+          "id": "words",
+          "name": "Words",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "plain"
+        },
+        {
+          "id": "attribution",
+          "name": "Who said it",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 200
+        }
+      ]
+    },
+    "richText": {
+      "slug": "richText",
+      "name": "Rich text",
+      "version": "01a2a5d0-37ad-74a2-ac9a-7b3490e4e0c1",
+      "fields": [
+        {
+          "id": "body",
+          "name": "Body",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "markdown"
+        }
+      ]
+    },
+    "sharedSectionLink": {
+      "slug": "sharedSectionLink",
+      "name": "Shared section, by link",
+      "version": "01a2a5d0-38bc-7cbc-b4bf-03aab4967620",
+      "fields": [
+        {
+          "id": "section",
+          "name": "Section",
+          "kind": "reference",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "of": [
+            "sharedSection"
+          ]
+        }
+      ]
+    },
+    "task": {
+      "slug": "task",
+      "name": "Task",
+      "version": "01a2a5d0-375d-7754-bc45-d81423aad8b1",
+      "fields": [
+        {
+          "id": "name",
+          "name": "Name",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 200
+        },
+        {
+          "id": "deliverables",
+          "name": "Deliverables",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "deliverable"
+          ]
+        }
+      ]
+    }
+  },
+  "traits": {
+    "routable": {
+      "slug": "routable",
+      "name": "Routable",
+      "version": "01a2a5d0-36ca-7f58-8fcf-d2079dc0533e",
+      "fields": [
+        {
+          "id": "path",
+          "name": "Path",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 500
+        }
+      ]
+    },
+    "seo": {
+      "slug": "seo",
+      "name": "SEO",
+      "version": "01a2a5d0-36a6-706c-a804-d5071e3c5858",
+      "fields": [
+        {
+          "id": "seoTitle",
+          "name": "SEO title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 60
+        },
+        {
+          "id": "seoDescription",
+          "name": "SEO description",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 160
+        }
+      ]
+    }
+  }
+}
