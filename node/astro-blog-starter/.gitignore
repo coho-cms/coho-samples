@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+
+# what astro build writes, and the types Astro generates
+dist/
+.astro/
+
+# the project tokens and the delivery key
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
+# misc
+.DS_Store
+*.log

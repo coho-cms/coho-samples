@@ -1,0 +1,15 @@
+---
+import PostCard from '../components/PostCard.astro';
+import Layout from '../layouts/Layout.astro';
+import { allPosts } from '../lib/coho.ts';
+
+const posts = await allPosts();
+---
+<Layout>
+    <h1 class="page-title">Latest posts</h1>
+    <ul class="post-list">
+        {posts.map((post) => (
+            <li><PostCard post={post} /></li>
+        ))}
+    </ul>
+</Layout>

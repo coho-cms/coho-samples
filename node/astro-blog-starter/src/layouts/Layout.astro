@@ -1,0 +1,29 @@
+---
+import { locale, siteName } from '../lib/site.ts';
+import '../styles/global.css';
+
+interface Props
+{
+    /** The page's title. The home page has none, and shows the site's name alone. */
+    title?: string;
+    description?: string;
+}
+
+const { title, description = 'Notes from our work, published with Coho.' } = Astro.props;
+---
+<!doctype html>
+<html lang={locale}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title ? `${title} · ${siteName}` : siteName}</title>
+        <meta name="description" content={description} />
+    </head>
+    <body>
+        <header class="site-header">
+            <a href="/" class="site-name">{siteName}</a>
+        </header>
+        <main class="site-main"><slot /></main>
+        <footer class="site-footer">Published with Coho.</footer>
+    </body>
+</html>

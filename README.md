@@ -28,6 +28,10 @@ In six short steps it goes from nothing to a working site:
    posts' SEO fields moved into a trait any type can take, and a photo gallery that is a
    kind of post.
 
+Building a static site? **[Setting up an Astro blog with the CLI](node/cli-astro-blog/README.md)**
+takes the same six steps, with TypeScript types generated straight into an Astro site, and
+then releases it: plain HTML, built again each time you promote a release.
+
 Working in .NET? **[Setting up an ASP.NET Core blog with the CLI](dotnet/cli-razor-blog/README.md)**
 takes the same six steps, with a C# library and a Razor Pages site.
 
@@ -56,6 +60,7 @@ Kotlin, each with a generated library and a web service that answers with JSON.
 | Language | Sample | What it shows |
 |---|---|---|
 | **Node.js and TypeScript** | [cli-next-blog](node/cli-next-blog/README.md) | A content model built with the CLI, a generated typed client library, and a Next.js blog |
+| **Node.js and TypeScript** | [cli-astro-blog](node/cli-astro-blog/README.md) | The same content model, TypeScript types generated into the site, and a static Astro blog that a release rebuilds |
 | **.NET** | [cli-razor-blog](dotnet/cli-razor-blog/README.md) | The same content model, a generated typed C# library, and an ASP.NET Core Razor Pages blog |
 | **Python** | [cli-fastapi-blog](python/cli-fastapi-blog/README.md) | The same content model, a generated library of Pydantic models, and a FastAPI web service |
 | **Python** | [openalex-research-catalog](python/openalex-research-catalog/README.md) | Tens of thousands of real entries from OpenAlex: a type tree four levels deep, linked authors, sources, and topics, and a project the size a real one reaches |
@@ -97,6 +102,7 @@ git clone https://github.com/coho-cms/coho-samples.git
 | [coho-delivery-sdk-typescript](https://github.com/coho-cms/coho-delivery-sdk-typescript) | The TypeScript delivery client, the code generator, and `npm create coho` |
 | [coho-template-typescript](https://github.com/coho-cms/coho-template-typescript) | The starting point for a TypeScript content library |
 | [coho-react](https://github.com/coho-cms/coho-react) | React components for images resized at the edge, and links to download assets |
+| [coho-astro](https://github.com/coho-cms/coho-astro) | Astro components for images resized at the edge, and links to download assets |
 | [coho-delivery-sdk-dotnet](https://github.com/coho-cms/coho-delivery-sdk-dotnet) | The .NET delivery client, the code generator, and `dotnet new coho-library` |
 | [coho-template-dotnet](https://github.com/coho-cms/coho-template-dotnet) | The starting point for a .NET content library |
 | [coho-razor](https://github.com/coho-cms/coho-razor) | Razor tag helpers and Blazor components for images and downloads |

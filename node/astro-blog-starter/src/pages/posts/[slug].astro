@@ -1,0 +1,59 @@
+---
+import { isResolved } from '../../coho/index.ts';
+import Markdown from '../../components/Markdown.astro';
+import Layout from '../../layouts/Layout.astro';
+import { allPosts, coho } from '../../lib/coho.ts';
+import { formatDate } from '../../lib/site.ts';
+
+// The addresses to build: one page for each post.
+export async function getStaticPaths()
+{
+    const posts = await allPosts();
+    return posts.map((post) => ({ params: { slug: post._slug } }));
+}
+
+// Read here, not passed from getStaticPaths: `npm run dev` calls that once and keeps the
+// answer, so a page built from it would not show your edits.
+const post = await coho.blogPost.bySlug(Astro.params.slug, { depth: 1 });
+if (post === null) return Astro.rewrite('/404');
+
+const author = post.author && isResolved(post.author) ? post.author : undefined;
+const tags = post.tags?.filter(isResolved) ?? [];
+const related = post.related?.filter(isResolved) ?? [];
+---
+<Layout title={post.title} description={post.seoDescription ?? post.summary}>
+    <article class="post" data-layout={post.layout}>
+        <header>
+            <h1>{post.title}</h1>
+            <p class="meta">
+                <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                {author && <> · {author.fullName}</>}
+                {post.readingMinutes !== undefined && <> · {post.readingMinutes} min read</>}
+            </p>
+            <ul class="tags">
+                {tags.map((tag) => <li>{tag.name}</li>)}
+            </ul>
+        </header>
+
+        <Markdown text={post.body} />
+
+        {author && (
+            <aside class="author">
+                <h2>{author.fullName}</h2>
+                {author.title && <p class="meta">{author.title}</p>}
+                <Markdown text={author.bio} />
+            </aside>
+        )}
+
+        {related.length > 0 && (
+            <section class="related">
+                <h2>Related posts</h2>
+                <ul>
+                    {related.map((other) => (
+                        <li><a href={`/posts/${other._slug}/`}>{other.title}</a></li>
+                    ))}
+                </ul>
+            </section>
+        )}
+    </article>
+</Layout>
