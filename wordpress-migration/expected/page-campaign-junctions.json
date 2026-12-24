@@ -1,0 +1,39 @@
+{
+  "type": "page",
+  "slug": "fix-the-junction",
+  "fields": {
+    "_name": "Fix the junction, not the drivers",
+    "path": {
+      "en-US": "/fix-the-junction/"
+    },
+    "title": {
+      "en-US": "Fix the junction, not the drivers"
+    },
+    "sortOrder": 81,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "If everybody makes the same mistake in the same place, it is not a mistake. It is a design.\n\nRead [ten years of bad junctions](/2014/03/ten-years-of-bad-junctions/).\n\n![](asset:junction-sketch-140 \"One of the ten.\")"
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "pullQuote",
+        "words": {
+          "en-US": "They told us we did not need a roundabout. We had already bought the sign."
+        },
+        "attribution": {
+          "en-US": "A county engineer, Who asked not to be named"
+        }
+      }
+    ],
+    "seoTitle": {
+      "en-US": "Fix the Junction, Not the Drivers"
+    },
+    "seoDescription": {
+      "en-US": "If everybody makes the same mistake in the same place, it is a design."
+    }
+  }
+}

@@ -13,20 +13,20 @@ make verify PROJECT=spall-ravel
 ```
 Made the branch import/wordpress, from v0.0.x.
 32 files uploaded, and 0 there already.
-  types               25 created     0 updated     0 unchanged
+  types               29 created     0 updated     0 unchanged
   category            13 created     0 updated     0 unchanged
   tag                 12 created     0 updated     0 unchanged
   office               3 created     0 updated     0 unchanged
   teamMember           5 created     0 updated     0 unchanged
   project             10 created     0 updated     0 unchanged
   sharedSection        1 created     0 updated     0 unchanged
-  page                18 created     0 updated     0 unchanged
+  page                21 created     0 updated     0 unchanged
   blogPost            30 created     0 updated     0 unchanged
   siteNavigation       1 created     0 updated     0 unchanged
-  redirect            44 created     0 updated     0 unchanged
-  in all             162 created     0 updated     0 unchanged
-15 files named in bodies are recorded.
-137 entries read back as they were sent.
+  redirect            47 created     0 updated     0 unchanged
+  in all             172 created     0 updated     0 unchanged
+17 files named in bodies are recorded.
+143 entries read back as they were sent.
 ```
 
 It all goes to a branch of its own, called `import/wordpress`. Look at it there, and merge it
@@ -36,7 +36,7 @@ version branch.
 Run it again, and it writes nothing:
 
 ```
-  in all               0 created     0 updated   162 unchanged
+  in all               0 created     0 updated   172 unchanged
 ```
 
 ## Rehearse it, and then do it again

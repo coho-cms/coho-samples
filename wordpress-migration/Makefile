@@ -7,6 +7,8 @@ SPALL   := $(RUN) wp --require=/fixture/seeder/command.php spall
 AUDIT   := $(RUN) wp --require=/audit/coho-audit.php coho audit
 DB      := $(COMPOSE) exec -T db
 DIST    := fixture/dist
+# Rows that WordPress and its plugins write when somebody looks at a page. The checks go by what was seeded.
+VISITS  := '"(_elementor_css|_elementor_element_cache|_elementor_migrations_state_[0-9a-f]+|_oembed_[0-9a-z_]+|wp_redirection_(404|logs))"'
 EXTRACT := $(RUN) wp --require=/extract/coho-extract.php coho extract
 MIGRATE := uv run -q migrate/migrate.py
 INTO     = $(if $(PROJECT),--project '$(PROJECT)',$(error Name a Coho project: make $@ PROJECT=spall-ravel))
@@ -52,7 +54,7 @@ facts:
 	@$(SPALL) keys > $(DIST)/keys.json & \
 	 $(SPALL) test --format=json > $(DIST)/tests.json & \
 	 $(SPALL) item post-elm-street post-roundabout post-civil-works > $(DIST)/shared.json & \
-	 $(AUDIT) --format=json > $(DIST)/audit.json & \
+	 $(AUDIT) --format=json | grep -vE $(VISITS) > $(DIST)/audit.json & \
 	 wait
 
 content: facts ## write fixture/CONTENT.md, and the audit the tests expect
@@ -79,6 +81,7 @@ extract: ## write what is on the site to data/, with its files
 check: ## convert it, and compare with expected/. Needs no Coho account
 	@uv run -q --no-project python migrate/test_markdown.py
 	@uv run -q --no-project python migrate/test_addresses.py
+	@uv run -q --no-project python migrate/test_elementor.py
 	@$(MIGRATE) check
 
 expect: ## write expected/ again, after a change you meant

@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-brochure",
+  "fields": {
+    "_name": "/brochure/",
+    "from": "/brochure/",
+    "to": "/get-the-brochure/"
+  }
+}

@@ -13,6 +13,9 @@
     {{-- The SEO plugin's title template, "%%title%% | %%sitename%%". It was never content. --}}
     <title>{!! $title === '' ? '' : $title . ' | ' !!}{{ Site::name() }}</title>
     <meta name="description" content="{{ $entry?->seoDescription ?? $entry?->summary ?? config('site.description') }}">
+    @if ($entry?->noIndex ?? false)
+        <meta name="robots" content="noindex">
+    @endif
     @isset($canonical)
         <link rel="canonical" href="{{ rtrim(config('app.url'), '/') . $canonical }}">
     @endisset

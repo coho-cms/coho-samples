@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Iterator
 from urllib.parse import urlsplit
 
+from elementor import Elementor
 from markdown import to_markdown, to_text
 from source import Ref, plain
 
@@ -67,13 +68,15 @@ class Bodies:
 
     def sections(self, item: Item, post: dict[str, Any]) -> list[dict[str, Any]]:
         """Words that follow one another are one section, however many blocks they were."""
+        found = Elementor(self).components(item, post)
+        if found is None:
+            found = [each for block in post["blocks"] for each in self.component(item, block)]
         out: list[tuple[str, dict[str, Any]]] = []
-        for block in post["blocks"]:
-            for component, values in self.component(item, block):
-                if component == "richText" and out and out[-1][0] == "richText":
-                    out[-1][1]["body"] += "\n\n" + values["body"]
-                else:
-                    out.append((component, values))
+        for component, values in found:
+            if component == "richText" and out and out[-1][0] == "richText":
+                out[-1][1]["body"] += "\n\n" + values["body"]
+            else:
+                out.append((component, values))
         return [self.to.section_of(i, component, values) for i, (component, values) in enumerate(out)]
 
     def component(self, item: Item, block: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
@@ -139,7 +142,7 @@ class Bodies:
 
     def markdown(self, item: Item, source: str, where: str = "body") -> str:
         done = to_markdown(
-            self.shortcodes(item, self.repair(item, source, where)),
+            self.shortcodes(item, self.repair(item, source, where), where),
             link=lambda url: self.to.address_of(item, where, url),
             image=lambda attributes: self.picture(item, attributes),
         )
@@ -182,7 +185,7 @@ class Bodies:
     # SHORTCODES
     # SHORTCODES
 
-    def shortcodes(self, item: Item, source: str) -> str:
+    def shortcodes(self, item: Item, source: str, where: str = "body") -> str:
         """Each one that is known becomes the HTML it stood for. No bracket is left as words."""
         if "<!--nextpage-->" in source:
             item.note("adapted", "BODY-09", "<!--nextpage-->", "It was in pages. It is in one piece now.")
@@ -205,7 +208,7 @@ class Bodies:
         whole("spall_quote", self.quote)
         single("gallery", lambda attributes: self.gallery(item, attributes))
         single("spall_phone", lambda attributes: self.phone(item))
-        single("contact-form-7", lambda attributes: self.form(item, attributes))
+        single("contact-form-7", lambda attributes: self.form(item, attributes, "[contact-form-7]" if where == "body" else where))
         return re.sub(r"\[(/?)([A-Za-z][\w-]*)((?:\s[^\]]*)?)\]", lambda m: self.stray(item, m), source)
 
     def embed(self, url: str) -> str:
@@ -236,8 +239,8 @@ class Bodies:
         item.note("adapted", "BODY-05", "[spall_phone]", "It printed the number from the site's settings. The number is written in now.")
         return html.escape(self.site.info["options"]["phone"])
 
-    def form(self, item: Item, attributes: dict[str, str]) -> str:
-        item.note("reported", "APP-02", "[contact-form-7]", f"A form goes here: “{attributes.get('title', '')}”. Coho does not take answers, so build it in the new site or a form service.")
+    def form(self, item: Item, attributes: dict[str, str], where: str) -> str:
+        item.note("reported", "APP-02", where, f"A form goes here: “{attributes.get('title', '')}”. Coho does not take answers, so build it in the new site or a form service.")
         return ""
 
     def stray(self, item: Item, found: re.Match[str]) -> str:

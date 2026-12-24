@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "slug": "get-the-brochure",
+  "fields": {
+    "_name": "Get the brochure",
+    "path": {
+      "en-US": "/get-the-brochure/"
+    },
+    "title": {
+      "en-US": "Get the brochure"
+    },
+    "sortOrder": 82,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "Offer ends when we run out of brochures.\n\n[Or just download it](asset:capability-statement-1026)"
+        }
+      }
+    ],
+    "seoTitle": {
+      "en-US": "Free Civil Engineering Brochure"
+    },
+    "seoDescription": {
+      "en-US": "Everything we do, on paper."
+    },
+    "noIndex": true
+  }
+}

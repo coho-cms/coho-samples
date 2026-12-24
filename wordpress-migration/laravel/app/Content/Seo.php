@@ -11,6 +11,7 @@ namespace App\Content;
  *
  * @property-read ?string $seoTitle SEO title. Null where the locale has no translation.
  * @property-read ?string $seoDescription SEO description. Null where the locale has no translation.
+ * @property-read ?bool $noIndex Keep it out of search engines
  */
 interface Seo
 {

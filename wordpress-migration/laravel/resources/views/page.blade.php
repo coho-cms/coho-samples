@@ -1,10 +1,11 @@
-{{-- A page is its sections, in order. Each kind has a view of its own in sections/. --}}
+{{-- A page is its sections, in order. Each kind has a view of its own in sections/. A hero at the top
+     has the page's first heading in it. --}}
 @extends('layout')
 
 @section('title', $page->seoTitle ?? ($page->path === '/' ? '' : $page->title))
 
 @section('content')
-    @if ($page->path !== '/')
+    @if ($page->path !== '/' && ($page->sections[0]->type ?? null) !== 'hero')
         <h1>{{ $page->title }}</h1>
     @endif
     <x-coho-image :src="$page->image" width="960" height="320" fit="fill" loading="eager" class="banner" />

@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-flooding",
+  "fields": {
+    "_name": "/flooding/",
+    "from": "/flooding/",
+    "to": "/is-your-road-flooding/"
+  }
+}

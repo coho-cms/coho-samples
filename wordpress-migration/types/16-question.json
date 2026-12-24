@@ -1,0 +1,8 @@
+{
+  "_name": "Question",
+  "kind": "component",
+  "fields": [
+    { "id": "question", "name": "Question", "type": "text", "required": true, "localized": true, "max": 200 },
+    { "id": "answer", "name": "Answer", "type": "longText", "required": true, "localized": true, "textFormat": "markdown" }
+  ]
+}

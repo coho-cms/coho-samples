@@ -288,6 +288,37 @@ td {
   margin: 0;
 }
 
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  padding-top: 0.75rem;
+  border-top: 4px solid var(--accent);
+}
+
+.features h2 {
+  margin: 0;
+  font-size: 1.1875rem;
+}
+
+.features p {
+  margin: 0.25rem 0 0;
+}
+
+.questions h3 {
+  margin: 1.5rem 0 0;
+}
+
+.questions .prose > :first-child {
+  margin-top: 0.25rem;
+}
+
 .button {
   display: inline-block;
   padding: 0.5rem 1rem;

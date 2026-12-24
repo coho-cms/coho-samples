@@ -1,0 +1,7 @@
+{
+  "_name": "Questions and answers",
+  "kind": "component",
+  "fields": [
+    { "id": "questions", "name": "Questions", "type": "repeater", "required": true, "of": ["question"] }
+  ]
+}

@@ -9,14 +9,6 @@ use Tests\TestCase;
 /** The whole site, read from what the migration makes: see tests/FakeCoho.php. */
 class SiteTest extends TestCase
 {
-    /**
-     * Addresses that the content links to and the migration has not moved yet. Take each one out
-     * when it answers: the test fails if one that is listed here does.
-     */
-    private const NOT_MOVED = [
-        '/is-your-road-flooding/', // made with Elementor
-    ];
-
     private FakeCoho $coho;
 
     protected function setUp(): void
@@ -42,13 +34,13 @@ class SiteTest extends TestCase
             $this->assertSame(200, $response->status(), $path);
             if ($path !== '/')
             {
-                $response->assertSee('</h1>', false);
+                $this->assertSame(1, substr_count((string) $response->getContent(), '</h1>'), $path);
                 $response->assertSee($entry['fields']['title'] ?? $entry['fields']['fullName'] ?? $entry['fields']['name']);
             }
             $response->assertSee('<link rel="canonical" href="' . rtrim(config('app.url'), '/') . $path . '">', false);
             $visited++;
         }
-        $this->assertSame(91, $visited);
+        $this->assertSame(94, $visited);
     }
 
     public function test_nothing_of_wordpress_and_no_dead_link_is_on_any_page(): void
@@ -73,7 +65,7 @@ class SiteTest extends TestCase
             array_push($todo, ...array_map(html_entity_decode(...), $links[1]));
         }
         $dead = array_keys(array_filter($status, fn (int $each): bool => $each !== 200));
-        $this->assertSame(self::NOT_MOVED, $dead);
+        $this->assertSame([], $dead);
     }
 
     public function test_an_address_without_its_slash_goes_to_the_one_with_it(): void
@@ -201,6 +193,18 @@ class SiteTest extends TestCase
         $this->get('/services/drainage/')
             ->assertSee('<title>Drainage | Spall &amp; Ravel Associates</title>', false)
             ->assertSee('<li><a href="/services/">Services</a></li>', false);
+    }
+
+    public function test_a_page_that_was_made_with_elementor_is_a_page_like_any_other(): void
+    {
+        $this->get('/is-your-road-flooding/')->assertSeeInOrder([
+            '<h1>Is your road flooding?</h1>', '<a href="/contact/">Book a survey</a>', 'https://assets.test/ditch-3020/',
+            '<h2>We look</h2>', '<h2>We measure</h2>', '<h2>We fix</h2>',
+            '<h2>Questions we get</h2>', '<h3>How long does a survey take?</h3>', 'Two if we find something.',
+        ], false)->assertDontSee('name="robots"', false);
+        $this->get('/fix-the-junction/')->assertSeeInOrder(['<figcaption>One of the ten.</figcaption>', 'We had already bought the sign.', 'A county engineer'], false);
+        // The agency asked search engines to leave this one out.
+        $this->get('/get-the-brochure/')->assertSee('<meta name="robots" content="noindex">', false)->assertSee('Offer ends when we run out of brochures.');
     }
 
     public function test_html_typed_into_a_body_is_not_run(): void

@@ -4,7 +4,7 @@
     "project": "01920000-0000-7000-8000-00000000c0b1",
     "ref": "import/wordpress",
     "immutable": false,
-    "schemaHash": "sha256:5e8e01a6d12675e0a0ca6bce3d2a1c5a486b6718cada26d7aca51af13c906e04"
+    "schemaHash": "sha256:eb6b32c3e75676699142880f74266e10f0f04c9689bab2ada80f28224c44bcdc"
   },
   "types": {
     "blogPost": {
@@ -36,6 +36,16 @@
           "localized": true,
           "sortable": false,
           "max": 160,
+          "trait": "seo"
+        },
+        {
+          "id": "noIndex",
+          "name": "Keep it out of search engines",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
           "trait": "seo"
         },
         {
@@ -369,7 +379,7 @@
     "page": {
       "slug": "page",
       "name": "Page",
-      "version": "01a2a5d0-39a2-77d2-8ec7-8868157750e4",
+      "version": "01a2a63c-5a21-7afe-9481-7b11bf95ea2b",
       "traits": [
         "seo",
         "routable"
@@ -395,6 +405,16 @@
           "localized": true,
           "sortable": false,
           "max": 160,
+          "trait": "seo"
+        },
+        {
+          "id": "noIndex",
+          "name": "Keep it out of search engines",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
           "trait": "seo"
         },
         {
@@ -464,9 +484,11 @@
           "of": [
             "callToAction",
             "contentList",
+            "featureList",
             "hero",
             "imageGallery",
             "pullQuote",
+            "questionList",
             "richText",
             "sharedSectionLink"
           ]
@@ -502,6 +524,16 @@
           "localized": true,
           "sortable": false,
           "max": 160,
+          "trait": "seo"
+        },
+        {
+          "id": "noIndex",
+          "name": "Keep it out of search engines",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
           "trait": "seo"
         },
         {
@@ -1153,6 +1185,52 @@
         }
       ]
     },
+    "feature": {
+      "slug": "feature",
+      "name": "Feature",
+      "version": "01a2a63c-5946-77ba-8eaa-3a8dc20b6dcb",
+      "fields": [
+        {
+          "id": "heading",
+          "name": "Heading",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 140
+        },
+        {
+          "id": "text",
+          "name": "Text",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "plain"
+        }
+      ]
+    },
+    "featureList": {
+      "slug": "featureList",
+      "name": "Features, side by side",
+      "version": "01a2a63c-5967-7eec-a546-7c9c72fa4a6f",
+      "fields": [
+        {
+          "id": "features",
+          "name": "Features",
+          "kind": "repeater",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "feature"
+          ]
+        }
+      ]
+    },
     "hero": {
       "slug": "hero",
       "name": "Hero",
@@ -1362,6 +1440,52 @@
         }
       ]
     },
+    "question": {
+      "slug": "question",
+      "name": "Question",
+      "version": "01a2a63c-5985-7c77-92e3-19dddb0f57d9",
+      "fields": [
+        {
+          "id": "question",
+          "name": "Question",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 200
+        },
+        {
+          "id": "answer",
+          "name": "Answer",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "markdown"
+        }
+      ]
+    },
+    "questionList": {
+      "slug": "questionList",
+      "name": "Questions and answers",
+      "version": "01a2a63c-59a5-7090-9940-b8b143bdb604",
+      "fields": [
+        {
+          "id": "questions",
+          "name": "Questions",
+          "kind": "repeater",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "question"
+          ]
+        }
+      ]
+    },
     "richText": {
       "slug": "richText",
       "name": "Rich text",
@@ -1450,7 +1574,7 @@
     "seo": {
       "slug": "seo",
       "name": "SEO",
-      "version": "01a2a5d0-36a6-706c-a804-d5071e3c5858",
+      "version": "01a2a63c-5887-733f-9991-09c51e3b5924",
       "fields": [
         {
           "id": "seoTitle",
@@ -1471,6 +1595,15 @@
           "localized": true,
           "sortable": false,
           "max": 160
+        },
+        {
+          "id": "noIndex",
+          "name": "Keep it out of search engines",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false
         }
       ]
     }

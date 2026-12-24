@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-junctions",
+  "fields": {
+    "_name": "/junctions/",
+    "from": "/junctions/",
+    "to": "/fix-the-junction/"
+  }
+}

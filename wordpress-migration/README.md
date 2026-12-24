@@ -45,7 +45,7 @@ You can also run two at once, or replace one later. The migration is the part yo
 5. **[Read it from Laravel](05_READ_IT_FROM_LARAVEL.md)**: the same pages at the same addresses,
    on a site that has never heard of WordPress.
 
-Drafts, the pages made with Elementor, and the site's settings are next.
+Drafts and the site's settings are next.
 
 ```
 wordpress-migration/

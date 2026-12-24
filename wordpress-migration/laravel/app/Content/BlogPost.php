@@ -19,6 +19,9 @@ final class BlogPost extends Runtime\Entry implements Seo, Routable
     /** SEO description. Null where the locale has no translation. */
     public readonly ?string $seoDescription;
 
+    /** Keep it out of search engines */
+    public readonly ?bool $noIndex;
+
     /** Path. Null where the locale has no translation. */
     public readonly ?string $path;
 
@@ -79,6 +82,7 @@ final class BlogPost extends Runtime\Entry implements Seo, Routable
         parent::__construct($values);
         $this->seoTitle = $values->textOrNull('seoTitle');
         $this->seoDescription = $values->textOrNull('seoDescription');
+        $this->noIndex = $values->booleanOrNull('noIndex');
         $this->path = $values->textOrNull('path');
         $this->title = $values->textOrNull('title');
         $this->summary = $values->textOrNull('summary');

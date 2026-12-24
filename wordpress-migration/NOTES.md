@@ -40,3 +40,12 @@ What surprised us while building this, for whoever writes it up.
   page's own, so an empty one means "whatever the page is called".
 - **A component can hold itself.** `navItem` has a list of `navItem`, so a menu can have more
   levels without a change to the model. Its label is localized, and the lists are not.
+- **Elementor's copy of a page looks like the page.** `post_content` has every word, so a
+  migration that reads it seems to work. The boxes, the questions, and the hero are gone, and the
+  form is a shortcode in the middle of a paragraph.
+- **An Elementor page has its title twice.** The page has one, and the first heading on it is the
+  same words typed again. Keep both and the page has two first headings.
+- **Elementor's rows outlive Elementor.** A page that went back to the ordinary editor still has
+  them, out of date. `_elementor_edit_mode` says which of the two is shown.
+- **Looking at a site changes it.** Elementor saves its styles, WordPress saves what it found out
+  about a film, and the redirect plugin keeps a log. `make test` leaves those rows out.

@@ -90,6 +90,7 @@ that draws it, and this is all of the code between them:
 |---|---|
 | `richText` | [`sections/richText.blade.php`](laravel/resources/views/sections/richText.blade.php) |
 | `contentList`, a list that builds itself | [`sections/contentList.blade.php`](laravel/resources/views/sections/contentList.blade.php) |
+| `featureList`, which was three Elementor boxes | [`sections/featureList.blade.php`](laravel/resources/views/sections/featureList.blade.php) |
 | `sharedSectionLink`, an entry that many pages show | [`sections/sharedSectionLink.blade.php`](laravel/resources/views/sections/sharedSectionLink.blade.php) |
 
 Add a component to the model, and a view with its name, and editors can use it.
@@ -125,15 +126,14 @@ page is gone, which tells a search engine to stop asking.
 What is here now comes first. If somebody makes a page at an address that redirects, they get
 their page.
 
-We asked both sites for each of the 117 addresses that we could find on the old one. 96 are a
-page on both, and 14 are one redirect to a page here. These are the other seven:
+We asked both sites for each of the 117 addresses that we could find on the old one. 99 are a
+page on both, and 14 are one redirect to a page here. These are the other four:
 
-| | How many | What it needs |
+| | How many | Why there is nothing |
 |---|---|---|
-| Pages made with Elementor | 3 | Migrating |
-| Tags that nothing had | 2 | Nothing. They were empty lists |
-| The client area | 1 | Nothing. It had a password, so it was left behind |
-| A brochure from 2016 | 1 | Nothing. It was a broken link on WordPress too |
+| Tags that nothing had | 2 | They were empty lists |
+| The client area | 1 | It had a password, so it was left behind |
+| A brochure from 2016 | 1 | It was a broken link on WordPress too |
 
 The addresses of the files themselves, under `/wp-content/uploads/`, are not among them. If
 other sites link to your PDFs, those need redirects too, and your web host is the place for them.
@@ -145,7 +145,7 @@ the settings move. The site has no form, no comments, and no search.
 
 Suppose that next year somebody would rather use Next.js. The entries stay where they are, and
 so do the editors. What you write again is what is in `laravel/`: about 1,100 lines and
-a stylesheet, and 450 of those lines are views. You could run both for a while, and move one section of the site at a
+a stylesheet, and 470 of those lines are views. You could run both for a while, and move one section of the site at a
 time, because both would be reading the same content.
 
 That is what the migration was for. Taking the content out of WordPress was the hard part, and

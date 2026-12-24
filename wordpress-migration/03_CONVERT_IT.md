@@ -4,8 +4,8 @@ This takes the content out of WordPress and gives it types. It needs no Coho acc
 can get it right before anything is loaded anywhere.
 
 It covers the posts, the pages, the terms, the firm's portfolio, the menus, and the redirects.
-Drafts, the three pages made with Elementor, and the site's settings come next, and until then
-the report counts them as not handled.
+Drafts and the site's settings come next, and until then the report counts the drafts as not
+handled.
 
 ```bash
 make extract
@@ -76,6 +76,34 @@ A shortcode is a call to code that may be gone, so every one of them needs a rul
 
 Your site has shortcodes of its own. Add a rule for each one that the audit lists.
 
+## Pages made with Elementor
+
+A page builder is the same problem with more of it. Elementor keeps a page as JSON in a row
+called `_elementor_data`: sections, columns in them, and widgets in those. The body that
+WordPress has is a copy with the widgets run together, made for search. If you convert the
+body, you get all the words and none of the parts.
+
+So [`migrate/elementor.py`](migrate/elementor.py) reads the JSON, and makes the same sections
+that any other page has:
+
+| In Elementor | In Coho |
+|---|---|
+| A section with a picture behind it and a heading on it | `hero` |
+| Icon boxes, side by side | `featureList` |
+| An accordion | `questionList` |
+| A testimonial | `pullQuote` |
+| A heading, words, a picture, or a button | `richText`, together with what is next to it |
+| A shortcode or raw HTML | What it is in any other body |
+| Columns, alignment, colors, and space | Nothing. They said how it looked |
+| Any other widget | Its words are kept, and it is in the report |
+
+The new site needs nothing for Elementor. These three pages are pages now, and an editor who
+opens one cannot tell which plugin it was made with.
+
+There is a rule for each widget that this site used. The audit counts the ones on yours. Add
+a rule for each one that is on many pages. A page that is like no other is quicker to build
+again by hand, and there are usually a few.
+
 ## Menus
 
 A WordPress menu item is a post, and what it links to is a number in a row beside it. In Coho
@@ -98,7 +126,6 @@ places. Some are the redirect plugin's 25 rules:
 | `/visit/` to `/visitors/`, which goes back to `/visit/` | Nothing, and a line in the report |
 | Everything under `/portfolio/`, by a pattern | One for each of the ten projects it could reach |
 | `/competition/`, which says that it is gone | One with no new address, so the site can say so too |
-| Three that go to the Elementor pages | Nothing until those pages move |
 
 The others were never written down. WordPress sends an old slug on by itself, answers at
 `/?p=106`, and makes a list for each author, stage, and post format. An author's list goes to
@@ -132,7 +159,7 @@ A row that no definition claims is always in the report. Nothing is dropped in s
 ## Report
 
 ```
-122 converted, 51 adapted, 30 reported, 8 excluded
+125 converted, 52 adapted, 32 reported, 9 excluded
   The gully pot does one job: [/spall_qoute]: Nothing answers to this name. It said [/spall_qoute]. The words around it were kept.
   Fog: the image: It is on photos.example.net, and could go at any time. It still points there.
   Client area: post_status: It is not public, so it was left behind. A person decides.
@@ -140,7 +167,7 @@ A row that no definition claims is always in the report. Nothing is dropped in s
   Weir Street roundabout: related_projects: 4 where the field takes 3. Left off: “Elm Street culvert”.
 ```
 
-These are some of the 30. They are decisions, and a script should not make them. `data/report.html` lists every item,
+These are some of the 32. They are decisions, and a script should not make them. `data/report.html` lists every item,
 with a link to its edit screen in WordPress. Fix what you can there, and run it again.
 
 It ends with the old addresses that nothing answers at. Here there are two, both for tags that

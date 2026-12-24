@@ -19,6 +19,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
 from bodies import Bodies, before_more
+from elementor import is_built
 from markdown import to_text
 from menus import Menus
 from redirects import Redirects
@@ -126,6 +127,8 @@ class Converter:
         for post in self.site.posts.values():
             if post["type"] in handlers and not later(post):
                 self.convert("post", post, handlers[post["type"]])
+            elif post["type"] == "elementor_library":
+                self.template(post)
         self.name_them_apart()
         Menus(self).run()
         Redirects(self).run()
@@ -266,6 +269,15 @@ class Converter:
         else:
             item.note("adapted", "TAX-03", "", "A fixed list, so it is a choice on the project and not an entry.")
 
+    def template(self, post: dict[str, Any]) -> None:
+        """What Elementor keeps for itself: the colors and fonts it drew with, and parts to use again."""
+        item = self.item("post", post)
+        if post["meta"].get("_elementor_template_type") == "kit":
+            item.outcome = "excluded"
+            item.note("excluded", "BODY-10", "", "The colors and fonts that Elementor drew with. The new site has its own.")
+        else:
+            item.note("reported", "BODY-10", "", "A part that Elementor used on other pages. If it has words that matter, make it a shared section.")
+
     def left_out(self, term: dict[str, Any]) -> bool:
         """Whether a term makes no entry, with its reason noted. A tag has notes of its own first."""
         item, number = self.item("term", term), term["id"]
@@ -363,6 +375,8 @@ class Converter:
         return {"_name": item.title, "title": self.words(item.title), "body": self.words(self.bodies.article(item, post))}
 
     def page(self, item: Item, post: dict[str, Any], f: Fields) -> dict[str, Any]:
+        if is_built(post):
+            f.raw("_elementor_data")
         template = f.raw("_wp_page_template")
         if template and template != "default":
             item.note("excluded", "TYPE-03", "_wp_page_template", f"It was drawn with {template}. How a page is drawn is the new site's to say.")
@@ -438,7 +452,7 @@ class Converter:
         if canonical := f.raw("_yoast_wpseo_canonical"):
             item.note("reported", "SEO-03", "_yoast_wpseo_canonical", f"It tells search engines to read {canonical} in its place. There is no field for that.")
         if f.raw("_yoast_wpseo_meta-robots-noindex") == "1":
-            item.note("reported", "SEO-03", "_yoast_wpseo_meta-robots-noindex", "It asks search engines to stay away. There is no field for that.")
+            out["noIndex"] = True
         return out
 
     def team_member(self, item: Item, post: dict[str, Any], f: Fields) -> dict[str, Any]:
@@ -692,7 +706,8 @@ def later(record: dict[str, Any]) -> str | None:
     """What this does not handle yet, by name. The report counts it, and nothing pretends it moved."""
     if record.get("status") in ("draft", "pending", "future"):
         return f"{record['status']} {record['type']}"
-    return f"Elementor {record['type']}" if "_elementor_data" in record["meta"] else None
+    # A page is made of parts, and so is an Elementor page. A post here is one body, and it is not.
+    return f"Elementor {record['type']}" if is_built(record) and record["type"] != "page" else None
 
 
 def first_words(post: dict[str, Any]) -> str:

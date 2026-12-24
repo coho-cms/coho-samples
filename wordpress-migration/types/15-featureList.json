@@ -1,0 +1,7 @@
+{
+  "_name": "Features, side by side",
+  "kind": "component",
+  "fields": [
+    { "id": "features", "name": "Features", "type": "repeater", "required": true, "of": ["feature"] }
+  ]
+}
