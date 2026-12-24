@@ -1,0 +1,24 @@
+---
+import { isResolved, type BlogPost } from '../coho/index.ts';
+import { formatDate } from '../lib/site.ts';
+
+/** One post in a list: its date, author, title and summary, linking to the post. */
+interface Props
+{
+    post: BlogPost;
+}
+
+const { post } = Astro.props;
+
+// A post read with depth: 1 has its author. Without it, the author is only a link.
+const author = post.author && isResolved(post.author) ? post.author : undefined;
+---
+<article class="post-card">
+    <p class="meta">
+        <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+        {author && <> · {author.fullName}</>}
+        {post.featured && <span class="badge">Featured</span>}
+    </p>
+    <h2><a href={`/posts/${post._slug}/`}>{post.title}</a></h2>
+    {post.summary && <p>{post.summary}</p>}
+</article>
