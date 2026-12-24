@@ -6,8 +6,9 @@
  *     wp --require=coho-audit.php coho audit
  *     wp --require=coho-audit.php coho audit --format=json > audit.json
  *
- * It is one file, and it works on any site. It only reads: it writes no row, sends nothing
- * anywhere, and prints no name, email address, or password. It needs no Coho account.
+ * It is one file. It only reads: it writes no row, and sends nothing anywhere. It prints no
+ * login, email address, or password. It does print titles and slugs that are used twice, and
+ * those can be people's names. It needs WordPress 6.5 or later, and no Coho account.
  */
 
 namespace Coho\WordPress;

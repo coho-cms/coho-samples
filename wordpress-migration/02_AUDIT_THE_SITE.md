@@ -7,8 +7,9 @@ make audit
 ```
 
 It counts everything: types, statuses, blocks, shortcodes, custom fields, files, links, menus,
-redirects, and what is broken. It only reads, sends nothing anywhere, and prints no name,
-email address, or password.
+redirects, and what is broken. It only reads, sends nothing anywhere, and prints no login,
+email address, or password. It does print a title or a slug that is used twice, and on a page
+about a person that is their name.
 
 ## What to look for
 
@@ -16,9 +17,9 @@ email address, or password.
 
 ```
   shortcodes
-    contact-form-7: uses 2, code plugin contact-form-7, closed_without_opening 0
+    contact-form-7: uses 3, code plugin contact-form-7, closed_without_opening 0
     spall_qoute: uses 0, code nothing registers it, closed_without_opening 1
-    spall_quote: uses 3, code theme spall-2014, closed_without_opening 0
+    spall_quote: uses 4, code theme spall-2014, closed_without_opening 0
 ```
 
 `spall_quote` is in the theme, so it stops working the day the theme goes. `spall_qoute` never
@@ -38,7 +39,7 @@ Somebody deleted a field, and WordPress kept what was in it. Nine projects have 
 no screen shows. Do not carry it over by accident.
 
 **Names that collide.** WordPress lets a page, a category, a tag, and a sector share a slug.
-Here, seven slugs are used more than once. In Coho a slug is unique on a branch, so decide now
+Here, eight slugs are used more than once. In Coho a slug is unique on a branch, so decide now
 which one keeps it.
 
 **Files that are not as private as they look.**
@@ -56,7 +57,7 @@ number. They all mean this site, and they all have to be found.
 ## On your own site
 
 The audit is [one file](audit/coho-audit.php), and it needs only
-[WP-CLI](https://wp-cli.org) and PHP 8.0 or later. Copy it to the server, and run it from the site's folder:
+[WP-CLI](https://wp-cli.org), WordPress 6.5 or later, and PHP 8.0 or later. Copy it to the server, and run it from the site's folder:
 
 ```bash
 wp --require=coho-audit.php coho audit
