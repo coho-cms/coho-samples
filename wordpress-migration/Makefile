@@ -13,7 +13,7 @@ EXTRACT := $(RUN) wp --require=/extract/coho-extract.php coho extract
 MIGRATE := uv run -q migrate/migrate.py
 INTO     = $(if $(PROJECT),--project '$(PROJECT)',$(error Name a Coho project: make $@ PROJECT=spall-ravel))
 
-.PHONY: help up reset stop down dump audit item test repeat content facts extract check expect load verify report
+.PHONY: help up reset stop down dump audit item test repeat content facts extract check expect load drafts verify report
 
 help: ## what each of these does
 	@grep -hE '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:[^#]*## /\t/' | expand -t 12
@@ -82,6 +82,7 @@ check: ## convert it, and compare with expected/. Needs no Coho account
 	@uv run -q --no-project python migrate/test_markdown.py
 	@uv run -q --no-project python migrate/test_addresses.py
 	@uv run -q --no-project python migrate/test_elementor.py
+	@uv run -q --no-project python migrate/test_settings.py
 	@$(MIGRATE) check
 
 expect: ## write expected/ again, after a change you meant
@@ -90,6 +91,9 @@ expect: ## write expected/ again, after a change you meant
 load: ## load it into a branch of a Coho project: make load PROJECT=spall-ravel
 	@$(MIGRATE) assets $(INTO)
 	@$(MIGRATE) load $(INTO)
+
+drafts: ## put each draft on a branch of its own: make drafts PROJECT=spall-ravel
+	@$(MIGRATE) drafts $(INTO)
 
 verify: ## read it back from Coho, and compare
 	@$(MIGRATE) verify $(INTO)

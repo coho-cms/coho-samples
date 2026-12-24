@@ -1,0 +1,20 @@
+{
+  "branch": "pending/it-was-the-hill",
+  "type": "blogPost",
+  "slug": "it-was-the-hill",
+  "fields": {
+    "_name": "It was the hill",
+    "path": {
+      "en-US": "/2026/11/it-was-the-hill/"
+    },
+    "title": {
+      "en-US": "It was the hill"
+    },
+    "body": {
+      "en-US": "Chapel Hill, one year on. The pins have settled down and so have we."
+    },
+    "layout": "standard",
+    "publishedAt": "2026-11-16T16:00:00Z",
+    "author": "entry:tom-okafor"
+  }
+}

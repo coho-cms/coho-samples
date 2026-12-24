@@ -117,6 +117,27 @@ The layout asks for the menus, and knows nothing of what is in them:
 An item with no label takes the name of the page it points at. Every page needs the menus, so
 they are kept for a minute, as the addresses are. A change to one can take that long to show.
 
+## So is what is on every page
+
+The site's name, the notice at the top, the phone number, and the small print are in the entry
+called `site-settings`. Turn `showNotice` off in Coho and the notice goes, with no release and
+no developer. The office's address in the footer is the office's own, so it is in one place.
+
+The page that says Coho could not be read cannot ask Coho for its name. That one uses
+`APP_NAME`.
+
+## See a draft
+
+Each draft is on a branch, and `COHO_REF` says which branch the site reads. So this is the whole
+site as it will be when that post is merged:
+
+```bash
+COHO_REF=scheduled/2030-12-02-before-the-frost php artisan serve --no-reload --port=8001
+```
+
+Open http://localhost:8001/2030/12/before-the-frost/. The site on port 8000 has nothing at that
+address, because nobody has merged it.
+
 ## Old addresses
 
 When nothing is at an address, the site looks for a `redirect` entry before it says so. One
@@ -138,14 +159,13 @@ page on both, and 14 are one redirect to a page here. These are the other four:
 The addresses of the files themselves, under `/wp-content/uploads/`, are not among them. If
 other sites link to your PDFs, those need redirects too, and your web host is the place for them.
 
-The site's name and description are still in [`config/site.php`](laravel/config/site.php), until
-the settings move. The site has no form, no comments, and no search.
+The site has no form, no comments, and no search.
 
 ## Now change your mind
 
 Suppose that next year somebody would rather use Next.js. The entries stay where they are, and
-so do the editors. What you write again is what is in `laravel/`: about 1,100 lines and
-a stylesheet, and 470 of those lines are views. You could run both for a while, and move one section of the site at a
+so do the editors. What you write again is what is in `laravel/`: about 1,200 lines and
+a stylesheet, and 500 of those lines are views. You could run both for a while, and move one section of the site at a
 time, because both would be reading the same content.
 
 That is what the migration was for. Taking the content out of WordPress was the hard part, and

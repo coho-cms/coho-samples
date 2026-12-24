@@ -1,0 +1,25 @@
+{
+  "branch": "scheduled/2030-12-20-closed-until-january",
+  "type": "blogPost",
+  "slug": "closed-until-january",
+  "fields": {
+    "_name": "Closed until January",
+    "path": {
+      "en-US": "/2030/12/closed-until-january/"
+    },
+    "title": {
+      "en-US": "Closed until January"
+    },
+    "body": {
+      "en-US": "If a road is under water, ring the county. If it is one of ours, ring Tom."
+    },
+    "layout": "standard",
+    "publishedAt": "2030-12-20T15:00:00Z",
+    "categories": [
+      "entry:news"
+    ],
+    "tags": [
+      "entry:office-tag"
+    ]
+  }
+}

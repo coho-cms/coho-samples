@@ -19,10 +19,10 @@ use Illuminate\Support\Str;
  */
 final class Site
 {
-    /** The site's name, shown in the header and in every page's title. */
-    public static function name(): string
+    /** An address that a phone can ring. */
+    public static function tel(string $phone): string
     {
-        return config('site.name');
+        return 'tel:' . preg_replace('/[^+\d]/', '', $phone);
     }
 
     /** The locale the content is read in, for the page's language and its dates. */

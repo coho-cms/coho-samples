@@ -1,0 +1,15 @@
+{
+  "_name": "Site settings",
+  "singleton": true,
+  "fields": [
+    { "id": "name", "name": "The site's name", "type": "text", "required": true, "localized": true, "max": 140 },
+    { "id": "tagline", "name": "Tagline", "type": "text", "localized": true, "max": 160 },
+    { "id": "phone", "name": "Phone", "type": "text", "max": 40 },
+    { "id": "email", "name": "Email for enquiries", "type": "text", "max": 254 },
+    { "id": "showNotice", "name": "Show the notice", "type": "boolean" },
+    { "id": "notice", "name": "Notice, at the top of every page", "type": "text", "localized": true, "max": 200 },
+    { "id": "office", "name": "The office to show in the footer", "type": "reference", "of": ["office"] },
+    { "id": "socialLinks", "name": "Elsewhere", "type": "repeater", "of": ["socialLink"] },
+    { "id": "footerText", "name": "Small print", "type": "longText", "localized": true, "textFormat": "markdown" }
+  ]
+}

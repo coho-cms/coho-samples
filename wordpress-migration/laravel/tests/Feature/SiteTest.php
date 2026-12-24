@@ -27,7 +27,7 @@ class SiteTest extends TestCase
             $path = $entry['fields']['path'] ?? null;
             if ($path === null)
             {
-                $this->assertContains($entry['type'], ['sharedSection', 'siteNavigation', 'redirect'], "{$slug} has no address");
+                $this->assertContains($entry['type'], ['sharedSection', 'siteNavigation', 'siteSettings', 'redirect'], "{$slug} has no address");
                 continue;
             }
             $response = $this->get($path);
@@ -125,6 +125,38 @@ class SiteTest extends TestCase
             'aria-label="Footer"',
             '<a href="/downloads/">Downloads</a>',
         ], false);
+    }
+
+    public function test_what_every_page_says_is_in_the_content(): void
+    {
+        $this->get('/about/')->assertSeeInOrder([
+            '<title>About us | Spall &amp; Ravel Associates</title>',
+            '<p class="notice">Weir Street is closed on Sunday morning. That is us.</p>',
+            'aria-label="Footer"',
+            // The address is the office's own.
+            '<a href="/offices/head-office/">Head office</a>', '14 Weir Street, second floor',
+            '<a href="tel:5550142">555-0142</a>', 'mailto:enquiries@example.com', 'Photographs of drains',
+            'Registered in the usual place.',
+        ], false);
+        // A tag has no description, so a search engine is given the tagline.
+        $this->get('/tag/winter/')->assertSee('<meta name="description" content="Junctions, drains, and small structures">', false);
+    }
+
+    public function test_a_notice_that_is_turned_off_is_not_shown(): void
+    {
+        $this->coho->change('site-settings', ['showNotice' => false]);
+        $this->get('/about/')->assertOk()->assertDontSee('Weir Street is closed')->assertDontSee('class="notice"', false);
+    }
+
+    public function test_what_is_not_published_is_not_here(): void
+    {
+        $drafts = glob(__DIR__ . '/../../../expected/drafts/*.json') ?: [];
+        $this->assertNotEmpty($drafts);
+        foreach ($drafts as $file)
+        {
+            $draft = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+            $this->get($draft['fields']['path']['en-US'])->assertNotFound();
+        }
     }
 
     public function test_an_address_in_another_script_answers_however_it_is_encoded(): void

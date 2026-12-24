@@ -1,0 +1,24 @@
+{
+  "branch": "pending/our-team",
+  "type": "page",
+  "slug": "our-team",
+  "fields": {
+    "_name": "Our team",
+    "path": {
+      "en-US": "/our-team/"
+    },
+    "title": {
+      "en-US": "Our team"
+    },
+    "sortOrder": 11,
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "Everybody, in one place. Waiting for Tom to like his photograph."
+        }
+      }
+    ]
+  }
+}

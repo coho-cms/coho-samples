@@ -4,7 +4,7 @@
     "project": "01920000-0000-7000-8000-00000000c0b1",
     "ref": "import/wordpress",
     "immutable": false,
-    "schemaHash": "sha256:eb6b32c3e75676699142880f74266e10f0f04c9689bab2ada80f28224c44bcdc"
+    "schemaHash": "sha256:ccdf79ab96a103ccf505d09af7100f4f9cc21c2d7b1216dd415309daafa8da43"
   },
   "types": {
     "blogPost": {
@@ -885,6 +885,109 @@
         }
       ]
     },
+    "siteSettings": {
+      "slug": "siteSettings",
+      "name": "Site settings",
+      "version": "01a2a64c-647f-7c2c-8fb9-28862ae86dcb",
+      "singleton": true,
+      "entrySlug": "site-settings",
+      "fields": [
+        {
+          "id": "name",
+          "name": "The site's name",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 140
+        },
+        {
+          "id": "tagline",
+          "name": "Tagline",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 160
+        },
+        {
+          "id": "phone",
+          "name": "Phone",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 40
+        },
+        {
+          "id": "email",
+          "name": "Email for enquiries",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "max": 254
+        },
+        {
+          "id": "showNotice",
+          "name": "Show the notice",
+          "kind": "boolean",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false
+        },
+        {
+          "id": "notice",
+          "name": "Notice, at the top of every page",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "max": 200
+        },
+        {
+          "id": "office",
+          "name": "The office to show in the footer",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "of": [
+            "office"
+          ]
+        },
+        {
+          "id": "socialLinks",
+          "name": "Elsewhere",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "socialLink"
+          ]
+        },
+        {
+          "id": "footerText",
+          "name": "Small print",
+          "kind": "longText",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false,
+          "textFormat": "markdown"
+        }
+      ]
+    },
     "tag": {
       "slug": "tag",
       "name": "Tag",
@@ -1520,6 +1623,33 @@
           "of": [
             "sharedSection"
           ]
+        }
+      ]
+    },
+    "socialLink": {
+      "slug": "socialLink",
+      "name": "Social link",
+      "version": "01a2a64c-6424-7797-8f83-4d28433520aa",
+      "fields": [
+        {
+          "id": "label",
+          "name": "Label",
+          "kind": "text",
+          "presence": "maybe",
+          "required": true,
+          "localized": true,
+          "sortable": false,
+          "max": 80
+        },
+        {
+          "id": "url",
+          "name": "Address",
+          "kind": "text",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false,
+          "max": 500
         }
       ]
     },

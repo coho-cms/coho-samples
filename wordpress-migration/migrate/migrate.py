@@ -10,10 +10,11 @@ From data/site.jsonl, which the extractor wrote, to a branch in a Coho project:
     expect     write expected/ again, after a change you meant
     assets     make the import branch if it is not there, and upload the files something uses
     load       convert, and post the types and then the entries
+    drafts     put each thing that is not published on a branch of its own, made from the import branch
     verify     read every entry back, and compare it with what was sent
     report     what became of each item, as data/report.html and data/report.json
 
-`assets`, `load`, and `verify` take --project, and nothing here guesses one. They sign in as
+`assets`, `load`, `drafts`, and `verify` take --project, and nothing here guesses one. They sign in as
 the `coho` command does, so `coho login` first, or set COHO_TOKEN and COHO_ACCOUNT.
 """
 
@@ -39,7 +40,7 @@ EXPECTED = HERE / "expected"
 LEDGER = HERE / "migrate" / "ledger.json"
 
 # Each tier links to the ones before it, and to itself.
-TIERS = ["category", "tag", "office", "teamMember", "project", "sharedSection", "page", "blogPost", "siteNavigation", "redirect"]
+TIERS = ["category", "tag", "office", "teamMember", "project", "sharedSection", "page", "blogPost", "siteNavigation", "siteSettings", "redirect"]
 TRAITS = {"seo", "routable"}
 
 
@@ -68,7 +69,7 @@ def remember(items: list[Item]) -> None:
 # CHECK
 
 def readable(items: list[Item]) -> dict[str, dict[str, Any]]:
-    """Each entry with slugs where its IDs are, so that a person can review it."""
+    """Each entry with slugs where its IDs are, so that a person can review it. Drafts are in a folder of their own."""
     names = {i.entry["id"]: f"entry:{i.entry['slug']}" for i in items if i.entry}
 
     def walk(value: Any) -> Any:
@@ -79,7 +80,7 @@ def readable(items: list[Item]) -> dict[str, dict[str, Any]]:
         return names.get(value, value) if isinstance(value, str) else value
 
     return {
-        i.key or i.source.replace(":", "-"): {"type": i.entry["type"], "slug": i.entry["slug"], "fields": walk(i.entry["body"])}
+        ("drafts/" if i.branch else "") + (i.key or i.source.replace(":", "-")): ({"branch": i.branch} if i.branch else {}) | {"type": i.entry["type"], "slug": i.entry["slug"], "fields": walk(i.entry["body"])}
         for i in items if i.entry
     }
 
@@ -90,7 +91,7 @@ def check(args: argparse.Namespace) -> None:
     items = Converter(site(), ledger=ledger()).run()
     problems = []
     ours = readable(items)
-    theirs = {p.stem: json.loads(p.read_text()) for p in EXPECTED.glob("*.json")}
+    theirs = {str(p.relative_to(EXPECTED).with_suffix("")): json.loads(p.read_text()) for p in EXPECTED.rglob("*.json")}
     for key in sorted(ours.keys() | theirs.keys()):
         if ours.get(key) != theirs.get(key):
             what = "is not expected" if key not in theirs else "is missing" if key not in ours else "is not as expected"
@@ -126,8 +127,8 @@ def check(args: argparse.Namespace) -> None:
 def expect(args: argparse.Namespace) -> None:
     converter = Converter(site(), ledger=ledger())
     items = converter.run()
-    EXPECTED.mkdir(exist_ok=True)
-    for old in EXPECTED.glob("*.json"):
+    (EXPECTED / "drafts").mkdir(parents=True, exist_ok=True)
+    for old in EXPECTED.rglob("*.json"):
         old.unlink()
     for key, entry in readable(items).items():
         (EXPECTED / f"{key}.json").write_text(json.dumps(entry, indent=2, ensure_ascii=False) + "\n")
@@ -170,12 +171,18 @@ def assets(args: argparse.Namespace) -> None:
     items = Converter(site(), ledger=ledger()).run()
     remember(items)
     _, project, ref = branch(args, make=True)
-    here = {a.slug: a for a in ref.assets.iterate()}
+    ids, sent = upload(ref, [i for i in items if not i.branch])
+    (DATA / "assets.json").write_text(json.dumps({"project": project.id, "branch": args.branch, "ids": ids}, indent=1))
+    print(f"{sent} files uploaded, and {len(ids) - sent} there already.")
+
+
+def upload(ref: Any, items: list[Item]) -> tuple[dict[str, str], int]:
+    """The ID of each item's file on a branch, by its number in WordPress, and how many had to be sent."""
+    wanted = [i for i in items if i.asset]
+    here = {a.slug: a for a in ref.assets.iterate()} if wanted else {}
     ids: dict[str, str] = {}
     sent = 0
-    for item in items:
-        if not item.asset:
-            continue
+    for item in wanted:
         want = item.asset
         there = here.get(want["slug"])
         if there is None:
@@ -184,16 +191,15 @@ def assets(args: argparse.Namespace) -> None:
         elif there.file.sha256 != want["sha256"]:
             sys.exit(f"{want['slug']} is on the branch with other bytes. Replacing a file is not built yet.")
         ids[item.source.split(":")[1]] = there.id
-    (DATA / "assets.json").write_text(json.dumps({"project": project.id, "branch": args.branch, "ids": ids}, indent=1))
-    print(f"{sent} files uploaded, and {len(ids) - sent} there already.")
+    return ids, sent
 
 
-def converted(args: argparse.Namespace, project_id: str) -> list[Item]:
+def converted(args: argparse.Namespace, project_id: str, more: dict[str, str] | None = None) -> list[Item]:
     path = DATA / "assets.json"
     kept = json.loads(path.read_text()) if path.exists() else {}
     if (kept.get("project"), kept.get("branch")) != (project_id, args.branch):
         sys.exit("The files are not on this branch yet. Run `assets` first.")
-    return Converter(site(), {int(k): v for k, v in kept["ids"].items()}, ledger()).run()
+    return Converter(site(), {int(k): v for k, v in (kept["ids"] | (more or {})).items()}, ledger()).run()
 
 
 def put_types(ref: Any) -> Counter[str]:
@@ -232,7 +238,7 @@ def load(args: argparse.Namespace) -> None:
         total.update(types := put_types(ref))
         say("types", types)
         for tier in TIERS:
-            entries = [i.entry for i in items if i.entry and i.entry["type"] == tier]
+            entries = [i.entry for i in items if i.entry and not i.branch and i.entry["type"] == tier]
             for n in range(0, len(entries), args.batch):
                 result = send(coho, ref, entries[n:n + args.batch])
                 total.update({k: result[k] for k in ("created", "updated", "unchanged")})
@@ -240,6 +246,39 @@ def load(args: argparse.Namespace) -> None:
     except CohoError as e:
         sys.exit(f"Refused: {e}\n{json.dumps(e.problem, indent=1)[:2000]}")
     say("in all", total)
+
+
+def drafts(args: argparse.Namespace) -> None:
+    """
+    Each thing that is not published, on a branch of its own. People finish a draft on its branch,
+    so one that is there already is theirs, and is left alone.
+    """
+    coho, project, trunk = branch(args)
+    items = converted(args, project.id)
+    waiting = [i for i in items if i.entry and i.branch]
+    # What they link to has to be there first.
+    missing = {i.entry["id"] for i in items if i.entry and not i.branch} - {e.id for e in trunk.entries.iterate()}
+    if waiting and missing:
+        sys.exit(f"{len(missing)} published entries are not on {args.branch} yet. Run `load` first.")
+    branches = {b.name for b in project.branches.list()}
+    counts: Counter[str] = Counter()
+    for item in waiting:
+        ref = project.ref(item.branch)
+        if item.branch not in branches:
+            project.branches.create(item.branch, from_ref=args.branch, description=f"“{item.title or item.entry['body']['_name']}”, not published in WordPress. Merge it when it is ready.")
+        elif item.entry["id"] in {e.id for e in ref.entries.iterate(type=item.entry["type"])}:
+            counts["there already, and left alone"] += 1
+            print(f"  {item.branch:<48} left alone")
+            continue
+        ids, _ = upload(ref, [i for i in items if i.asset and i.branch and int(i.source.split(":")[1]) in item.files])
+        again = next(i for i in converted(args, project.id, ids) if i.source == item.source)
+        send(coho, ref, [again.entry])
+        got = {k: v for k, v in ref.entries.get(item.entry["id"]).fields.items() if k not in ("_slug", "_bodyAssets")}
+        if got != again.entry["body"]:
+            sys.exit(f"{item.branch}: what came back is not what was sent. Look at it in Coho before you go on.")
+        counts["made"] += 1
+        print(f"  {item.branch:<48} made")
+    print(", ".join(f"{n} {what}" for what, n in counts.items()) or "Nothing is waiting to be published.")
 
 
 def send(coho: Any, ref: Any, entries: list[dict[str, Any]]) -> dict[str, Any]:
@@ -261,14 +300,14 @@ def verify(args: argparse.Namespace) -> None:
     items = converted(args, project.id)
     assets_there = json.loads((DATA / "assets.json").read_text())["ids"]
     there = {e.id: e for e in ref.entries.iterate()}
-    sent = {i.entry["id"]: i.entry for i in items if i.entry}
+    sent = {i.entry["id"]: i.entry for i in items if i.entry and not i.branch}
     problems = [f"{e['slug']} is not on the branch" for id_, e in sent.items() if id_ not in there]
     for id_, entry in sent.items():
         if id_ in there:
             got = {k: v for k, v in there[id_].fields.items() if k not in ("_slug", "_bodyAssets")}
             problems += [f"{entry['slug']}: {k} is not what was sent" for k in sorted(got.keys() | entry["body"].keys()) if got.get(k) != entry["body"].get(k)]
     # A body names a picture by its slug, and a site is only sent the ones that Coho wrote down.
-    ids = {i.asset["slug"]: assets_there[i.source.split(":")[1]] for i in items if i.asset}
+    ids = {i.asset["slug"]: assets_there[i.source.split(":")[1]] for i in items if i.asset and not i.branch}
     pictures = 0
     for id_, entry in sent.items():
         named = {ids[slug] for text in strings(entry["body"]) for slug in re.findall(r"\]\(asset:([a-z0-9-]+)", text)}
@@ -298,7 +337,7 @@ def report(args: argparse.Namespace) -> None:
     counts = Counter(i.outcome for i in items)
     rows = [
         {
-            "source": i.source, "type": i.type, "title": i.title, "outcome": i.outcome, "slug": (i.entry or i.asset or {}).get("slug"),
+            "source": i.source, "type": i.type, "title": i.title, "outcome": i.outcome, "branch": i.branch or None, "slug": (i.entry or i.asset or {}).get("slug"),
             "edit": f"{args.wordpress or source.info['address']}/wp-admin/{screen}" if (screen := edit_screen(i)) else None,
             "notes": i.notes,
         }
@@ -313,6 +352,8 @@ def report(args: argparse.Namespace) -> None:
         for n in i.notes if i.outcome == "reported" else []:
             if n["outcome"] == "reported":
                 print(f"  {i.title}: {n['where'] + ': ' if n['where'] else ''}{n['why']}")
+    if alone := sum(1 for i in items if i.entry and i.branch):
+        print(f"{alone} are not published, and each waits on a branch of its own.")
     if waiting:
         print("Not handled yet: " + ", ".join(f"{n} {t}" for t, n in waiting.most_common()))
     if lost:
@@ -327,7 +368,11 @@ def edit_screen(item: Item) -> str | None:
         return "nav-menus.php"
     if kind in ("post", "attachment"):
         return f"post.php?post={number}&action=edit"
-    return {"user": f"user-edit.php?user_id={number}", "site": "tools.php?page=redirection.php"}.get(kind)
+    screens = {
+        "site:redirects": "tools.php?page=redirection.php", "site:widgets": "widgets.php",
+        "site:titles": "admin.php?page=wpseo_page_settings", "singleton:siteSettings": "options-general.php",
+    }
+    return f"user-edit.php?user_id={number}" if kind == "user" else screens.get(item.source)
 
 
 def page(source: Site, counts: Counter[str], waiting: Counter[str], lost: list[str], rows: list[dict[str, Any]]) -> str:
@@ -357,7 +402,7 @@ def main() -> None:
     for name in ("check", "expect"):
         steps.add_parser(name)
     steps.add_parser("report").add_argument("--wordpress", help="where to open the edit screens, if not at the site's own address")
-    for name in ("assets", "load", "verify"):
+    for name in ("assets", "load", "drafts", "verify"):
         p = steps.add_parser(name)
         p.add_argument("--project", required=True, help="its name or ID")
         p.add_argument("--account", help="its name or ID, if you belong to more than one")
@@ -365,7 +410,7 @@ def main() -> None:
         p.add_argument("--trunk", default="v0.0.x", help="what the branch is made from")
         p.add_argument("--batch", type=int, default=250)
     args = parser.parse_args()
-    {"check": check, "expect": expect, "assets": assets, "load": load, "verify": verify, "report": report}[args.step](args)
+    {"check": check, "expect": expect, "assets": assets, "load": load, "drafts": drafts, "verify": verify, "report": report}[args.step](args)
 
 
 if __name__ == "__main__":

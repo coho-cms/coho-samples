@@ -2,7 +2,7 @@
 
 @section('title', 'Something went wrong')
 
-@section('no-menus', '-')
+@section('no-coho', '-')
 
 @section('content')
     <h1>Something went wrong</h1>

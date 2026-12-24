@@ -15,7 +15,7 @@ use Psr\Http\Message\ResponseInterface;
 final class FakeCoho implements ClientInterface
 {
     /** @var array<string, array<string, mixed>> By slug, which is the id here too. */
-    public readonly array $entries;
+    public array $entries;
 
     /** Set to answer every request with this status, as when a token is wrong. */
     public ?int $failWith = null;
@@ -49,6 +49,16 @@ final class FakeCoho implements ClientInterface
             ];
         }
         $this->entries = $entries;
+    }
+
+    /**
+     * An entry with some of its fields changed, as if an editor had been there.
+     *
+     * @param array<string, mixed> $fields
+     */
+    public function change(string $slug, array $fields): void
+    {
+        $this->entries[$slug]['fields'] = $fields + $this->entries[$slug]['fields'];
     }
 
     public function sendRequest(RequestInterface $request): ResponseInterface

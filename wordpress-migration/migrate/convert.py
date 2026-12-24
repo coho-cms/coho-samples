@@ -14,15 +14,18 @@ import unicodedata
 import uuid
 from collections import Counter
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
+from zoneinfo import ZoneInfo
 
 from bodies import Bodies, before_more
 from elementor import is_built
 from markdown import to_text
 from menus import Menus
 from redirects import Redirects
+from settings import Settings
 from source import Fields, Ref, Rich, Site, plain
 
 # Never change this: every ID in Coho is made from it.
@@ -71,6 +74,10 @@ class Item:
     notes: list[dict[str, str]] = field(default_factory=list)
     entry: dict[str, Any] | None = None
     asset: dict[str, Any] | None = None
+    # The branch it waits on, if it was not published. What everybody can see has none.
+    branch: str = ""
+    # The files it uses, by number.
+    files: set[int] = field(default_factory=set)
 
     def note(self, outcome: str, pattern: str, where: str, why: str) -> None:
         self.notes.append({"outcome": outcome, "pattern": pattern, "where": where, "why": why})
@@ -131,6 +138,7 @@ class Converter:
                 self.template(post)
         self.name_them_apart()
         Menus(self).run()
+        Settings(self).run()
         Redirects(self).run()
         self.check()
         for item in self.items.values():
@@ -158,6 +166,8 @@ class Converter:
     def claim(self) -> None:
         """Slugs first, for everything, so that a link can be made to an item not yet converted."""
         self.targets: dict[tuple[str, int], tuple[str, str]] = {}
+        # The same for what is not published. Nothing links to one of these, since it may never be there.
+        self.unpublished: dict[tuple[str, int], tuple[str, str]] = {}
         self.wanted: dict[str, tuple[str, str]] = {}
         self.pair_up()
         everything = [("term", r) for r in self.site.terms.values()] + [("post", r) for r in self.site.posts.values()]
@@ -167,6 +177,11 @@ class Converter:
                     if kind == "term" and self.why_not(record):
                         continue
                     self.take(kind, record["id"], type_slug, self.wanted_slug(record))
+        # After everything that is published, so that a draft never has a slug that a page needs.
+        for post in self.site.posts.values():
+            if post["type"] in TYPE_OF and is_waiting(post) and not later(post):
+                slug = self.slug_for(f"post:{post['id']}", self.wanted_slug(post), TYPE_OF[post["type"]], post["id"])
+                self.unpublished["post", post["id"]] = (TYPE_OF[post["type"]], slug)
         for one, other in self.same.items():
             if other in self.targets:
                 self.targets[one] = self.targets[other]
@@ -182,9 +197,13 @@ class Converter:
         if record["type"] == "page" and record["id"] != self.site.info["front_page"]:
             return slugify(self.site.path_of(record))
         # A slug in another script is kept percent-encoded, and the title may have a word to use.
-        return slugify(record["slug"] if "%" not in record["slug"] else record["title"]) or f"{hyphens(TYPE_OF[record['type']])}-{record['id']}"
+        # A draft may have none yet, and WordPress says what it would be.
+        slug = record["slug"] or self.site.path_of(record).strip("/").rpartition("/")[2]
+        return slugify(slug if "%" not in slug else record["title"]) or f"{hyphens(TYPE_OF[record['type']])}-{record['id']}"
 
     def note_slug(self, item: Item, record: dict[str, Any]) -> None:
+        if item.source not in self.wanted:
+            return
         wanted, slug = self.wanted[item.source]
         if wanted != record["slug"]:
             item.note("adapted", "URL-01", "post_name", f"Its slug is {slug} now. Its address is in path, and has not changed.")
@@ -216,7 +235,9 @@ class Converter:
             if item.entry:
                 holders.setdefault((item.entry["type"], item.entry["body"]["_name"].lower()), []).append(item)
         for items in holders.values():
-            for item in items if len(items) > 1 else []:
+            # What is on a branch of its own gives way, so that a draft changes nothing that is published.
+            published = [i for i in items if not i.branch]
+            for item in [i for i in items if i.branch or len(published) > 1] if len(items) > 1 else []:
                 item.entry["body"]["_name"] += f" (#{item.source.split(':')[1]})"
                 item.note("adapted", "TYPE-01", "title", "Another item has this title, so its internal name has its number after it.")
 
@@ -248,8 +269,8 @@ class Converter:
         return item
 
     def paths(self) -> dict[str, str]:
-        """Every address that an entry has, and the entry's ID."""
-        return {path: i.entry["id"] for i in self.items.values() if i.entry for path in i.entry["body"].get("path", {}).values()}
+        """Every address that an entry has, and the entry's ID. What waits on a branch is at no address yet."""
+        return {path: i.entry["id"] for i in self.items.values() if i.entry and not i.branch for path in i.entry["body"].get("path", {}).values()}
 
     def later_paths(self) -> set[str]:
         return {self.site.path_of(p) for p in self.site.posts.values() if later(p) and p["url"]}
@@ -322,7 +343,9 @@ class Converter:
             item.outcome = "excluded"
             item.note("excluded", "STATE-03", "post_status", "It is in the trash.")
             return
-        if not is_public(record):
+        if is_waiting(record):
+            self.wait(item, record)
+        elif not is_public(record):
             # The status of a page with a password is publish, so this cannot ask that alone.
             item.outcome = "reported"
             item.note("reported", "STATE-02", "post_status", "It is not public, so it was left behind. A person decides.")
@@ -345,11 +368,39 @@ class Converter:
                 item.note("excluded", "ACF-09", key, "No definition on the site answers to it, so nothing shows it.")
         for key in record["damaged"]:
             item.note("reported", "DATA-01", key, "It will not unserialize. Repair it in WordPress.")
-        type_slug, slug = self.targets[kind, record["id"]]
+        type_slug, slug = self.type_and_slug(kind, record["id"])
         item.entry = {
             "id": self.entry_id(kind, record["id"]), "kind": "entry", "type": type_slug, "slug": slug,
             "body": {k: v for k, v in body.items() if v is not None and v != [] and v != ""},
         }
+
+    def type_and_slug(self, kind: str, number: int) -> tuple[str, str]:
+        return self.targets.get((kind, number)) or self.unpublished[kind, number]
+
+    def wait(self, item: Item, post: dict[str, Any]) -> None:
+        """
+        What is not published goes on a branch of its own, and its status is the branch's name. The
+        branch is merged when it is ready, which is what publishing it was.
+        """
+        slug = self.unpublished["post", post["id"]][1]
+        if post["status"] == "future":
+            item.branch = f"scheduled/{post['date'][:10]}-{slug}"
+            item.note("adapted", "STATE-01", "post_status", f"It was to appear by itself on {post['date'][:16]}. Coho has no timer, so it waits on {item.branch} for somebody to merge it.")
+        else:
+            item.branch = f"{post['status']}/{slug}"
+            item.note("adapted", "STATE-01", "post_status", f"It is not published, so it waits on {item.branch}.")
+            if re.match(r"/\d{4}/", self.site.path_of(post)):
+                item.note("adapted", "STATE-01", "the address", "The month in it is the draft's. WordPress would use the one it is published in, so look at path before you merge it.")
+
+    def when(self, item: Item, post: dict[str, Any]) -> str:
+        """A date in UTC. A draft has only the site's own time, because WordPress sets the other when it is published."""
+        if not post["date_gmt"].startswith("0000"):
+            return post["date_gmt"].replace(" ", "T") + "Z"
+        item.note("adapted", "STATE-04", "post_date_gmt", "It has none until it is published. This is the date on the draft, so change it before you merge.")
+        # An offset, such as +02:00, is what a site has when nobody chose a city.
+        zone = self.site.info["time_zone"]
+        local = datetime.fromisoformat(post["date"] + zone) if zone[0] in "+-" else datetime.fromisoformat(post["date"]).replace(tzinfo=ZoneInfo(zone))
+        return local.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def category(self, item: Item, term: dict[str, Any], f: Fields) -> dict[str, Any]:
         return {
@@ -386,7 +437,7 @@ class Converter:
         else:
             sections = self.bodies.sections(item, post)
         return {
-            "_name": item.title,
+            "_name": item.title or first_words(post) or f"No title ({post['id']})",
             "path": self.words(self.site.path_of(post)),
             "title": self.title(item, post),
             "parent": self.link(item, "post", Ref("post_parent", post["parent"]) if post["parent"] else None),
@@ -409,13 +460,13 @@ class Converter:
                 item.note("adapted", "TAX-01", "tags", f"{self.site.terms[t]['name']!r} is {self.site.terms[kept]['name']!r} now.{both}")
         chosen = [t for t in post["terms"].get("category", []) if ("term", t) in self.targets]
         return {
-            "_name": item.title or first_words(post),
+            "_name": item.title or first_words(post) or f"No title ({post['id']})",
             "path": self.words(self.site.path_of(post)),
             "title": self.title(item, post),
             "summary": self.words(summary),
             "body": self.words(self.bodies.article(item, post)),
             "layout": "standard",
-            "publishedAt": post["date_gmt"].replace(" ", "T") + "Z",
+            "publishedAt": self.when(item, post),
             "author": self.entry_id("user", post["author"]) if ("user", post["author"]) in self.targets else None,
             "categories": self.links(item, "categories", "term", [Ref(f"category[{i}]", t) for i, t in enumerate(chosen)]),
             "tags": self.links(item, "tags", "term", [Ref(f"post_tag[{i}]", t) for i, t in enumerate(tags)]),
@@ -502,7 +553,7 @@ class Converter:
             "featured": f["featured"],
             "startedAt": f["started_on"],
             "finishedAt": f["finished_on"],
-            "publishedAt": post["date_gmt"].replace(" ", "T") + "Z",
+            "publishedAt": self.when(item, post),
             "contractValue": f["contract_value"],
             "sortOrder": post["order"],
             "office": self.link(item, "post", f["office"]),
@@ -608,7 +659,7 @@ class Converter:
     def links(self, item: Item, name: str, kind: str, refs: list[Ref]) -> list[str]:
         """Every link that still goes somewhere, up to as many as the field takes."""
         good = list({one: (ref, one) for ref in reversed(refs) if (one := self.link(item, kind, ref))}.values())[::-1]
-        most = next(f for f in self.model[self.targets[tuple_of(item)][0]]["fields"] if f["id"] == name).get("max", len(good))
+        most = next(f for f in self.model[self.type_and_slug(*tuple_of(item))[0]]["fields"] if f["id"] == name).get("max", len(good))
         if len(good) > most:
             where = good[0][0].where.split("[")[0]
             records = self.site.posts if kind == "post" else self.site.terms
@@ -625,7 +676,10 @@ class Converter:
         media = self.stored(item, ref, accept) if ref else None
         if not media:
             return None
-        return f"asset:{media.asset['slug']}" if self.asset_ids is None else self.asset_ids[ref.id]
+        if self.asset_ids is None:
+            return f"asset:{media.asset['slug']}"
+        # A file that only a draft uses is on the draft's branch, so it is missing while another is loaded.
+        return self.asset_ids[ref.id] if not item.branch else self.asset_ids.get(ref.id, "")
 
     def stored(self, item: Item, ref: Ref, accept: str | tuple[str, ...]) -> Item | None:
         """The file as an asset, or nothing and a note. Only a file that something uses is uploaded."""
@@ -635,7 +689,11 @@ class Converter:
             return None
         media = self.item("attachment", found)
         if media.asset is None and not media.notes:
+            media.branch = item.branch
             self.keep(media, found)
+        item.files.add(ref.id)
+        if not item.branch:
+            media.branch = ""
         name = Path(found["original"]).name
         if media.asset is None:
             item.note("reported", media.notes[0]["pattern"], ref.where, f"{name}: {media.notes[0]['why']}")
@@ -680,9 +738,15 @@ class Converter:
         for item in self.items.values():
             if not item.entry:
                 continue
-            problems += [f"{item.source} ({item.title}): {p}" for p in refusals(self.model, item.entry["type"], item.entry["body"])]
+            refused = refusals(self.model, item.entry["type"], item.entry["body"])
+            if refused and item.branch:
+                # Somebody stopped halfway. That is what a draft is, and not a mistake in here.
+                item.entry, item.branch, item.outcome = None, "", "reported"
+                item.note("reported", "STATE-01", "post_status", f"There is not enough of it to load: {', '.join(refused)}. It was left behind.")
+                continue
+            problems += [f"{item.source} ({item.title}): {p}" for p in refused]
             problems += [f"{item.source} ({item.title}): {p}" for p in self.leftovers(item.entry["body"])]
-            for path in item.entry["body"].get("path", {}).values():
+            for path in item.entry["body"].get("path", {}).values() if not item.branch else []:
                 if path in paths:
                     problems.append(f"{item.source} and {paths[path]} both have the path {path}")
                 paths[path] = item.source
@@ -702,15 +766,20 @@ def is_public(record: dict[str, Any]) -> bool:
     return record.get("status", "publish") == "publish" and not record.get("has_password")
 
 
+def is_waiting(record: dict[str, Any]) -> bool:
+    """Whether somebody means to publish it: a draft, one to be approved, or one with a day set."""
+    return record.get("status") in ("draft", "pending", "future") and not record.get("has_password")
+
+
 def later(record: dict[str, Any]) -> str | None:
     """What this does not handle yet, by name. The report counts it, and nothing pretends it moved."""
-    if record.get("status") in ("draft", "pending", "future"):
-        return f"{record['status']} {record['type']}"
     # A page is made of parts, and so is an Elementor page. A post here is one body, and it is not.
     return f"Elementor {record['type']}" if is_built(record) and record["type"] != "page" else None
 
 
 def first_words(post: dict[str, Any]) -> str:
+    if not post["blocks"]:
+        return ""
     return re.split(r"(?<=[.!?])\s", to_text(post["blocks"][0]["html"]))[0].rstrip(".")
 
 

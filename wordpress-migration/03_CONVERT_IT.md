@@ -3,9 +3,9 @@
 This takes the content out of WordPress and gives it types. It needs no Coho account, so you
 can get it right before anything is loaded anywhere.
 
-It covers the posts, the pages, the terms, the firm's portfolio, the menus, and the redirects.
-Drafts and the site's settings come next, and until then the report counts the drafts as not
-handled.
+It covers the posts, the pages, the terms, the firm's portfolio, the menus, the redirects, the
+site's settings, and what is not published yet. The contact form comes next, and until then the
+report counts it as not handled.
 
 ```bash
 make extract
@@ -49,6 +49,8 @@ draws it, or how many columns the photos are in.
 | A list that builds itself, such as the latest posts | A component with the list's settings |
 | An author, who is a login | A person |
 | The menus | One entry, with items inside items |
+| The options page, the tagline, and the footer | One entry, `siteSettings` |
+| A draft, or a post with a day set | An entry on a branch of its own |
 | A redirect rule | An entry, with an old address and a new one |
 
 ## Bodies
@@ -139,6 +141,58 @@ The rules in [`migrate/redirects.py`](migrate/redirects.py) read the Redirection
 Yoast, Rank Math, and web servers keep theirs elsewhere, and need a few lines of their own in
 the extractor.
 
+## Settings
+
+What a WordPress site says on every page is in several places. Its name and tagline are in
+Settings, the phone number is on an options page that a developer made, and the footer is
+widgets. The parts that are content become one entry, `siteSettings`:
+
+| In WordPress | In `siteSettings` |
+|---|---|
+| The name and the tagline | The same |
+| The options page: phone, email, notice, and social links | A field each |
+| A text widget with the office's address typed into it | A reference to the office |
+| A widget with the small print | `footerText` |
+| A widget that lists the latest posts | Nothing. The new site decides whether it has one |
+| The SEO plugin's title templates | Nothing. They are a line in the new site's layout |
+| An option that is damaged | Nothing, and a line in the report |
+
+The address is the one to look at. It was typed in twice, so one day the firm would have moved
+and only one of them would have changed.
+
+The names on your options page are your own. Put them in `FIELDS`, in
+[`migrate/settings.py`](migrate/settings.py), and add a field to the type for each. One that is
+not there is in the report.
+
+## What is not published yet
+
+Six things on the site are drafts, are waiting for somebody to approve them, or have a day set.
+In WordPress they are among the published ones, with a status. In Coho **each is on a branch of
+its own**, and the branch's name says what the status was:
+
+```
+draft/how-many-gullies-is-too-many
+pending/our-team
+scheduled/2030-12-02-before-the-frost
+```
+
+So nothing unfinished can be published by accident, and each can be finished, looked at, and
+merged by itself. Merging it is what publishing it was. [Step 4](04_LOAD_IT.md) makes the
+branches.
+
+Three things are different, and the report says so for each:
+
+- **Coho has no timer.** WordPress would have published a scheduled post by itself. Here
+  somebody merges it on the day, so put the day in a calendar.
+- **A draft has no real date.** WordPress sets it when the post is published. The entry has the
+  date on the draft, so change `publishedAt` before you merge it.
+- **The month in a draft's address is the draft's**, for the same reason. Look at `path` too.
+
+A draft with too little in it to be a post stays in WordPress, and is in the report. Before you
+start, go through the drafts and delete the ones that nobody will finish. Old sites have a lot.
+
+A private page, or one with a password, is not a draft. It is left behind, for a person to decide.
+
 ## Convert
 
 [`migrate/convert.py`](migrate/convert.py) has one function a type. This is the file to change
@@ -159,7 +213,7 @@ A row that no definition claims is always in the report. Nothing is dropped in s
 ## Report
 
 ```
-125 converted, 52 adapted, 32 reported, 9 excluded
+126 converted, 59 adapted, 33 reported, 10 excluded
   The gully pot does one job: [/spall_qoute]: Nothing answers to this name. It said [/spall_qoute]. The words around it were kept.
   Fog: the image: It is on photos.example.net, and could go at any time. It still points there.
   Client area: post_status: It is not public, so it was left behind. A person decides.
@@ -167,7 +221,7 @@ A row that no definition claims is always in the report. Nothing is dropped in s
   Weir Street roundabout: related_projects: 4 where the field takes 3. Left off: “Elm Street culvert”.
 ```
 
-These are some of the 32. They are decisions, and a script should not make them. `data/report.html` lists every item,
+These are some of the 33. They are decisions, and a script should not make them. `data/report.html` lists every item,
 with a link to its edit screen in WordPress. Fix what you can there, and run it again.
 
 It ends with the old addresses that nothing answers at. Here there are two, both for tags that
@@ -176,6 +230,6 @@ nothing had.
 ## Check
 
 `make check` compares the result with [`expected/`](expected), one file for each entry, short
-enough to read. Three of the posts are also in the blog samples, typed in by hand, and they have
+enough to read, with the drafts in a folder of their own. Three of the posts are also in the blog samples, typed in by hand, and they have
 to come out the same. Change `convert.py` or `bodies.py` and it tells you which entries changed. If you meant it, `make expect` writes them
 again, and the diff is what you review.

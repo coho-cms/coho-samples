@@ -1,0 +1,8 @@
+{
+  "_name": "Social link",
+  "kind": "component",
+  "fields": [
+    { "id": "label", "name": "Label", "type": "text", "required": true, "localized": true, "max": 80 },
+    { "id": "url", "name": "Address", "type": "text", "required": true, "max": 500 }
+  ]
+}

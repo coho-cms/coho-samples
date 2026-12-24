@@ -175,7 +175,8 @@ class Redirects:
     def short_links(self) -> None:
         """`/?p=106` answers for any post, so there is one for each that the site itself used."""
         for query, number in sorted(self.converter.by_number.items()):
-            self.make(f"/?{query}", self.site.path_of(self.site.posts[number]), "A link by number, which the site had in a body.")
+            path = self.site.path_of(self.site.posts[number])
+            self.make(f"/?{query}", path if path in self.there else None, "A link by number, which the site had in a body.")
 
     def entries(self, kind: str) -> list[tuple[dict[str, Any], str]]:
         """Each post that became an entry, and its address."""

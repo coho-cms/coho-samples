@@ -5,16 +5,19 @@ namespace App;
 use App\Content\BlogPost;
 use App\Content\Category;
 use App\Content\Coho;
+use App\Content\Address;
 use App\Content\NavItem;
+use App\Content\Office;
 use App\Content\Project;
+use App\Content\SocialLink;
 use Closure;
 use Coho\Delivery\Entry;
 use Coho\Delivery\TypeReader;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * The questions this site asks of the content: what is at an address, what is in a list, and
- * what is in a menu.
+ * The questions this site asks of the content: what is at an address, what is in a list, what is
+ * in a menu, and what is on every page.
  */
 final class Library
 {
@@ -93,6 +96,40 @@ final class Library
         });
 
         return $menus[$name] ?? [];
+    }
+
+    /**
+     * What every page says: the site's name, the notice, and how to find the firm.
+     *
+     * @return array{
+     *     name: string, tagline: ?string, notice: ?string, phone: ?string, email: ?string,
+     *     office: array{title: string, address: ?string, lines: list<string>}|null,
+     *     elsewhere: list<array{label: string, address: string}>, footer: string,
+     * }
+     */
+    public function settings(): array
+    {
+        return self::kept('settings', function (): array
+        {
+            // Depth 1 brings the office, whose address is its own and not a copy.
+            $settings = $this->coho->siteSettings->get(depth: 1);
+            $office = $settings->office instanceof Office ? $settings->office : null;
+
+            return [
+                'name' => $settings->name ?? config('app.name'),
+                'tagline' => $settings->tagline,
+                'notice' => $settings->showNotice === true ? $settings->notice : null,
+                'phone' => $settings->phone,
+                'email' => $settings->email,
+                'office' => $office === null ? null : [
+                    'title' => Site::title($office),
+                    'address' => Site::path($office),
+                    'lines' => array_values(array_filter(array_map(fn (Address $each): ?string => $each->street, $office->address))),
+                ],
+                'elsewhere' => array_map(fn (SocialLink $link): array => ['label' => $link->label ?? $link->url, 'address' => $link->url], $settings->socialLinks),
+                'footer' => (string) Site::prose($settings, $settings->footerText),
+            ];
+        });
     }
 
     /**

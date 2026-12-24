@@ -1,0 +1,20 @@
+{
+  "branch": "draft/how-many-gullies-is-too-many",
+  "type": "blogPost",
+  "slug": "how-many-gullies-is-too-many",
+  "fields": {
+    "_name": "How many gullies is too many",
+    "path": {
+      "en-US": "/2026/11/how-many-gullies-is-too-many/"
+    },
+    "title": {
+      "en-US": "How many gullies is too many"
+    },
+    "body": {
+      "en-US": "Ask the county. TODO: numbers from Tom."
+    },
+    "layout": "standard",
+    "publishedAt": "2026-11-02T16:00:00Z",
+    "author": "entry:tom-okafor"
+  }
+}

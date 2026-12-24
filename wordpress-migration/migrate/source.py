@@ -72,7 +72,7 @@ class Site:
         return self.files.get(path.removeprefix(self.uploads)) if self.is_here(url) else None
 
     def path_of(self, record: dict[str, Any]) -> str:
-        return urlsplit(record["url"]).path or "/"
+        return urlsplit(record.get("planned_url") or record["url"]).path or "/"
 
 
 class Fields:

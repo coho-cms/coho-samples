@@ -57,7 +57,19 @@ final class Extract
             'sticky' => array_map('intval', (array) get_option('sticky_posts', [])),
             // Brackets are only a shortcode when something answers to the name.
             'shortcodes' => array_keys($GLOBALS['shortcode_tags']),
-            'options' => (object) $this->options(),
+            'tagline' => (string) get_option('blogdescription'),
+            // The site's own options page, as an item with custom fields, which is how it is kept.
+            'settings' => $this->settings(),
+            // What is in the theme's footer and sidebars.
+            'widgets' => $this->widgets(),
+            // The SEO plugin's, for a title or a description that nobody wrote.
+            'templates' => (object) array_filter(
+                (array) get_option('wpseo_titles', []),
+                fn (mixed $value, string $key): bool => is_string($value) && str_contains($value, '%%') && preg_match('/^(title|metadesc)-/', $key) === 1,
+                ARRAY_FILTER_USE_BOTH
+            ),
+            // Named, and not read: an option can hold anything, and some hold a key to something.
+            'damaged_options' => $this->damagedOptions(),
         ]);
     }
 
@@ -74,19 +86,65 @@ final class Extract
         return $archives;
     }
 
-    /** What the site's own options pages hold, which shortcodes and templates print. */
-    private function options(): array
+    /** What the options pages hold. Each value has a partner row that names its definition, as on a post. */
+    private function settings(): array
     {
-        $values = [];
+        global $wpdb;
+
+        $keys = [];
         foreach (function_exists('acf_get_options_pages') ? (acf_get_options_pages() ?: []) : [] as $page) {
-            foreach (acf_get_field_groups(['options_page' => $page['menu_slug']]) as $group) {
-                foreach (acf_get_fields($group) ?: [] as $field) {
-                    $values[$field['name']] = get_option("options_{$field['name']}");
-                }
+            array_push($keys, ...$this->groupsFor(['options_page' => $page['menu_slug']]));
+        }
+        $rows = [];
+        foreach ($keys === [] ? [] : $wpdb->get_results("SELECT option_name, option_value FROM $wpdb->options WHERE option_name LIKE 'options\\_%' OR option_name LIKE '\\_options\\_%'") as $row) {
+            $rows[preg_replace('/^(_?)options_/', '$1', $row->option_name)] = [$row->option_value];
+        }
+        foreach ($rows as $key => $values) {
+            if (isset($rows["_$key"]) && (acf_get_field($rows["_$key"][0])['type'] ?? '') === 'password') {
+                unset($rows[$key]);
             }
         }
 
-        return $values;
+        return ['fields' => array_values(array_unique($keys))] + $this->meta($rows);
+    }
+
+    /** The widgets in the places that the theme has, in order. One that is put away is on no page. */
+    private function widgets(): array
+    {
+        $widgets = [];
+        foreach (wp_get_sidebars_widgets() as $sidebar => $ids) {
+            foreach (isset($GLOBALS['wp_registered_sidebars'][$sidebar]) ? (array) $ids : [] as $id) {
+                if (preg_match('/^(.+)-(\d+)$/', $id, $match) !== 1) {
+                    continue;
+                }
+                $settings = (array) (((array) get_option("widget_{$match[1]}", []))[(int) $match[2]] ?? []);
+                // The three that hold words keep them under three names.
+                $words = (string) ($settings['content'] ?? $settings['text'] ?? '');
+                $widgets[] = [
+                    'type' => $match[1],
+                    'sidebar' => $sidebar,
+                    'title' => (string) ($settings['title'] ?? ''),
+                    'html' => $match[1] === 'text' ? wpautop($words) : ($match[1] === 'block' ? do_blocks($words) : $words),
+                ];
+            }
+        }
+
+        return $widgets;
+    }
+
+    /** @return list<string> */
+    private function damagedOptions(): array
+    {
+        global $wpdb;
+
+        $names = [];
+        foreach ($wpdb->get_results("SELECT option_name, option_value FROM $wpdb->options WHERE option_name NOT LIKE '%\\_transient\\_%' ORDER BY option_name") as $row) {
+            if (is_serialized($row->option_value) && $row->option_value !== 'b:0;' && maybe_unserialize($row->option_value) === false) {
+                $names[] = $row->option_name;
+            }
+        }
+
+        return $names;
     }
 
     private function users(): void
@@ -188,6 +246,8 @@ final class Extract
                 'parent' => (int) $post->post_parent,
                 'order' => (int) $post->menu_order,
                 'url' => (string) get_permalink($id),
+                // What the address would be, which WordPress shows on the edit screen.
+                'planned_url' => in_array($post->post_status, ['draft', 'pending', 'future'], true) ? $this->planned($id) : null,
                 'terms' => (object) $terms,
                 'content' => $post->post_content,
                 // Counted, and not read: a revision holds words that somebody took out.
@@ -197,6 +257,14 @@ final class Extract
                 'fields' => $this->groupsFor(['post_id' => $id, 'post_type' => $post->post_type]),
             ] + $this->meta(get_post_meta($id)));
         }
+    }
+
+    private function planned(int $id): string
+    {
+        require_once ABSPATH . 'wp-admin/includes/post.php';
+        [$address, $name] = get_sample_permalink($id);
+
+        return str_replace(['%postname%', '%pagename%'], $name, $address);
     }
 
     /**

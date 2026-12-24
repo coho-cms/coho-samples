@@ -49,3 +49,13 @@ What surprised us while building this, for whoever writes it up.
   them, out of date. `_elementor_edit_mode` says which of the two is shown.
 - **Looking at a site changes it.** Elementor saves its styles, WordPress saves what it found out
   about a film, and the redirect plugin keeps a log. `make test` leaves those rows out.
+- **One branch for all the drafts would be a trap.** Coho merges a branch, and not some of its
+  entries, so the first draft to be finished would have waited for the last.
+- **WordPress knows a draft's address and does not say.** `get_permalink` gives `/?p=6010`, and
+  the edit screen shows the real one. `get_sample_permalink` is what the edit screen asks.
+- **A draft has no date in GMT.** The column has zeros in it until the post is published. A
+  program that reads it gets the year 0, or an error.
+- **The same address was in the footer and on the office's page.** It was typed twice, and
+  nothing in WordPress connects the two.
+- **Point the site at a draft's branch and you have a preview.** We did not plan that. It is one
+  setting, and no code.

@@ -1,0 +1,26 @@
+{
+  "branch": "scheduled/2030-12-02-before-the-frost",
+  "type": "blogPost",
+  "slug": "before-the-frost",
+  "fields": {
+    "_name": "Before the frost",
+    "path": {
+      "en-US": "/2030/12/before-the-frost/"
+    },
+    "title": {
+      "en-US": "Before the frost"
+    },
+    "body": {
+      "en-US": "Three things to look at while you can still feel your hands."
+    },
+    "layout": "standard",
+    "publishedAt": "2030-12-02T15:00:00Z",
+    "author": "entry:priya-shah",
+    "categories": [
+      "entry:field-notes"
+    ],
+    "tags": [
+      "entry:winter"
+    ]
+  }
+}

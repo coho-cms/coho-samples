@@ -1,0 +1,19 @@
+{
+  "branch": "draft/office-news-3",
+  "type": "blogPost",
+  "slug": "office-news-3",
+  "fields": {
+    "_name": "Office news (#6011)",
+    "path": {
+      "en-US": "/2026/11/office-news-3/"
+    },
+    "title": {
+      "en-US": "Office news"
+    },
+    "body": {
+      "en-US": "The kettle."
+    },
+    "layout": "standard",
+    "publishedAt": "2026-11-09T16:00:00Z"
+  }
+}

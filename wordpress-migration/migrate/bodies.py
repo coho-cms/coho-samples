@@ -237,7 +237,7 @@ class Bodies:
 
     def phone(self, item: Item) -> str:
         item.note("adapted", "BODY-05", "[spall_phone]", "It printed the number from the site's settings. The number is written in now.")
-        return html.escape(self.site.info["options"]["phone"])
+        return html.escape(str(self.site.info["settings"]["meta"]["phone"]))
 
     def form(self, item: Item, attributes: dict[str, str], where: str) -> str:
         item.note("reported", "APP-02", where, f"A form goes here: “{attributes.get('title', '')}”. Coho does not take answers, so build it in the new site or a form service.")

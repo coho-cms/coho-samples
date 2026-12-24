@@ -1,0 +1,41 @@
+{
+  "type": "siteSettings",
+  "slug": "site-settings",
+  "fields": {
+    "_name": "Site settings",
+    "name": {
+      "en-US": "Spall & Ravel Associates"
+    },
+    "tagline": {
+      "en-US": "Junctions, drains, and small structures"
+    },
+    "phone": "555-0142",
+    "email": "enquiries@example.com",
+    "showNotice": true,
+    "notice": {
+      "en-US": "Weir Street is closed on Sunday morning. That is us."
+    },
+    "socialLinks": [
+      {
+        "_id": "socialLinks-0",
+        "_type": "socialLink",
+        "label": {
+          "en-US": "LinkedIn"
+        },
+        "url": "https://social.example/company/spall-ravel"
+      },
+      {
+        "_id": "socialLinks-1",
+        "_type": "socialLink",
+        "label": {
+          "en-US": "Photographs of drains"
+        },
+        "url": "https://photos.example.net/spall-ravel"
+      }
+    ],
+    "office": "entry:head-office",
+    "footerText": {
+      "en-US": "© Spall & Ravel Associates. Registered in the usual place."
+    }
+  }
+}

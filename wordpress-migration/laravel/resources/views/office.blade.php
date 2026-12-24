@@ -19,7 +19,7 @@
             @endforeach
         @endforeach
         @if ($office->phone !== null)
-            <div><dt>Phone</dt><dd><a href="tel:{{ preg_replace('/[^+\d]/', '', $office->phone) }}">{{ $office->phone }}</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="{{ Site::tel($office->phone) }}">{{ $office->phone }}</a></dd></div>
         @endif
     </dl>
     @include('parts.projects', ['heading' => 'Projects from here'])
