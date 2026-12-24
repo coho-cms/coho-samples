@@ -4,10 +4,12 @@
   "fields": {
     "_name": "Traffic",
     "path": {
-      "en-US": "/services/traffic/"
+      "en-US": "/services/traffic/",
+      "de-DE": "/de/leistungen/verkehr/"
     },
     "title": {
-      "en-US": "Traffic"
+      "en-US": "Traffic",
+      "de-DE": "Verkehr"
     },
     "parent": "entry:services",
     "sortOrder": 1,
@@ -16,7 +18,8 @@
         "_id": "sections-0",
         "_type": "richText",
         "body": {
-          "en-US": "Most traffic problems are junction problems. The road between two junctions is rarely what is slow.\n\nWe count, we model, and then we go and stand there."
+          "en-US": "Most traffic problems are junction problems. The road between two junctions is rarely what is slow.\n\nWe count, we model, and then we go and stand there.",
+          "de-DE": "Die meisten Verkehrsprobleme sind Knotenpunktprobleme. Langsam ist selten die Straße dazwischen.\n\nWir zählen, wir rechnen, und dann stellen wir uns hin und schauen zu."
         }
       },
       {

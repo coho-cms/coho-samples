@@ -47,7 +47,7 @@ class EnquiryController extends Controller
         }
 
         $answers = $request->input('answers');
-        $checked = Validator::make(['answers' => is_array($answers) ? $answers : []], self::rules($form), self::MESSAGES);
+        $checked = Validator::make(['answers' => is_array($answers) ? $answers : []], self::rules($form), array_map(__(...), self::MESSAGES));
         if ($checked->fails())
         {
             return self::back($request)->withErrors($checked, $form->id);
@@ -56,13 +56,13 @@ class EnquiryController extends Controller
         $from = "enquiry {$request->ip()}";
         if (RateLimiter::tooManyAttempts($from, self::A_MINUTE))
         {
-            return self::refused($request, 'You have sent several of these in a minute. Wait for one, and send this again.');
+            return self::refused($request, __('You have sent several of these in a minute. Wait for one, and send this again.'));
         }
         if (!$this->deliver($form, $request, $checked->validated()['answers'] ?? []))
         {
             $phone = $this->library->settings()['phone'];
 
-            return self::refused($request, 'This could not be sent. Try again' . ($phone === null ? '.' : ", or ring us on {$phone}."));
+            return self::refused($request, $phone === null ? __('This could not be sent. Try again.') : __('This could not be sent. Try again, or ring us on :phone.', ['phone' => $phone]));
         }
         RateLimiter::increment($from);
 
@@ -80,7 +80,7 @@ class EnquiryController extends Controller
     private function form(Request $request): ?Form
     {
         $route = $this->library->routes()[rawurldecode($request->getPathInfo())] ?? null;
-        $page = $route === null ? null : $this->coho->byId($route['id'], depth: 1);
+        $page = $route === null ? null : $this->coho->byId($route['id'], depth: 1, locale: $route['locale']);
         foreach ($page instanceof Page ? $page->sections : [] as $section)
         {
             if ($section instanceof FormLink && $section->form instanceof Form && $section->form->id === self::id($request))

@@ -25,7 +25,6 @@
         <env name="COHO_ACCOUNT" value="acme"/>
         <env name="COHO_PROJECT" value="blog"/>
         <env name="COHO_REF" value="dev"/>
-        <env name="COHO_LOCALE" value="en-US"/>
         <env name="COHO_PREVIEW_TOKEN" value="coho_pt_test"/>
         <env name="COHO_DELIVERY_URL" value=""/>
         <env name="COHO_DELIVERY_KEY" value=""/>

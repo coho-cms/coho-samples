@@ -146,23 +146,26 @@ class Redirects:
 
     def lists(self) -> None:
         """Lists of posts and projects by something that has no page of its own now."""
-        path_of = {number: path for path, number in self.there.items()}
+        places, own = self.converter.places(), self.site.language
         for number, user in self.site.users.items():
-            if user["url"]:
-                person = path_of.get(self.converter.entry_id("user", number))
-                self.make(self.site.path_of(user), person or self.whole("post"), "The list of what one login wrote.")
+            for tag, url in user["pages"].items():
+                person = places.get((self.converter.entry_id("user", number), tag))
+                self.make(self.site.path_of({"url": url}), person or self.whole("post", tag), "The list of what one login wrote.")
         for number, term in self.site.terms.items():
             if not term["url"] or term["type"] == "nav_menu":
                 continue
-            address = self.site.path_of(term)
-            if ("term", number) in self.converter.same:
-                self.make(address, path_of.get(self.converter.entry_id("term", number)), f"The tag {plain(term['name'])!r} is one with another.")
-            elif term["count"] and ("term", number) not in self.converter.targets and term["type"] in WHOLE:
-                self.make(address, self.whole(WHOLE[term["type"]]), "A list of some of them. The whole list has them all.")
+            address, tag = self.site.path_of(term), term.get("language") or own
+            translates = ("term", number) in self.converter.languages.leader
+            if ("term", number) in self.converter.same and not translates:
+                self.make(address, places.get((self.converter.entry_id("term", number), tag)), f"The tag {plain(term['name'])!r} is one with another.")
+            elif (term["count"] or translates) and ("term", number) not in self.converter.targets and term["type"] in WHOLE:
+                self.make(address, self.whole(WHOLE[term["type"]], tag), "A list of some of them. The whole list has them all.")
 
-    def whole(self, post_type: str) -> str | None:
+    def whole(self, post_type: str, tag: str) -> str | None:
         if post_type == "post":
             front = self.site.posts.get(self.site.info["posts_page"])
+            if front and tag != self.site.language:
+                front = self.site.posts.get((front.get("translations") or {}).get(tag, 0), front)
             return self.site.path_of(front) if front else "/"
         archive = self.site.info["archives"].get(post_type)
         return self.site.path_of(archive) if archive else None

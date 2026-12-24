@@ -4,6 +4,7 @@
  * The commands that build the site and check it:
  *
  *     wp spall seed    write every item, in the order the firm wrote them
+ *     wp spall languages, and then `wp spall german`: the German half, which came later
  *     wp spall keys    every item's key, with where it is, as JSON
  *     wp spall item    one item's rows, by its key, as JSON
  *     wp spall test    whether each pattern is stored the way the catalog says
@@ -20,6 +21,7 @@ require __DIR__ . '/blocks.php';
 require __DIR__ . '/Clock.php';
 require __DIR__ . '/Seeder.php';
 require __DIR__ . '/Site.php';
+require __DIR__ . '/German.php';
 require __DIR__ . '/Report.php';
 
 \WP_CLI::add_command('spall seed', function (): void {
@@ -32,6 +34,16 @@ require __DIR__ . '/Report.php';
     $seeder->run();
     (new Site($seeder))->run();
     \WP_CLI::success(sprintf('Seeded %d items in %.1f seconds.', count(Report::keys()), microtime(true) - $started));
+});
+
+\WP_CLI::add_command('spall languages', function (): void {
+    German::languages();
+});
+
+\WP_CLI::add_command('spall german', function (): void {
+    $seeder = new Seeder([require __DIR__ . '/eras/2024-german.php']);
+    (new German($seeder, new Site($seeder)))->run();
+    \WP_CLI::success(sprintf('Added the German half. There are %d items now.', count(Report::keys())));
 });
 
 \WP_CLI::add_command('spall keys', function (): void {

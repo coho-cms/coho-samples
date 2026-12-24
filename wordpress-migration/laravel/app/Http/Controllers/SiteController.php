@@ -59,7 +59,7 @@ class SiteController extends Controller
         }
 
         // Depth 1 brings what the entry links to: an author, a team, a shared section.
-        $entry = $this->coho->byId($routes[$path]['id'], depth: 1);
+        $entry = $this->coho->byId($routes[$path]['id'], depth: 1, locale: $routes[$path]['locale']);
         $view = match (true)
         {
             $entry instanceof Page => $this->page($entry, $number),
@@ -78,6 +78,7 @@ class SiteController extends Controller
             'above' => $this->library->above($path),
             // The entry's own address, whatever was asked for, and a later page of a list is itself.
             'canonical' => Site::path($entry) . ($number > 1 ? "page/{$number}/" : ''),
+            'translations' => $this->library->translations($entry->id),
         ]);
     }
 
@@ -108,7 +109,7 @@ class SiteController extends Controller
         }
         abort_if($number > max([1, ...array_map(fn (Listing $list): int => $list->pages, array_values($lists))]), 404);
 
-        return view('page', ['page' => $page, 'lists' => $lists]);
+        return view('page', ['page' => $page, 'lists' => $lists, 'isHome' => $page->path === $this->library->home()]);
     }
 
     /** A category: the posts in it, and the projects. A firm's sectors are categories too. */

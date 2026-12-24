@@ -11,10 +11,10 @@
     @if ($category->description !== null)
         <p class="lead">{{ $category->description }}</p>
     @endif
-    @include('parts.projects', ['heading' => 'Projects'])
+    @include('parts.projects', ['heading' => __('Projects')])
     @if ($list->posts !== [])
         @if ($projects !== [])
-            <h2>Field notes</h2>
+            <h2>{{ __('Field notes') }}</h2>
         @endif
         @include('parts.posts')
     @endif

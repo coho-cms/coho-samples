@@ -6,6 +6,7 @@
         "plugins": {
             "Contact Form 7": "6.2.6",
             "Elementor": "4.4.4",
+            "Polylang": "3.9.3",
             "Redirection": "5.10.1",
             "Secure Custom Fields": "6.9.13",
             "Yoast SEO": "29.1"
@@ -13,7 +14,7 @@
         "permalinks": "/%year%/%monthnum%/%postname%/",
         "time_zone": "America/Chicago",
         "language": "en-US",
-        "more_languages": "none found"
+        "more_languages": "Polylang: en, de"
     },
     "content": {
         "acf-field": {
@@ -46,23 +47,24 @@
         },
         "nav_menu_item": {
             "statuses": {
-                "publish": 17
+                "publish": 26
             },
             "registered": true,
             "in_rest_api": true
         },
         "office": {
             "statuses": {
-                "publish": 3
+                "publish": 4
             },
             "registered": true,
             "in_rest_api": true
         },
         "page": {
             "statuses": {
+                "draft": 1,
                 "pending": 1,
                 "private": 1,
-                "publish": 22
+                "publish": 31
             },
             "registered": true,
             "in_rest_api": true
@@ -72,7 +74,7 @@
                 "draft": 2,
                 "future": 2,
                 "pending": 1,
-                "publish": 30
+                "publish": 35
             },
             "registered": true,
             "in_rest_api": true
@@ -94,21 +96,21 @@
         },
         "team_member": {
             "statuses": {
-                "publish": 4
+                "publish": 5
             },
             "registered": true,
             "in_rest_api": true
         },
         "wp_block": {
             "statuses": {
-                "publish": 1
+                "publish": 2
             },
             "registered": true,
             "in_rest_api": true
         },
         "wpcf7_contact_form": {
             "statuses": {
-                "publish": 2
+                "publish": 3
             },
             "registered": true,
             "in_rest_api": false
@@ -117,50 +119,50 @@
     "bodies": {
         "kinds": {
             "wpcf7_contact_form": {
-                "classic": 2
+                "classic": 3
             },
             "elementor_library": {
                 "page builder": 1
             },
             "post": {
                 "classic": 18,
-                "classic and blocks": 1,
-                "blocks": 16
+                "classic and blocks": 2,
+                "blocks": 20
             },
             "page": {
                 "classic": 6,
-                "blocks": 15,
+                "blocks": 25,
                 "page builder": 3
             },
             "wp_block": {
-                "blocks": 1
+                "blocks": 2
             },
             "team_member": {
-                "blocks": 4
+                "blocks": 5
             },
             "office": {
-                "blocks": 3
+                "blocks": 4
             },
             "project": {
                 "blocks": 10
             }
         },
         "blocks": {
-            "core/paragraph": 63,
-            "core/block": 12,
-            "core/heading": 9,
-            "core/list-item": 5,
-            "core/image": 4,
-            "core/list": 2,
-            "core/group": 1,
-            "core/cover": 1,
-            "core/latest-posts": 1,
-            "core/query": 1,
-            "core/post-template": 1,
-            "core/post-title": 1,
-            "core/post-excerpt": 1,
-            "acf/call-to-action": 1,
-            "core/shortcode": 1,
+            "core/paragraph": 92,
+            "core/block": 17,
+            "core/heading": 15,
+            "core/list-item": 8,
+            "core/image": 5,
+            "core/list": 3,
+            "acf/call-to-action": 3,
+            "core/group": 2,
+            "core/cover": 2,
+            "core/latest-posts": 2,
+            "core/query": 2,
+            "core/post-template": 2,
+            "core/post-title": 2,
+            "core/post-excerpt": 2,
+            "core/shortcode": 2,
             "core/gallery": 1,
             "core/embed": 1,
             "core/buttons": 1,
@@ -171,15 +173,19 @@
             "core/html": 1
         },
         "blocks_with_no_saved_html": {
-            "core/latest-posts": 1,
-            "core/post-title": 1,
-            "core/post-excerpt": 1,
-            "acf/call-to-action": 1
+            "acf/call-to-action": 3,
+            "core/latest-posts": 2,
+            "core/post-title": 2,
+            "core/post-excerpt": 2
         },
         "reused_blocks": {
             "2001": {
                 "title": "Safety notice",
                 "uses": 12
+            },
+            "5151": {
+                "title": "Sicherheitshinweis",
+                "uses": 5
             }
         },
         "shortcodes": {
@@ -189,7 +195,7 @@
                 "closed_without_opening": 0
             },
             "contact-form-7": {
-                "uses": 2,
+                "uses": 3,
                 "code": "plugin contact-form-7",
                 "closed_without_opening": 0
             },
@@ -204,7 +210,7 @@
                 "closed_without_opening": 0
             },
             "spall_phone": {
-                "uses": 1,
+                "uses": 2,
                 "code": "theme spall-2014",
                 "closed_without_opening": 0
             },
@@ -214,7 +220,7 @@
                 "closed_without_opening": 1
             },
             "spall_quote": {
-                "uses": 3,
+                "uses": 4,
                 "code": "theme spall-2014",
                 "closed_without_opening": 0
             }
@@ -241,8 +247,8 @@
         },
         "links": {
             "own file, http://spallravel.example": 15,
-            "own page, https://spallravel.example": 7,
-            "own file, https://spallravel.example": 6,
+            "own page, https://spallravel.example": 14,
+            "own file, https://spallravel.example": 8,
             "own page, no address": 2,
             "own page, http://spallravel.example": 1,
             "own page, http://www.spallravel.example": 1,
@@ -259,42 +265,42 @@
                     "type": "group",
                     "group": "Office details",
                     "values": 0,
-                    "empty": 3
+                    "empty": 4
                 },
                 "address_city": {
                     "type": "text",
                     "group": "Office details",
-                    "values": 3,
+                    "values": 4,
                     "empty": 0
                 },
                 "address_country": {
                     "type": "text",
                     "group": "Office details",
-                    "values": 3,
+                    "values": 4,
                     "empty": 0
                 },
                 "address_postcode": {
                     "type": "text",
                     "group": "Office details",
-                    "values": 3,
+                    "values": 4,
                     "empty": 0
                 },
                 "address_street": {
                     "type": "text",
                     "group": "Office details",
-                    "values": 3,
+                    "values": 4,
                     "empty": 0
                 },
                 "is_head_office": {
                     "type": "true_false",
                     "group": "Office details",
-                    "values": 3,
+                    "values": 4,
                     "empty": 0
                 },
                 "phone": {
                     "type": "text",
                     "group": "Office details",
-                    "values": 3,
+                    "values": 4,
                     "empty": 0
                 },
                 "postal": {
@@ -564,13 +570,13 @@
                 "disciplines": {
                     "type": "checkbox",
                     "group": "Team member",
-                    "values": 4,
+                    "values": 5,
                     "empty": 0
                 },
                 "job_title": {
                     "type": "text",
                     "group": "Team member",
-                    "values": 4,
+                    "values": 5,
                     "empty": 0
                 },
                 "login": {
@@ -582,7 +588,7 @@
                 "years_experience": {
                     "type": "number",
                     "group": "Team member",
-                    "values": 4,
+                    "values": 5,
                     "empty": 0
                 }
             },
@@ -607,52 +613,56 @@
             }
         },
         "other_meta": {
-            "_additional_settings": 2,
+            "_additional_settings": 3,
             "_elementor_data": 3,
             "_elementor_data_last_editor": 3,
             "_elementor_edit_mode": 4,
             "_elementor_global_class_usage_indexed": 3,
             "_elementor_global_class_usage_indexed_preview": 3,
-            "_elementor_page_assets": 3,
             "_elementor_page_settings": 1,
             "_elementor_template_type": 4,
             "_elementor_version": 3,
-            "_fixture_key": 79,
-            "_form": 2,
-            "_hash": 2,
-            "_locale": 2,
-            "_mail": 2,
-            "_mail_2": 2,
-            "_messages": 2,
+            "_fixture_key": 98,
+            "_form": 3,
+            "_hash": 3,
+            "_locale": 3,
+            "_mail": 3,
+            "_mail_2": 3,
+            "_messages": 3,
             "_sections_layout_meta": 3,
-            "_thumbnail_id": 24,
+            "_thumbnail_id": 29,
             "_wp_desired_post_slug": 1,
-            "_wp_old_slug": 1,
+            "_wp_old_slug": 2,
             "_wp_page_template": 5,
             "_wp_trash_meta_status": 1,
             "_wp_trash_meta_time": 1,
             "_yoast_wpseo_canonical": 1,
             "_yoast_wpseo_focuskw": 1,
             "_yoast_wpseo_meta-robots-noindex": 2,
-            "_yoast_wpseo_metadesc": 43,
+            "_yoast_wpseo_metadesc": 46,
             "_yoast_wpseo_opengraph-image": 1,
             "_yoast_wpseo_opengraph-image-id": 1,
             "_yoast_wpseo_opengraph-title": 1,
             "_yoast_wpseo_primary_category": 1,
-            "_yoast_wpseo_title": 11,
+            "_yoast_wpseo_title": 12,
             "spall_sidebar_link": 1
         }
     },
     "terms": {
         "category": {
-            "terms": 8,
+            "terms": 12,
             "levels": 2,
-            "unused": 0,
+            "unused": 1,
             "registered": true,
-            "nearly_the_same": []
+            "nearly_the_same": [
+                [
+                    "Uncategorized",
+                    "Uncategorized"
+                ]
+            ]
         },
         "nav_menu": {
-            "terms": 2,
+            "terms": 4,
             "levels": 1,
             "unused": 0,
             "registered": true,
@@ -734,6 +744,12 @@
                     1003,
                     6011
                 ]
+            },
+            "team_member": {
+                "Anja Vogt": [
+                    5001,
+                    5120
+                ]
             }
         },
         "no_title": [
@@ -769,6 +785,10 @@
                 "post_tag 12",
                 "sector 26"
             ],
+            "entwaesserung": [
+                "page 5106",
+                "category 71"
+            ],
             "junctions": [
                 "category 5",
                 "sector 23"
@@ -782,6 +802,7 @@
             110
         ],
         "no_gmt_date": [
+            5110,
             6010,
             6011,
             6012,
@@ -801,6 +822,13 @@
                     4030
                 ]
             },
+            "Footer (Deutsch)": {
+                "items": 1,
+                "links_to": {
+                    "post_type": 1
+                },
+                "links_to_something_not_public": []
+            },
             "Main": {
                 "items": 11,
                 "links_to": {
@@ -810,6 +838,13 @@
                     "taxonomy": 1
                 },
                 "links_to_something_not_public": []
+            },
+            "Main (Deutsch)": {
+                "items": 8,
+                "links_to": {
+                    "post_type": 8
+                },
+                "links_to_something_not_public": []
             }
         },
         "widgets": {
@@ -817,7 +852,7 @@
             "footer": 3
         },
         "levels_of_pages": 3,
-        "old_addresses": 2,
+        "old_addresses": 3,
         "redirects": {
             "rules": 25,
             "by_pattern": 1,
@@ -835,12 +870,12 @@
             "canonical": 1,
             "focuskw": 1,
             "meta-robots-noindex": 2,
-            "metadesc": 43,
+            "metadesc": 46,
             "opengraph-image": 1,
             "opengraph-image-id": 1,
             "opengraph-title": 1,
             "primary_category": 1,
-            "title": 11
+            "title": 12
         },
         "titles_over_60": 2,
         "descriptions_over_160": 3,

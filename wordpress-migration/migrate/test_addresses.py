@@ -28,7 +28,7 @@ class Small(Site):
         for n, link in enumerate(links, 100):
             meta = {f"_menu_item_{k}": v for k, v in ({"type": "custom", "object": "custom", "object_id": str(n), "menu_item_parent": "0", "url": ""} | link).items() if k not in ("title", "menu")}
             self.posts[n] = self.page(n, link.get("title", ""), f"/?p={n}") | {"type": "nav_menu_item", "order": n, "meta": meta, "terms": {"nav_menu": [link.get("menu", 9)]}}
-        self.lists = {"/projects/"}
+        self.lists, self.languages = {"/projects/"}, ["en-US"]
         self.paths = {"/", "/fees/", "/projects/"}
 
     @staticmethod

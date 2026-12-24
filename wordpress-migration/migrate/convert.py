@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 from bodies import Bodies, before_more
 from elementor import is_built
 from forms import Forms
+from languages import Languages
 from markdown import to_text
 from menus import Menus
 from redirects import Redirects
@@ -78,6 +79,8 @@ class Item:
     asset: dict[str, Any] | None = None
     # The branch it waits on, if it was not published. What everybody can see has none.
     branch: str = ""
+    # The slug of the entry that this is a translation in, when it has none of its own.
+    into: str = ""
     # The files it uses, by number.
     files: set[int] = field(default_factory=set)
 
@@ -108,7 +111,10 @@ class Converter:
         self.items: dict[str, Item] = {}
         self.bodies = Bodies(self)
         self.forms = Forms(self)
-        # Things that are one thing: a tag typed twice, and a login with a page about its owner.
+        self.languages = Languages(self)
+        # What the item being converted is written in.
+        self.language = site.language
+        # Things that are one thing: a tag typed twice, a login with a page about its owner, and a translation.
         self.same: dict[tuple[str, int], tuple[str, int]] = {}
         # One space for every slug on a branch: types, entries, and assets.
         self.slugs: dict[str, str] = {slug: "a type" for slug in self.model}
@@ -140,6 +146,7 @@ class Converter:
             elif post["type"] == "elementor_library":
                 self.template(post)
         self.forms.run()
+        self.languages.join()
         self.name_them_apart()
         Menus(self).run()
         Settings(self).run()
@@ -154,7 +161,8 @@ class Converter:
     # NAMES
 
     def entry_id(self, kind: str, number: int | str) -> str:
-        kind, number = self.same.get((kind, number), (kind, number))
+        while (kind, number) in self.same:
+            kind, number = self.same[kind, number]
         return str(uuid.uuid5(NAMESPACE, f"wp:{self.site.host}:{kind}:{number}"))
 
     def slug_for(self, source: str, wanted: str, type_slug: str, number: int) -> str:
@@ -173,6 +181,7 @@ class Converter:
         # The same for what is not published. Nothing links to one of these, since it may never be there.
         self.unpublished: dict[tuple[str, int], tuple[str, str]] = {}
         self.wanted: dict[str, tuple[str, str]] = {}
+        self.languages.pair_up()
         self.pair_up()
         everything = [("term", r) for r in self.site.terms.values()] + [("post", r) for r in self.site.posts.values()]
         for wordpress, type_slug in TYPE_OF.items():
@@ -183,12 +192,15 @@ class Converter:
                     self.take(kind, record["id"], type_slug, self.wanted_slug(record))
         # After everything that is published, so that a draft never has a slug that a page needs.
         for post in self.site.posts.values():
-            if post["type"] in TYPE_OF and is_waiting(post) and not later(post):
+            if post["type"] in TYPE_OF and is_waiting(post) and not later(post) and ("post", post["id"]) not in self.same.keys() | self.languages.unfinished.keys():
                 slug = self.slug_for(f"post:{post['id']}", self.wanted_slug(post), TYPE_OF[post["type"]], post["id"])
                 self.unpublished["post", post["id"]] = (TYPE_OF[post["type"]], slug)
         for one, other in self.same.items():
-            if other in self.targets:
-                self.targets[one] = self.targets[other]
+            while other in self.same:
+                other = self.same[other]
+            for known in (self.targets, self.unpublished):
+                if other in known:
+                    known[one] = known[other]
 
     def take(self, kind: str, number: int, type_slug: str, wanted: str) -> None:
         source = f"{kind}:{number}"
@@ -198,7 +210,7 @@ class Converter:
 
     def wanted_slug(self, record: dict[str, Any]) -> str:
         """A page's is its whole path, since two pages may share the end of one."""
-        if record["type"] == "page" and record["id"] != self.site.info["front_page"]:
+        if record["type"] == "page" and not self.site.is_the("front_page", record):
             return slugify(self.site.path_of(record))
         # A slug in another script is kept percent-encoded, and the title may have a word to use.
         # A draft may have none yet, and WordPress says what it would be.
@@ -218,7 +230,8 @@ class Converter:
         """Tags whose names differ only by a space or a capital are one tag, the oldest of them."""
         first: dict[str, int] = {}
         for number, term in self.site.terms.items():
-            if term["type"] == "post_tag":
+            # A translation goes where the one it translates goes.
+            if term["type"] == "post_tag" and ("term", number) not in self.same:
                 name = " ".join(plain(term["name"]).lower().split())
                 if name in first:
                     self.same["term", number] = ("term", first[name])
@@ -226,6 +239,8 @@ class Converter:
         self.alike = {n for name, n in first.items() if f"{name}s" in first or name.endswith("s") and name[:-1] in first}
 
     def why_not(self, term: dict[str, Any]) -> str | None:
+        while ("term", term["id"]) in self.languages.leader:
+            term = self.site.terms[self.languages.leader["term", term["id"]][1]]
         if term["type"] == "category" and term["slug"] in NO_CATEGORY:
             return "It means that nobody chose a category."
         if term["type"] == "post_tag" and term["count"] == 0:
@@ -274,7 +289,11 @@ class Converter:
 
     def paths(self) -> dict[str, str]:
         """Every address that an entry has, and the entry's ID. What waits on a branch is at no address yet."""
-        return {path: i.entry["id"] for i in self.items.values() if i.entry and not i.branch for path in i.entry["body"].get("path", {}).values()}
+        return {path: number for (number, _), path in self.places().items()}
+
+    def places(self) -> dict[tuple[str, str], str]:
+        """Where an entry is in each language, by its ID and the language."""
+        return {(i.entry["id"], tag): path for i in self.items.values() if i.entry and not i.branch for tag, path in i.entry["body"].get("path", {}).items()}
 
     def later_paths(self) -> set[str]:
         return {self.site.path_of(p) for p in self.site.posts.values() if later(p) and p["url"]}
@@ -306,8 +325,9 @@ class Converter:
     def left_out(self, term: dict[str, Any]) -> bool:
         """Whether a term makes no entry, with its reason noted. A tag has notes of its own first."""
         item, number = self.item("term", term), term["id"]
-        others = [n for (_, n), (_, to) in self.same.items() if to == number and self.site.terms.get(n, {}).get("type") == "post_tag"]
-        if ("term", number) in self.same or others:
+        twice = {one: to for one, to in self.same.items() if one[0] == "term" and one not in self.languages.leader}
+        others = [n for (_, n), (_, to) in twice.items() if to == number]
+        if ("term", number) in twice or others:
             names = ", ".join(repr(self.site.terms[n]["name"]) for n in others or [self.same["term", number][1]])
             item.note("adapted", "TAX-01", "name", f"One tag with {names}. Everything that had either has the one that is left.")
         if number in self.alike:
@@ -316,11 +336,11 @@ class Converter:
         if why:
             item.outcome = "excluded"
             item.note("excluded", "TAX-01", "the term", why)
-        return why is not None or ("term", number) in self.same
+        return why is not None or ("term", number) in twice
 
     def people(self) -> None:
         """An author is a login in WordPress, and a person in Coho."""
-        pages = {int(p["meta"]["login"]): n for n, p in self.site.posts.items() if p["type"] == "team_member" and is_public(p) and p["meta"].get("login")}
+        pages = {int(p["meta"]["login"]): n for n, p in self.site.posts.items() if p["type"] == "team_member" and is_public(p) and p["meta"].get("login") and ("post", n) not in self.same}
         for number, user in self.site.users.items():
             source = f"user:{number}"
             item = self.items[source] = Item(source, "user", plain(user["name"]), user["meta"].get("_fixture_key", ""))
@@ -337,7 +357,7 @@ class Converter:
                 self.take("user", number, "teamMember", slugify(item.title))
                 item.entry = {
                     "id": self.entry_id("user", number), "kind": "entry", "type": "teamMember", "slug": self.targets["user", number][1],
-                    "body": {"_name": item.title, "path": self.words(self.site.path_of(user)), "fullName": item.title},
+                    "body": {"_name": item.title, "path": {tag: self.site.path_of({"url": url}) for tag, url in user["pages"].items()}, "fullName": item.title},
                 }
 
     def convert(self, kind: str, record: dict[str, Any], handler: Any) -> None:
@@ -347,6 +367,11 @@ class Converter:
             item.outcome = "excluded"
             item.note("excluded", "STATE-03", "post_status", "It is in the trash.")
             return
+        if (kind, record["id"]) in self.languages.unfinished:
+            first = self.site.posts[self.languages.unfinished[kind, record["id"]][1]]
+            item.outcome = "reported"
+            item.note("reported", "I18N-01", "post_status", f"It is “{plain(first['title'])}” in {self.languages.of(kind, record)}, and it is not published. That one is out, so it was left behind. Put the words in its entry, on a branch, when they are ready.")
+            return
         if is_waiting(record):
             self.wait(item, record)
         elif not is_public(record):
@@ -355,7 +380,11 @@ class Converter:
             item.note("reported", "STATE-02", "post_status", "It is not public, so it was left behind. A person decides.")
             return
         fields = Fields(self.site, record)
+        self.language = self.languages.of(kind, record)
         body = handler(item, record, fields)
+        self.language = self.site.language
+        if old := fields.raw("_wp_old_slug"):
+            item.note("adapted", "URL-03", "_wp_old_slug", f"Its address used to end in {old}. That one redirects.")
         for count, where, why in (
             (record.get("autosaves"), "the autosave", "Words that somebody typed and never published."),
             (record.get("revisions", 0) - record.get("autosaves", 0), "the revisions", "What it used to say. Keep the WordPress backup for that."),
@@ -386,6 +415,9 @@ class Converter:
         What is not published goes on a branch of its own, and its status is the branch's name. The
         branch is merged when it is ready, which is what publishing it was.
         """
+        while ("post", post["id"]) in self.languages.leader:
+            # A translation waits where the one it translates does.
+            post = self.site.posts[self.languages.leader["post", post["id"]][1]]
         slug = self.unpublished["post", post["id"]][1]
         if post["status"] == "future":
             item.branch = f"scheduled/{post['date'][:10]}-{slug}"
@@ -435,7 +467,7 @@ class Converter:
         template = f.raw("_wp_page_template")
         if template and template != "default":
             item.note("excluded", "TYPE-03", "_wp_page_template", f"It was drawn with {template}. How a page is drawn is the new site's to say.")
-        if post["id"] == self.site.info["posts_page"]:
+        if self.site.is_the("posts_page", post):
             item.note("excluded", "BODY-07", "body", "WordPress lists the posts here, and has never shown this body.")
             sections = [row("sections", 0, "contentList", contentType="blogPost")]
         else:
@@ -454,8 +486,6 @@ class Converter:
         summary = plain(post["excerpt"])
         if not summary and (summary := before_more(post) or ""):
             item.note("adapted", "BODY-09", "<!--more-->", "What came before it is the summary now, and is still in the body.")
-        if f.raw("_wp_old_slug"):
-            item.note("adapted", "URL-03", "_wp_old_slug", f"Its address used to end in {f.raw('_wp_old_slug')}. That one redirects.")
         tags = post["terms"].get("post_tag", [])
         for t in tags:
             if ("term", t) in self.same:
@@ -607,8 +637,8 @@ class Converter:
     # VALUES
 
     def words(self, text: str | None) -> dict[str, str] | None:
-        """A localized value. One language for now, and adding one changes nothing here."""
-        return {self.site.language: text} if text else None
+        """A localized value, in the language of the item being converted."""
+        return {self.language: text} if text else None
 
     def markdown(self, item: Item, rich: Rich | None) -> str:
         return self.bodies.markdown(item, rich.html, rich.where) if rich else ""

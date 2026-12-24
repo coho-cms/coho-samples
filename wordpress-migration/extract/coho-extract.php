@@ -26,11 +26,18 @@ final class Extract
     /** Posts WordPress and its plugins keep for themselves. Attachments have a kind of their own. */
     private const NOT_CONTENT = ['revision', 'attachment', 'customize_changeset', 'oembed_cache', 'custom_css', 'user_request', 'acf-field', 'acf-field-group'];
 
+    /** How Polylang keeps a language and who translates whom, which is written on each item in its place. */
+    private const POLYLANG = ['language', 'term_language', 'post_translations', 'term_translations'];
+
     /** @var array<string, true> the field groups already written */
     private array $groups = [];
 
+    /** @var array<string, \PLL_Language> each language by its tag, such as de-DE, with the default first. Empty when there is one. */
+    private array $languages = [];
+
     public function run(): void
     {
+        $this->languages();
         $this->site();
         $this->users();
         $this->terms();
@@ -39,12 +46,77 @@ final class Extract
         $this->redirects();
     }
 
+    /** Only Polylang is known here. WPML keeps the same things in a table of its own. */
+    private function languages(): void
+    {
+        foreach (function_exists('PLL') ? PLL()->model->get_languages_list() : [] as $language) {
+            $tag = $language->get_locale('display');
+            $this->languages = $language->is_default ? [$tag => $language] + $this->languages : $this->languages + [$tag => $language];
+        }
+    }
+
+    /**
+     * What an item is written in, and the number of each version of it, by language. One that
+     * nobody can translate has neither.
+     *
+     * @return array{language?: string, translations?: object}
+     */
+    private function spoken(string $kind, int $id): array
+    {
+        $model = $this->languages === [] ? null : PLL()->model->{$kind};
+        $language = $model?->get_language($id);
+        if (!$language) {
+            return [];
+        }
+        $versions = $model->get_translations($id);
+
+        return ['language' => $language->get_locale('display'), 'translations' => (object) array_filter(array_map(
+            fn (\PLL_Language $one): int => (int) ($versions[$one->slug] ?? 0), $this->languages
+        ))];
+    }
+
+    /**
+     * Words that are in no post, such as the tagline, in each language somebody has put them into.
+     *
+     * @param array<string, string> $words
+     * @return array<string, array<string, string>>
+     */
+    private function strings(array $words): array
+    {
+        $out = [];
+        foreach (array_slice($this->languages, 1) as $tag => $language) {
+            $known = new \PLL_MO();
+            $known->import_from_db($language);
+            $out[$tag] = array_filter(array_map(fn (string $text): string => $text === '' ? '' : $known->translate_if_any($text), $words));
+        }
+
+        return array_filter($out);
+    }
+
+    /** The menu in each place, by language. Polylang adds the language to the name of the place. */
+    private function menus(): array
+    {
+        $tags = array_flip(array_map(fn (\PLL_Language $one): string => $one->slug, $this->languages));
+        $menus = [];
+        foreach (array_filter(array_map('intval', get_nav_menu_locations())) as $place => $menu) {
+            [$name, $slug] = explode('___', $place) + [1 => ''];
+            $menus[$tags[$slug] ?? get_bloginfo('language')][$name] = $menu;
+        }
+
+        return $menus;
+    }
+
     private function site(): void
     {
+        $menus = $this->menus();
+        $name = (string) get_option('blogname');
+        $tagline = (string) get_option('blogdescription');
         $this->write('site', [
             'address' => untrailingslashit((string) get_option('home')),
-            'name' => (string) get_option('blogname'),
-            'language' => get_bloginfo('language'),
+            'name' => $name,
+            'language' => array_key_first($this->languages) ?? get_bloginfo('language'),
+            // Every language it is in, with the default first. Empty when there is only one.
+            'languages' => array_keys($this->languages),
             'time_zone' => wp_timezone_string(),
             'uploads' => wp_get_upload_dir()['baseurl'],
             // Two pages that are not only pages: the home page, and the one that lists the posts.
@@ -53,11 +125,13 @@ final class Extract
             // The lists WordPress makes with no page behind them, such as every project.
             'archives' => (object) $this->archives(),
             // Which menu the theme puts where. A menu in no place is on no page.
-            'menus' => (object) array_filter(array_map('intval', get_nav_menu_locations())),
+            'menus' => (object) ($menus[array_key_first($this->languages) ?? get_bloginfo('language')] ?? []),
+            'translated_menus' => (object) array_slice($menus, 1),
             'sticky' => array_map('intval', (array) get_option('sticky_posts', [])),
             // Brackets are only a shortcode when something answers to the name.
             'shortcodes' => array_keys($GLOBALS['shortcode_tags']),
-            'tagline' => (string) get_option('blogdescription'),
+            'tagline' => $tagline,
+            'translations' => (object) $this->strings(['name' => $name, 'tagline' => $tagline]),
             // The site's own options page, as an item with custom fields, which is how it is kept.
             'settings' => $this->settings(),
             // What is in the theme's footer and sidebars.
@@ -120,11 +194,17 @@ final class Extract
                 $settings = (array) (((array) get_option("widget_{$match[1]}", []))[(int) $match[2]] ?? []);
                 // The three that hold words keep them under three names.
                 $words = (string) ($settings['content'] ?? $settings['text'] ?? '');
+                $title = (string) ($settings['title'] ?? '');
+                $drawn = fn (string $words): string => $match[1] === 'text' ? wpautop($words) : ($match[1] === 'block' ? do_blocks($words) : $words);
                 $widgets[] = [
                     'type' => $match[1],
                     'sidebar' => $sidebar,
-                    'title' => (string) ($settings['title'] ?? ''),
-                    'html' => $match[1] === 'text' ? wpautop($words) : ($match[1] === 'block' ? do_blocks($words) : $words),
+                    'title' => $title,
+                    'html' => $drawn($words),
+                    'translations' => (object) array_map(
+                        fn (array $found): array => ['title' => $found['title'] ?? $title, 'html' => $drawn($found['html'] ?? $words)],
+                        $this->strings(['title' => $title, 'html' => $words])
+                    ),
                 ];
             }
         }
@@ -151,12 +231,19 @@ final class Extract
     {
         foreach (get_users(['orderby' => 'ID']) as $user) {
             $wrote = (int) count_user_posts($user->ID, 'post', true);
+            // The page of somebody's posts, which anybody can open. Nobody else has one. There is one for each language they wrote in.
+            $page = get_author_posts_url($user->ID);
+            $pages = $this->languages === [] && $wrote > 0 ? [get_bloginfo('language') => $page] : [];
+            foreach ($this->languages as $tag => $language) {
+                if (pll_count_posts($language->slug, ['author' => $user->ID, 'post_type' => 'post']) > 0) {
+                    $pages[$tag] = PLL()->links_model->switch_language_in_link($page, $language);
+                }
+            }
             $this->write('user', [
                 'id' => $user->ID,
                 'name' => $user->display_name,
                 'posts' => $wrote,
-                // The page of somebody's posts, which anybody can open. Nobody else has one.
-                'url' => $wrote > 0 ? get_author_posts_url($user->ID) : '',
+                'pages' => (object) $pages,
                 'meta' => (object) array_filter(['_fixture_key' => get_user_meta($user->ID, '_fixture_key', true)]),
             ]);
         }
@@ -172,6 +259,9 @@ final class Extract
                FROM $wpdb->terms t JOIN $wpdb->term_taxonomy x USING (term_id) ORDER BY t.term_id, x.taxonomy"
         );
         foreach ($terms as $term) {
+            if (in_array($term->taxonomy, self::POLYLANG, true)) {
+                continue;
+            }
             $registered = taxonomy_exists($term->taxonomy);
             $address = $registered ? get_term_link((int) $term->term_id, $term->taxonomy) : '';
             $this->write('term', [
@@ -184,7 +274,7 @@ final class Extract
                 'count' => (int) $term->count,
                 'url' => is_string($address) ? $address : '',
                 'fields' => $registered ? $this->groupsFor(['taxonomy' => $term->taxonomy]) : [],
-            ] + $this->meta(get_term_meta((int) $term->term_id)));
+            ] + $this->spoken('term', (int) $term->term_id) + $this->meta(get_term_meta((int) $term->term_id)));
         }
     }
 
@@ -225,7 +315,7 @@ final class Extract
         foreach ($this->rows("post_type NOT IN ($not) AND post_status <> 'auto-draft'") as $post) {
             $id = (int) $post->ID;
             $terms = [];
-            foreach (get_object_taxonomies($post->post_type) as $taxonomy) {
+            foreach (array_diff(get_object_taxonomies($post->post_type), self::POLYLANG) as $taxonomy) {
                 $ids = wp_get_object_terms($id, $taxonomy, ['fields' => 'ids', 'orderby' => 'term_id']);
                 if (is_array($ids) && $ids !== []) {
                     $terms[$taxonomy] = $ids;
@@ -255,7 +345,7 @@ final class Extract
                 'autosaves' => count(array_filter(wp_get_post_revisions($id, ['check_enabled' => false]), 'wp_is_post_autosave')),
                 'blocks' => $this->blocks(parse_blocks($post->post_content)),
                 'fields' => $this->groupsFor(['post_id' => $id, 'post_type' => $post->post_type]),
-            ] + $this->meta(get_post_meta($id)));
+            ] + $this->spoken('post', $id) + $this->meta(get_post_meta($id)));
         }
     }
 

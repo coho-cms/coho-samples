@@ -12,6 +12,9 @@
 <?php endif; ?>
 <header class="masthead"><div class="wrap">
   <a class="name" href="<?= esc_url(home_url('/')) ?>"><?php bloginfo('name'); ?></a>
+  <?php if (function_exists('pll_the_languages')) : ?>
+    <ul class="languages"><?php pll_the_languages(['hide_if_no_translation' => 1, 'hide_current' => 1]); ?></ul>
+  <?php endif; ?>
   <?php wp_nav_menu(['theme_location' => 'main', 'container' => 'nav', 'fallback_cb' => false]); ?>
 </div></header>
 <main><div class="wrap">

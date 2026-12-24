@@ -4,10 +4,12 @@
   "fields": {
     "_name": "Services",
     "path": {
-      "en-US": "/services/"
+      "en-US": "/services/",
+      "de-DE": "/de/leistungen/"
     },
     "title": {
-      "en-US": "Services"
+      "en-US": "Services",
+      "de-DE": "Leistungen"
     },
     "sortOrder": 20,
     "sections": [
@@ -15,7 +17,8 @@
         "_id": "sections-0",
         "_type": "richText",
         "body": {
-          "en-US": "We do three things, and we do them for people who own roads.\n\n- [Traffic](/services/traffic/): junctions, and the signals on them\n- [Drainage](/services/drainage/): where the water goes, and where it should\n- [Structures](/services/structures/): walls, and what is behind them"
+          "en-US": "We do three things, and we do them for people who own roads.\n\n- [Traffic](/services/traffic/): junctions, and the signals on them\n- [Drainage](/services/drainage/): where the water goes, and where it should\n- [Structures](/services/structures/): walls, and what is behind them",
+          "de-DE": "Wir machen drei Dinge, und wir machen sie für Leute, denen Straßen gehören.\n\n- [Verkehr](/de/leistungen/verkehr/): Knotenpunkte und die Ampeln daran\n- [Entwässerung](/de/leistungen/entwaesserung/): wohin das Wasser läuft, und wohin es laufen sollte\n- [Bauwerke](/services/structures/): Mauern, und was dahinter ist (auf Englisch)"
         }
       },
       {

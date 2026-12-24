@@ -43,7 +43,7 @@ records:
   - key: user-anja
     patterns: [USER-01]
     story: Anja Vogt, who opened the Leipzig office in 2024.
-    why: The German-only author, once there is German.
+    why: She writes in two languages, so the site has two lists of what she wrote, at two addresses.
 
   # 2014
 
@@ -479,6 +479,84 @@ records:
     patterns: [URL-02, BODY-02]
     story: The drains are excellent.
     why: Links to a custom post type's own address.
+  - keys: [page-home-de, page-about-de, page-services-de, page-traffic-de, page-drainage-de, page-culverts-de]
+    patterns: [I18N-01]
+    story: The pages people in Leipzig ask about. She did nine of the site's pages, and then there was work to do.
+    why: A post for each language, with its own slug under a parent of its own. A reader needs one page in two languages, and not two pages.
+    traps: [{ id: two-pages-or-one, where: the translation, expect: adapted }]
+    articles: [wp-languages]
+  - key: page-notes-de
+    patterns: [I18N-01, BODY-07]
+    story: “Hier steht unser Blog.” Nobody has ever seen it.
+    why: The posts page in German. Only its English number is in the settings, so its body looks like one that is shown.
+    articles: [wp-languages]
+  - key: page-contact-de
+    patterns: [I18N-01, APP-02]
+    story: Ein Mensch liest es.
+    why: The same page with another form on it.
+    articles: [wp-languages]
+  - key: form-contact-de
+    patterns: [APP-02, I18N-01]
+    story: The same four questions, in German.
+    why: Polylang does not know about forms, so nothing says that this one translates the other. The names of the fields do.
+    traps: [{ id: form-with-no-language, where: the translation, expect: adapted }]
+    articles: [wp-languages, wp-not-content]
+  - key: page-careers-de
+    patterns: [I18N-01, I18N-02]
+    story: There is a free desk in Leipzig, with a view of another office.
+    why: It has a part that the English page does not, and that part must not show up in English.
+    traps: [{ id: part-in-one-language, where: sections, expect: adapted }]
+    articles: [wp-languages]
+  - key: page-structures-de
+    patterns: [I18N-01, STATE-01]
+    story: Begun in March 2024. It still says TODO.
+    why: A draft that translates a page that is out. Half a translation must not reach the page.
+    traps: [{ id: half-a-translation, where: post_status, expect: reported }]
+    articles: [wp-languages]
+  - key: block-safety-notice-de
+    patterns: [I18N-01, BODY-06]
+    story: Stiefel, Helm und Weste.
+    why: A reused block has translations too, and the German pages use the German one.
+    articles: [wp-languages, wp-bodies]
+  - key: team-anja-vogt-de
+    patterns: [I18N-01, I18N-02, URL-03]
+    story: The same person, twice.
+    why: Her name is the same in both, so WordPress put a number on the second slug. Joined, she needs no number, and the address must stay as it was.
+    articles: [wp-languages, wp-urls]
+  - key: office-leipzig-de
+    patterns: [I18N-02, ACF-06]
+    story: Büro Leipzig. Der Aufzug wird geprüft.
+    why: The country in its address is a word, and was translated. An address has no language.
+    traps: [{ id: translated-country, where: address.country, expect: reported }]
+    articles: [wp-languages, wp-custom-fields]
+  - key: post-leipzig-opens-de
+    patterns: [I18N-02]
+    story: The German one was out four days before the English one.
+    why: Its own date, picture, and categories, where an entry has one of each.
+    traps:
+      - { id: earlier-in-german, where: publishedAt, expect: adapted }
+      - { id: another-picture, where: image, expect: reported }
+      - { id: one-more-category, where: categories, expect: reported }
+    articles: [wp-languages]
+  - key: post-clay-pipe-de
+    patterns: [I18N-02]
+    story: Ten years after Marguerite wrote it, and shorter.
+    why: Another author, another date, and no tags, because nobody translated the tags.
+    traps: [{ id: tags-nobody-translated, where: tags, expect: adapted }]
+    articles: [wp-languages, wp-taxonomies]
+  - key: post-frost-heave-de
+    patterns: [I18N-02]
+    story: Filed under drainage this time.
+    why: A category that the English one does not have, and no picture.
+    traps:
+      - { id: another-category, where: categories, expect: reported }
+      - { id: no-picture-in-german, where: image, expect: adapted }
+    articles: [wp-languages]
+  - keys: [post-linde, post-meter]
+    patterns: [I18N-03]
+    story: A drain under a lime tree, and an office that measures in feet.
+    why: Only in German. A site that asks for them in English has to be told that they are not there, and a list must leave them out.
+    articles: [wp-languages]
 
   # 2026
 
@@ -571,6 +649,11 @@ records:
     why: A fixed list with one answer is a choice, not a set of entries.
     traps: [{ id: status-as-terms, where: the taxonomy, expect: adapted }]
     articles: [wp-taxonomies]
+  - keys: [cat-news-de, cat-field-notes-de, cat-drainage-de]
+    patterns: [TAX-01, I18N-01]
+    story: The three she needed.
+    why: Terms are translated like posts, each with its own slug and its own list. The other five have no German.
+    articles: [wp-languages, wp-taxonomies]
 
   # MENUS AND COMMENTS
 
@@ -606,6 +689,18 @@ records:
     why: Threads, a comment waiting since 2018, and people who gave an email address. The other 46 are made by the seeder and marked so.
     traps: [{ id: comments, where: wp_comments, expect: excluded }]
     articles: [wp-not-content]
+
+  - keys: [menu-main-de, menu-footer-de, nav-main-de-home, nav-main-de-about, nav-main-de-services, nav-main-de-traffic, nav-main-de-drainage, nav-main-de-notes, nav-main-de-contact, nav-footer-de-careers]
+    patterns: [NAV-01, I18N-01]
+    story: The same menu, as far as she had got.
+    why: Polylang keeps a menu for each language and place, in an option of its own. They have to become one menu, where an item is in the languages that its page is in.
+    articles: [wp-languages, wp-urls]
+  - key: nav-main-de-leipzig
+    patterns: [NAV-01, I18N-02]
+    story: Only the German menu says where the German office is.
+    why: An item in one language's menu, for a page that is in both.
+    traps: [{ id: item-in-one-menu, where: the item, expect: reported }]
+    articles: [wp-languages]
 
   # SETTINGS
   # Kept in options and tables, which have no place for a key. `wp spall keys` lists these too.

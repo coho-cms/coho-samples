@@ -37,7 +37,11 @@ class Settings:
         if "settings" not in info:
             return
         words, own = self.converter.words, Fields(self.site, info["settings"])
-        body = {"name": words(plain(info["name"])), "tagline": words(plain(info["tagline"]))} | self.options(own) | self.footer(info["widgets"])
+        said = info.get("translations") or {}
+        body = {
+            name: words(plain(info[name])) | {tag: plain(text) for tag, strings in said.items() if (text := strings.get(name))} if info[name] else None
+            for name in ("name", "tagline")
+        } | self.options(own) | self.footer(info["widgets"])
         item = self.converter.add("singleton:siteSettings", "settings", "Site settings", "siteSettings", "site-settings", body)
         for name, value in own.values.items():
             if name not in FIELDS and value not in (None, [], False):
@@ -67,7 +71,8 @@ class Settings:
             return {}
         item = self.converter.summary("site:widgets", "widgets", "The widgets", "site-widgets")
         body: dict[str, Any] = {}
-        text = []
+        text: dict[str, list[str]] = {}
+        said = {tag for widget in widgets for tag in widget.get("translations") or {} if widget["type"] in WORDS}
         for widget in widgets:
             kind, where = widget["type"], f"widget_{widget['type']}"
             if kind in LISTS:
@@ -79,8 +84,12 @@ class Settings:
                 body["office"] = self.converter.entry_id("post", office["id"])
             elif words := self.words(item, widget, where):
                 item.note("adapted", "NAV-02", where, "Its words are in the site's settings.")
-                text.append(words)
-        return body | {"footerText": self.converter.words("\n\n".join(text))}
+                text.setdefault(self.site.language, []).append(words)
+                for tag in sorted(said):
+                    # One that nobody translated is in the site's own language on every page, as it was.
+                    other = (widget.get("translations") or {}).get(tag)
+                    text.setdefault(tag, []).append(self.words(item, widget | other, where) if other else words)
+        return body | {"footerText": {tag: "\n\n".join(some) for tag, some in text.items()} or None}
 
     def words(self, item: Item, widget: dict[str, Any], where: str) -> str:
         title = f"<p><strong>{html.escape(plain(widget['title']))}</strong></p>" if plain(widget["title"]) else ""

@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-de-people-anja-vogt",
+  "fields": {
+    "_name": "/de/people/anja-vogt/",
+    "from": "/de/people/anja-vogt/",
+    "to": "/de/people/anja-vogt-2/"
+  }
+}

@@ -4,10 +4,12 @@
   "fields": {
     "_name": "Safety notice",
     "title": {
-      "en-US": "Safety notice"
+      "en-US": "Safety notice",
+      "de-DE": "Sicherheitshinweis"
     },
     "body": {
-      "en-US": "**Coming to one of our sites?** Sign in first. Boots, hat, and vest go on before the gate, not after it. If you cannot find anybody, ring 555-0142 and wait where you are."
+      "en-US": "**Coming to one of our sites?** Sign in first. Boots, hat, and vest go on before the gate, not after it. If you cannot find anybody, ring 555-0142 and wait where you are.",
+      "de-DE": "**Sie kommen auf eine unserer Baustellen?** Melden Sie sich zuerst an. Stiefel, Helm und Weste ziehen Sie vor dem Tor an, nicht dahinter. Wenn Sie niemanden finden, rufen Sie 555-0142 an und bleiben Sie, wo Sie sind."
     }
   }
 }

@@ -18,9 +18,9 @@
     @if ($person->bio !== null)
         <div class="prose">{{ Site::prose($person, $person->bio) }}</div>
     @endif
-    @include('parts.projects', ['heading' => 'Projects'])
+    @include('parts.projects', ['heading' => __('Projects')])
     @if ($posts !== [])
-        <h2>Field notes</h2>
+        <h2>{{ __('Field notes') }}</h2>
         @include('parts.posts', ['list' => Listing::first($posts, count($posts))])
     @endif
 @endsection

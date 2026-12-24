@@ -45,7 +45,7 @@ You can also run two at once, or replace one later. The migration is the part yo
 5. **[Read it from Laravel](05_READ_IT_FROM_LARAVEL.md)**: the same pages at the same addresses,
    on a site that has never heard of WordPress.
 
-A second language and a shop are next.
+A shop is next.
 
 ```
 wordpress-migration/
@@ -81,5 +81,5 @@ cd coho-samples/wordpress-migration
 
 ## What it does not cover
 
-Multisite, WPML, Divi, WPBakery, and block themes. The German half of the site and the shop
-are still to come.
+Multisite, WPML, Divi, WPBakery, and block themes. The second language is done with Polylang.
+The shop is still to come.

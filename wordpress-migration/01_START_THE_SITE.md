@@ -21,12 +21,12 @@ Nobody did anything unreasonable. It took twelve years.
 | 2019 | WordPress moves to blocks | Bodies that are half old and half new, and a notice reused on twelve pages |
 | 2021 | An agency builds campaign pages | Elementor, Yoast, and 25 redirects, two of which chase each other |
 | 2023 | A developer adds a portfolio | Three post types, repeaters inside repeaters, and an options page |
-| 2024 | An office opens in Leipzig | A third address |
+| 2024 | An office opens in Leipzig | A third address, and part of the site in German, where each translation is a post of its own |
 | 2026 | The firm moves to Coho | You are here |
 
 ## Look around
 
-Four places to start:
+Five places to start:
 
 - [The gully pot](http://localhost:8088/2014/10/the-gully-pot-does-one-job/). There are square
   brackets in the text. Somebody mistyped a shortcode in 2014, and nobody has noticed.
@@ -36,6 +36,8 @@ Four places to start:
   custom field, on one page.
 - [Is your road flooding?](http://localhost:8088/is-your-road-flooding/) Built in Elementor,
   so the page you see is not in the page's body.
+- [Stellen](http://localhost:8088/de/stellen/). It is the careers page in German, and it has a
+  box that the [English one](http://localhost:8088/careers/) does not.
 
 [fixture/CONTENT.md](fixture/CONTENT.md) lists everything on the site, why it is there, and
 what a migration can get wrong with it.

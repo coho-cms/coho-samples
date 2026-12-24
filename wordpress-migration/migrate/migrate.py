@@ -337,7 +337,7 @@ def report(args: argparse.Namespace) -> None:
     counts = Counter(i.outcome for i in items)
     rows = [
         {
-            "source": i.source, "type": i.type, "title": i.title, "outcome": i.outcome, "branch": i.branch or None, "slug": (i.entry or i.asset or {}).get("slug"),
+            "source": i.source, "type": i.type, "title": i.title, "outcome": i.outcome, "branch": i.branch or None, "slug": (i.entry or i.asset or {}).get("slug") or i.into or None,
             "edit": f"{args.wordpress or source.info['address']}/wp-admin/{screen}" if (screen := edit_screen(i)) else None,
             "notes": i.notes,
         }

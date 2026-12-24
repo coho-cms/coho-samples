@@ -1,0 +1,23 @@
+{
+  "type": "blogPost",
+  "slug": "warum-unsere-plaene-jetzt-zwei-massstaebe-haben",
+  "fields": {
+    "_name": "Warum unsere Pläne jetzt zwei Maßstäbe haben",
+    "path": {
+      "de-DE": "/de/2024/09/warum-unsere-plaene-jetzt-zwei-massstaebe-haben/"
+    },
+    "title": {
+      "de-DE": "Warum unsere Pläne jetzt zwei Maßstäbe haben"
+    },
+    "body": {
+      "de-DE": "Die Kollegen in Harrow Falls messen in Fuß. Wir messen in Metern. Eine Woche lang hat das niemand gemerkt.\n\nSeitdem steht auf jedem Plan beides. Der [Durchlass unter der Elm Street](/projects/elm-street-culvert/) war der erste. Er ist in beiden Einheiten zu klein."
+    },
+    "layout": "standard",
+    "publishedAt": "2024-09-16T14:00:00Z",
+    "author": "entry:anja-vogt",
+    "categories": [
+      "entry:news"
+    ],
+    "image": "asset:leipzig-office-5020"
+  }
+}

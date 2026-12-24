@@ -11,8 +11,8 @@ Made by `make content` from [manifest.yaml](manifest.yaml) and the site itself. 
 | BODY-03 | Classic and blocks in one body | Old text left as it was, with blocks added after it | `post-ten-years` |
 | BODY-04 | Core shortcodes and embeds | [gallery], [caption], [embed], or an address alone on a line | `post-counting-cars`, `post-lock-visit`, `post-signal-video`, `img-dam`, and 2 more |
 | BODY-05 | The theme's own shortcodes | [spall_quote] in the text; its code is in the theme | `post-clay-pipe`, `post-frost-heave`, `post-gully-pot`, `block-safety-notice` |
-| BODY-06 | Reused blocks | A wp_block post, and its number wherever it is used | `block-safety-notice`, `page-services`, `page-traffic`, `page-structures`, and 9 more |
-| BODY-07 | Blocks that build themselves | Settings in a comment, and no HTML | `page-home`, `page-notes` |
+| BODY-06 | Reused blocks | A wp_block post, and its number wherever it is used | `block-safety-notice`, `page-services`, `page-traffic`, `page-structures`, and 10 more |
+| BODY-07 | Blocks that build themselves | Settings in a comment, and no HTML | `page-home`, `page-notes`, `page-notes-de` |
 | BODY-08 | Tables from Word | HTML with merged cells and Word's styles | `post-pipe-capacity`, `post-cabinet` |
 | BODY-09 | More | \<!--more--\> and \<!--nextpage--\> | `post-counting-cars`, `post-frost-heave` |
 | BODY-10 | Elementor pages | JSON in the _elementor_data meta row; the body is a flattened copy | `page-campaign-flooding`, `page-campaign-junctions`, `page-campaign-brochure` |
@@ -24,12 +24,12 @@ Made by `make content` from [manifest.yaml](manifest.yaml) and the site itself. 
 | ACF-03 | Relationships | A serialized list of post numbers, as strings | `project-elm-street-culvert`, `project-weir-street-roundabout`, `project-station-square` |
 | ACF-04 | Images, files, and galleries | One attachment number, or a serialized list | `img-signal-cabinet`, `img-survey-van`, `img-outfall`, `img-campaign-hero`, and 4 more |
 | ACF-05 | Flexible content | A serialized list of layout names, then a row per value | `project-elm-street-culvert`, `project-weir-street-roundabout` |
-| ACF-06 | Groups and clones | Rows under a prefix | `office-head`, `office-yard`, `office-leipzig` |
+| ACF-06 | Groups and clones | Rows under a prefix | `office-head`, `office-yard`, `office-leipzig`, `office-leipzig-de` |
 | ACF-07 | Options pages | options_… rows in wp_options | `site-settings-page` |
 | ACF-08 | Fields inside a block | JSON in the block's comment, and not in meta | `page-home` |
 | ACF-09 | Values with no field | Meta rows whose field was deleted | `project-elm-street-culvert`, `project-weir-street-roundabout`, `project-mill-lane-car-park`, `project-canal-footbridge`, and 5 more |
 | ACF-10 | Repeaters in repeaters | phases_0_tasks_1_deliverables_0_name | `project-elm-street-culvert` |
-| TAX-01 | Tags and categories | wp_terms, with near-duplicates | `post-retaining-walls`, `post-office-news-spring`, `post-office-news-autumn`, `post-long-title`, and 21 more |
+| TAX-01 | Tags and categories | wp_terms, with near-duplicates | `post-retaining-walls`, `post-office-news-spring`, `post-office-news-autumn`, `post-long-title`, and 24 more |
 | TAX-02 | Categories under categories | parent in wp_term_taxonomy | `cat-junctions`, `cat-signals`, `sector-transport`, `sector-water`, and 4 more |
 | TAX-03 | A taxonomy that is a status | Three terms, one per project | `project-harrow-road-signals`, `project-river-road-outfall`, `project-chapel-hill-wall`, `project-school-crossing`, and 4 more |
 | TAX-04 | Fields on a term | wp_termmeta, with partner rows | `icon-traffic`, `icon-drainage`, `icon-structures`, `sector-transport`, and 2 more |
@@ -39,23 +39,23 @@ Made by `make content` from [manifest.yaml](manifest.yaml) and the site itself. 
 | MEDIA-03 | Two texts for one image | Alt text on the file, and another in the post | `post-ten-years`, `post-counting-cars`, `img-junction-sketch`, `img-frost-heave`, and 2 more |
 | MEDIA-04 | Files Coho does not store | Word documents and zips in the library | `post-office-news-spring`, `post-office-news-autumn`, `post-mill-lane`, `page-downloads`, and 4 more |
 | MEDIA-05 | Private, lost, and borrowed files | A file on a private page, one gone from the disk, one on another site | `post-council-said`, `img-lost`, `post-photo-elsewhere`, `pdf-tender-notes` |
-| NAV-01 | Menus | nav_menu_item posts, with the target in meta | `menu-main`, `nav-main-home`, `nav-main-about`, `nav-main-history`, and 15 more |
+| NAV-01 | Menus | nav_menu_item posts, with the target in meta | `menu-main`, `nav-main-home`, `nav-main-about`, `nav-main-history`, and 26 more |
 | NAV-02 | Widgets | Serialized options | `site-widgets` |
 | SEO-01 | Titles and descriptions | Yoast's rows in wp_postmeta | `post-frost-heave`, `page-drainage`, `post-seven-reasons`, `post-elm-street`, and 2 more |
 | SEO-02 | Title templates | %%title%% %%sep%% %%sitename%% in an option | `post-clay-pipe`, `site-title-templates` |
 | SEO-03 | Canonical, noindex, and social images | More of Yoast's rows, on a few items | `page-campaign-flooding`, `page-campaign-brochure`, `post-seven-reasons` |
 | URL-01 | Permalinks | Worked out from a setting, the date, and the slug | `page-services`, `page-traffic`, `page-structures`, `page-junction-design`, and 4 more |
 | URL-02 | Links between pages | Whole addresses: http, www, staging, or ?p=106 | `post-hello`, `post-clay-pipe`, `post-retaining-walls`, `page-careers`, and 3 more |
-| URL-03 | Redirects | The plugin's own table, and _wp_old_slug | `post-ten-years`, `site-redirects` |
-| I18N-01 | Translations | A separate post per language, linked by a term | *phase 3* |
-| I18N-02 | Translations that differ | Another slug, date, or image per language | *phase 3* |
-| I18N-03 | Only in German | A post with no translation | *phase 3* |
-| STATE-01 | Draft, pending, and scheduled | post_status | `draft-gullies`, `draft-untitled`, `pending-wall`, `pending-page-team`, and 2 more |
+| URL-03 | Redirects | The plugin's own table, and _wp_old_slug | `post-ten-years`, `team-anja-vogt-de`, `site-redirects` |
+| I18N-01 | Translations | A separate post per language, linked by a term | `page-home-de`, `page-about-de`, `page-services-de`, `page-traffic-de`, and 22 more |
+| I18N-02 | Translations that differ | Another slug, date, or image per language | `page-careers-de`, `team-anja-vogt-de`, `office-leipzig-de`, `post-leipzig-opens-de`, and 3 more |
+| I18N-03 | Only in German | A post with no translation | `post-linde`, `post-meter` |
+| STATE-01 | Draft, pending, and scheduled | post_status | `page-structures-de`, `draft-gullies`, `draft-untitled`, `pending-wall`, and 3 more |
 | STATE-02 | Private and password-protected | A status, and a post_password | `page-tender-notes`, `page-client-area`, `nav-footer-client-area` |
 | STATE-03 | Revisions, autosaves, and the trash | More rows in wp_posts | `post-ten-years`, `post-van`, `project-elm-street-culvert`, `project-station-square`, and 1 more |
 | STATE-04 | Dates | Local time, and a GMT date that may be zero | `post-clocks`, `draft-gullies`, `draft-untitled` |
 | APP-01 | Comments | wp_comments | `comment-worn-verge`, `comment-worn-verge-reply`, `comment-worn-verge-again`, `comment-flask`, and 10 more |
-| APP-02 | Forms | A post, named by a shortcode | `form-contact`, `page-contact`, `page-campaign-brochure` |
+| APP-02 | Forms | A post, named by a shortcode | `form-contact`, `page-contact`, `page-campaign-brochure`, `page-contact-de`, and 1 more |
 | APP-03 | Shop products | Posts and meta | *phase 3* |
 | APP-04 | Shop orders | WooCommerce's own tables | *phase 3* |
 | DATA-01 | Broken serialized values | Lengths that a find-and-replace made wrong | `page-about`, `site-theme-options` |
@@ -107,7 +107,7 @@ Tom Okafor, who typed his own display name in a hurry.
 
 Anja Vogt, who opened the Leipzig office in 2024.
 
-**Why it is here.** The German-only author, once there is German.
+**Why it is here.** She writes in two languages, so the site has two lists of what she wrote, at two addresses.
 
 ## 2014: the founders
 
@@ -846,6 +846,133 @@ The drains are excellent.
 
 **Why it is here.** Links to a custom post type's own address.
 
+### `page-home-de` and 5 more
+
+page, publish, 2024-02-19. Patterns: I18N-01.
+
+Also `page-about-de`, `page-services-de`, `page-traffic-de`, `page-drainage-de`, `page-culverts-de`.
+
+The pages people in Leipzig ask about. She did nine of the site's pages, and then there was work to do.
+
+**Why it is here.** A post for each language, with its own slug under a parent of its own. A reader needs one page in two languages, and not two pages.
+
+- Trap `two-pages-or-one`, in the translation: should end as **adapted**.
+
+### `page-notes-de`
+
+“Notizen”: page, publish, 2024-02-19, number 5102. Patterns: I18N-01, BODY-07.
+
+“Hier steht unser Blog.” Nobody has ever seen it.
+
+**Why it is here.** The posts page in German. Only its English number is in the settings, so its body looks like one that is shown.
+
+### `page-contact-de`
+
+“Kontakt”: page, publish, 2024-02-19, number 5108. Patterns: I18N-01, APP-02.
+
+Ein Mensch liest es.
+
+**Why it is here.** The same page with another form on it.
+
+### `form-contact-de`
+
+“Anfrage”: wpcf7_contact_form, publish, 2024-02-19, number 5152. Patterns: APP-02, I18N-01.
+
+The same four questions, in German.
+
+**Why it is here.** Polylang does not know about forms, so nothing says that this one translates the other. The names of the fields do.
+
+- Trap `form-with-no-language`, in the translation: should end as **adapted**.
+
+### `page-careers-de`
+
+“Stellen”: page, publish, 2024-03-04, number 5109. Patterns: I18N-01, I18N-02.
+
+There is a free desk in Leipzig, with a view of another office.
+
+**Why it is here.** It has a part that the English page does not, and that part must not show up in English.
+
+- Trap `part-in-one-language`, in sections: should end as **adapted**.
+
+### `page-structures-de`
+
+“Bauwerke”: page, draft, 2024-03-04, number 5110. Patterns: I18N-01, STATE-01.
+
+Begun in March 2024. It still says TODO.
+
+**Why it is here.** A draft that translates a page that is out. Half a translation must not reach the page.
+
+- Trap `half-a-translation`, in post_status: should end as **reported**.
+
+### `block-safety-notice-de`
+
+“Sicherheitshinweis”: wp_block, publish, 2024-02-19, number 5151. Patterns: I18N-01, BODY-06.
+
+Stiefel, Helm und Weste.
+
+**Why it is here.** A reused block has translations too, and the German pages use the German one.
+
+### `team-anja-vogt-de`
+
+“Anja Vogt”: team_member, publish, 2024-02-19, number 5120. Patterns: I18N-01, I18N-02, URL-03.
+
+The same person, twice.
+
+**Why it is here.** Her name is the same in both, so WordPress put a number on the second slug. Joined, she needs no number, and the address must stay as it was.
+
+### `office-leipzig-de`
+
+“Büro Leipzig”: office, publish, 2024-02-19, number 5121. Patterns: I18N-02, ACF-06.
+
+Büro Leipzig. Der Aufzug wird geprüft.
+
+**Why it is here.** The country in its address is a word, and was translated. An address has no language.
+
+- Trap `translated-country`, in address.country: should end as **reported**.
+
+### `post-leipzig-opens-de`
+
+“Wir haben jetzt ein Büro in Leipzig”: post, publish, 2024-02-01, number 5201. Patterns: I18N-02.
+
+The German one was out four days before the English one.
+
+**Why it is here.** Its own date, picture, and categories, where an entry has one of each.
+
+- Trap `earlier-in-german`, in publishedAt: should end as **adapted**.
+- Trap `another-picture`, in image: should end as **reported**.
+- Trap `one-more-category`, in categories: should end as **reported**.
+
+### `post-clay-pipe-de`
+
+“Ein gutes Wort für das Tonrohr”: post, publish, 2024-03-11, number 5202. Patterns: I18N-02.
+
+Ten years after Marguerite wrote it, and shorter.
+
+**Why it is here.** Another author, another date, and no tags, because nobody translated the tags.
+
+- Trap `tags-nobody-translated`, in tags: should end as **adapted**.
+
+### `post-frost-heave-de`
+
+“Frosthebung, langsam erklärt”: post, publish, 2024-11-25, number 5203. Patterns: I18N-02.
+
+Filed under drainage this time.
+
+**Why it is here.** A category that the English one does not have, and no picture.
+
+- Trap `another-category`, in categories: should end as **reported**.
+- Trap `no-picture-in-german`, in image: should end as **adapted**.
+
+### `post-linde` and 1 more
+
+post, publish, 2024-05-13. Patterns: I18N-03.
+
+Also `post-meter`.
+
+A drain under a lime tree, and an office that measures in feet.
+
+**Why it is here.** Only in German. A site that asks for them in English has to be told that they are not there, and a list must leave them out.
+
 ## 2026: before the move
 
 ### `post-elm-street`
@@ -1016,6 +1143,16 @@ Three words, which somebody made a taxonomy.
 
 - Trap `status-as-terms`, in the taxonomy: should end as **adapted**.
 
+### `cat-news-de` and 2 more
+
+category. Patterns: TAX-01, I18N-01.
+
+Also `cat-field-notes-de`, `cat-drainage-de`.
+
+The three she needed.
+
+**Why it is here.** Terms are translated like posts, each with its own slug and its own list. The other five have no German.
+
 ## Menus
 
 ### `menu-main` and 11 more
@@ -1067,6 +1204,26 @@ Added the week before they lost it.
 **Why it is here.** It points at a project in the trash. WordPress hides it, so nobody has seen it since.
 
 - Trap `hidden-menu-item`, in the item: should end as **excluded**.
+
+### `menu-main-de` and 9 more
+
+nav_menu. Patterns: NAV-01, I18N-01.
+
+Also `menu-footer-de`, `nav-main-de-home`, `nav-main-de-about`, `nav-main-de-services`, `nav-main-de-traffic`, `nav-main-de-drainage`, `nav-main-de-notes`, `nav-main-de-contact`, `nav-footer-de-careers`.
+
+The same menu, as far as she had got.
+
+**Why it is here.** Polylang keeps a menu for each language and place, in an option of its own. They have to become one menu, where an item is in the languages that its page is in.
+
+### `nav-main-de-leipzig`
+
+nav_menu_item, publish, 2024-02-26, number 6055. Patterns: NAV-01, I18N-02.
+
+Only the German menu says where the German office is.
+
+**Why it is here.** An item in one language's menu, for a page that is in both.
+
+- Trap `item-in-one-menu`, in the item: should end as **reported**.
 
 ## Comments
 

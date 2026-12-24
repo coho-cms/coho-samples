@@ -4,7 +4,7 @@ This takes the content out of WordPress and gives it types. It needs no Coho acc
 can get it right before anything is loaded anywhere.
 
 It covers the posts, the pages, the terms, the firm's portfolio, the menus, the redirects, the
-site's settings, the contact form, and what is not published yet.
+site's settings, the contact form, the second language, and what is not published yet.
 
 ```bash
 make extract
@@ -183,6 +183,39 @@ The names on your options page are your own. Put them in `FIELDS`, in
 [`migrate/settings.py`](migrate/settings.py), and add a field to the type for each. One that is
 not there is in the report.
 
+## Two languages
+
+Polylang makes each translation a post of its own, with its own number, slug, date, and
+picture, and a row that says which posts are the same page. In Coho they are **one entry**, and
+each field that is words has a value for each language:
+
+```json
+"title": { "en-US": "Careers", "de-DE": "Stellen" },
+"path":  { "en-US": "/careers/", "de-DE": "/de/stellen/" }
+```
+
+The slug is one for both, and `path` is not, so every German address stays as it was. A post
+that was only ever in German is an entry with only German in it, and is as good as any other.
+
+Two posts can disagree about more than words. A date, a category, or a picture has one value in
+Coho, so the site's own language wins:
+
+| The German one | What happens |
+|---|---|
+| Has another date, author, or place in the order | The English one's is kept, and the report says so |
+| Has another picture, or another category | The same, but it needs a person. If they have to differ, localize the field |
+| Has a part that the English one does not | The part comes, with words only in German |
+| Is still a draft | It is left behind, and the English page has no German until somebody finishes it |
+| Says `Deutschland` where the English says `Germany` | One value. The address has no language in this model |
+
+The menus are joined in the same way. An item that is only in the German menu is in the report,
+because one menu is for every language, and the site hides an item whose page is not in the
+language. A form's questions are matched by their names, so an answer means the same in both.
+
+[`migrate/languages.py`](migrate/languages.py) does this. It reads what the extractor wrote, so
+another plugin needs changes only in the extractor. WPML keeps the same facts in a table of its
+own, and we have not tried it.
+
 ## What is not published yet
 
 Six things on the site are drafts, are waiting for somebody to approve them, or have a day set.
@@ -232,7 +265,7 @@ A row that no definition claims is always in the report. Nothing is dropped in s
 ## Report
 
 ```
-126 converted, 62 adapted, 31 reported, 11 excluded
+128 converted, 91 adapted, 36 reported, 12 excluded
   The gully pot does one job: [/spall_qoute]: Nothing answers to this name. It said [/spall_qoute]. The words around it were kept.
   Fog: the image: It is on photos.example.net, and could go at any time. It still points there.
   Client area: post_status: It is not public, so it was left behind. A person decides.
@@ -240,7 +273,7 @@ A row that no definition claims is always in the report. Nothing is dropped in s
   Weir Street roundabout: related_projects: 4 where the field takes 3. Left off: “Elm Street culvert”.
 ```
 
-These are some of the 31. They are decisions, and a script should not make them. `data/report.html` lists every item,
+These are some of the 36. They are decisions, and a script should not make them. `data/report.html` lists every item,
 with a link to its edit screen in WordPress. Fix what you can there, and run it again.
 
 It ends with the old addresses that nothing answers at. Here there are two, both for tags that

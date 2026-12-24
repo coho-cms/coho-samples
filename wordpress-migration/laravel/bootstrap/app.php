@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EnquiryController;
+use App\Http\Middleware\Language;
 use Coho\Delivery\DeliveryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void
     {
-        //
+        $middleware->web(prepend: [Language::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void
     {
@@ -31,7 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // is a dead end, and what somebody typed is gone. This gives it back, with a new token.
         $exceptions->render(function (HttpException $problem, Request $request)
         {
-            return $problem->getStatusCode() === 419 ? EnquiryController::refused($request, 'This page had been open for a long time. Your answers are still here, so send it again.') : null;
+            return $problem->getStatusCode() === 419 ? EnquiryController::refused($request, __('This page had been open for a long time. Your answers are still here, so send it again.')) : null;
         });
     })
     ->create();

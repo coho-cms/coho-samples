@@ -4,14 +4,16 @@
   "fields": {
     "_name": "Enquiry",
     "title": {
-      "en-US": "Enquiry"
+      "en-US": "Enquiry",
+      "de-DE": "Anfrage"
     },
     "fields": [
       {
         "_id": "fields-your-name",
         "_type": "formField",
         "label": {
-          "en-US": "Your name"
+          "en-US": "Your name",
+          "de-DE": "Ihr Name"
         },
         "kind": "text",
         "required": true
@@ -20,7 +22,8 @@
         "_id": "fields-your-email",
         "_type": "formField",
         "label": {
-          "en-US": "Your email"
+          "en-US": "Your email",
+          "de-DE": "Ihre E-Mail-Adresse"
         },
         "kind": "email",
         "required": true
@@ -29,7 +32,8 @@
         "_id": "fields-the-road",
         "_type": "formField",
         "label": {
-          "en-US": "Which road?"
+          "en-US": "Which road?",
+          "de-DE": "Welche Straße?"
         },
         "kind": "text",
         "required": false
@@ -38,17 +42,20 @@
         "_id": "fields-your-message",
         "_type": "formField",
         "label": {
-          "en-US": "What is it doing?"
+          "en-US": "What is it doing?",
+          "de-DE": "Was macht sie?"
         },
         "kind": "paragraph",
         "required": false
       }
     ],
     "submitLabel": {
-      "en-US": "Send"
+      "en-US": "Send",
+      "de-DE": "Senden"
     },
     "thanks": {
-      "en-US": "Thank you for your message. It has been sent."
+      "en-US": "Thank you for your message. It has been sent.",
+      "de-DE": "Vielen Dank für Ihre Nachricht. Sie wurde gesendet."
     }
   }
 }

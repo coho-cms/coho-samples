@@ -68,3 +68,15 @@ What surprised us while building this, for whoever writes it up.
   typed is gone. Here it comes back, with a new token, and the visitor sends it again.
 - **Laravel does not check a form's token in a test.** So a test of what happens when one has
   expired passes for the wrong reason, or fails for one, until the check is turned on.
+- **Two posts that are one page do not agree.** Of the pairs here, some have another date, one has
+  another picture, and one has a country that somebody translated. The words are the easy part.
+- **The German half looks finished until it is one entry.** In WordPress a page with no
+  translation is just not in the German menu. Side by side in one entry, the gaps show.
+- **A translation can say more than the original.** The German careers page has a box that the
+  English one has not. A page is a list of parts, so it is one more part, with no English in it.
+- **Coho does not fill a gap with another language.** It leaves the field out. We had to choose
+  for each kind of gap, and "show the English" was right for only a few of them.
+- **The slug that got a number no longer needs one.** Anja's German page is `anja-vogt-2` because
+  the English one had the name. It is one entry now, and only the old address still has the 2.
+- **`/de/` went to the firm's real address.** Polylang keeps each language's home address in the
+  database, so a copy of a site sends you to the original. Look for it on your own copy.

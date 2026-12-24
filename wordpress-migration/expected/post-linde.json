@@ -1,0 +1,28 @@
+{
+  "type": "blogPost",
+  "slug": "der-gully-unter-der-linde",
+  "fields": {
+    "_name": "Der Gully unter der Linde",
+    "path": {
+      "de-DE": "/de/2024/05/der-gully-unter-der-linde/"
+    },
+    "title": {
+      "de-DE": "Der Gully unter der Linde"
+    },
+    "summary": {
+      "de-DE": "Er ist jeden Juni verstopft, und jeden Juni fragt jemand, warum."
+    },
+    "body": {
+      "de-DE": "Vor unserem Büro steht eine Linde, und unter der Linde ist ein Gully. Er ist jeden Juni verstopft, und jeden Juni fragt jemand, warum.\n\nEs sind die Blüten. Man kann den Baum fällen, den Gully versetzen oder im Juni einmal öfter kehren. Wir empfehlen den Besen. Der Rest steht unter [Entwässerung](/de/leistungen/entwaesserung/)."
+    },
+    "layout": "standard",
+    "publishedAt": "2024-05-13T14:00:00Z",
+    "author": "entry:anja-vogt",
+    "categories": [
+      "entry:drainage"
+    ],
+    "seoDescription": {
+      "de-DE": "Warum ein Gully unter einer Linde jeden Juni verstopft ist, und warum ein Besen hilft."
+    }
+  }
+}

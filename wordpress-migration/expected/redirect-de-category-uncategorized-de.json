@@ -1,0 +1,9 @@
+{
+  "type": "redirect",
+  "slug": "redirect-de-category-uncategorized-de",
+  "fields": {
+    "_name": "/de/category/uncategorized-de/",
+    "from": "/de/category/uncategorized-de/",
+    "to": "/de/notizen/"
+  }
+}

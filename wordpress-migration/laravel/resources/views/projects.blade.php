@@ -1,8 +1,8 @@
 @extends('layout')
 
-@section('title', 'Projects')
+@section('title', __('Projects'))
 
 @section('content')
-    <h1>Projects</h1>
+    <h1>{{ __('Projects') }}</h1>
     @include('parts.projects')
 @endsection

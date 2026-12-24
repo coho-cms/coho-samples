@@ -4,10 +4,12 @@
   "fields": {
     "_name": "Field notes",
     "path": {
-      "en-US": "/notes/"
+      "en-US": "/notes/",
+      "de-DE": "/de/notizen/"
     },
     "title": {
-      "en-US": "Field notes"
+      "en-US": "Field notes",
+      "de-DE": "Notizen"
     },
     "sortOrder": 30,
     "sections": [

@@ -4,16 +4,20 @@
   "fields": {
     "_name": "A word for clay pipe",
     "path": {
-      "en-US": "/2014/06/a-word-for-clay-pipe/"
+      "en-US": "/2014/06/a-word-for-clay-pipe/",
+      "de-DE": "/de/2024/03/ein-gutes-wort-fuer-das-tonrohr/"
     },
     "title": {
-      "en-US": "A word for clay pipe"
+      "en-US": "A word for clay pipe",
+      "de-DE": "Ein gutes Wort für das Tonrohr"
     },
     "summary": {
-      "en-US": "Clay is old, heavy, and brittle, and we keep finding it in better shape than what replaced it."
+      "en-US": "Clay is old, heavy, and brittle, and we keep finding it in better shape than what replaced it.",
+      "de-DE": "Ton ist alt, schwer und spröde, und wir finden ihn immer wieder in besserem Zustand als das, was ihn ersetzt hat."
     },
     "body": {
-      "en-US": "Clay is old, heavy, and brittle. We keep digging it up in better shape than what replaced it.\n\n> The pipe is fine. It is the joints that have opinions.\n>\n> — Ravel, on site\n\nHe is right. When a clay run fails it nearly always fails where two lengths meet, because the ground has moved and the pipe has not.\n\nSo look at the joints. If they are sound, leave the pipe alone and spend the money somewhere else. We say more under [drainage](/services/drainage/)."
+      "en-US": "Clay is old, heavy, and brittle. We keep digging it up in better shape than what replaced it.\n\n> The pipe is fine. It is the joints that have opinions.\n>\n> — Ravel, on site\n\nHe is right. When a clay run fails it nearly always fails where two lengths meet, because the ground has moved and the pipe has not.\n\nSo look at the joints. If they are sound, leave the pipe alone and spend the money somewhere else. We say more under [drainage](/services/drainage/).",
+      "de-DE": "Ton ist alt, schwer und spröde. Wir graben ihn immer wieder in besserem Zustand aus als das, was ihn ersetzt hat.\n\n> Dem Rohr geht es gut. Es sind die Muffen, die eine Meinung haben.\n>\n> — Ravel, auf der Baustelle\n\nEr hat recht. Schauen Sie sich also die Muffen an. Wenn sie dicht sind, lassen Sie das Rohr in Ruhe. Mehr dazu unter [Entwässerung](/de/leistungen/entwaesserung/)."
     },
     "layout": "standard",
     "publishedAt": "2014-06-23T14:30:00Z",

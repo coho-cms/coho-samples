@@ -16,6 +16,7 @@ img { max-width: 100%; height: auto; }
 .notice { background: var(--accent); color: #fff; padding: 8px 0; font-size: 15px; }
 .masthead { border-bottom: 1px solid var(--line); padding: 24px 0 12px; }
 .masthead a.name { font-size: 26px; color: var(--ink); text-decoration: none; }
+.masthead .languages { float: right; list-style: none; margin: 8px 0 0; padding: 0; }
 .menu, .menu ul { list-style: none; margin: 0; padding: 0; }
 .masthead .menu { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; }
 .masthead .menu li { position: relative; }

@@ -28,11 +28,14 @@ class Menus:
         places = {number: place for place, number in self.site.info["menus"].items()}
         fields = {f["id"] for f in self.converter.model["siteNavigation"]["fields"]}
         body: dict[str, Any] = {}
+        translated = {n for menus in (self.site.info.get("translated_menus") or {}).values() for n in menus.values()}
         for term in self.site.terms.values():
             if term["type"] != "nav_menu":
                 continue
+            if term["id"] in translated:
+                continue
             menu, place = self.converter.item("term", term), places.get(term["id"])
-            rows = sorted((p for p in self.site.posts.values() if term["id"] in p["terms"].get("nav_menu", [])), key=lambda p: p["order"])
+            rows = self.rows(term["id"])
             if place in fields:
                 body[place] = self.menu(place, rows)
                 continue
@@ -45,8 +48,42 @@ class Menus:
                 item = self.converter.item("post", one)
                 item.outcome = "excluded"
                 item.note("excluded", "NAV-01", "the item", "Its menu did not move.")
+        for tag, menus in (self.site.info.get("translated_menus") or {}).items():
+            for place, number in menus.items():
+                self.translation(tag, place, number, body.get(place, []))
         if body:
             self.converter.add("singleton:siteNavigation", "menus", "Site navigation", "siteNavigation", "site-navigation", body)
+
+    def rows(self, menu: int) -> list[dict[str, Any]]:
+        return sorted((p for p in self.site.posts.values() if menu in p["terms"].get("nav_menu", [])), key=lambda p: p["order"])
+
+    def translation(self, tag: str, place: str, number: int, ours: list[dict[str, Any]]) -> None:
+        """
+        The menu in the same place, for another language. There is one menu now, and each item is
+        in the languages that its entry is in, so what is left to move is any label of its own.
+        """
+        menu = self.converter.item("term", self.site.terms[number])
+        menu.note("adapted", "NAV-01", "the menu", f"It was the menu in “{place}” for {tag}. There is one for every language now.")
+        every = [one for top in ours for one in [top, *top.get("items", [])]]
+        met = []
+        for post in self.rows(number):
+            item = self.converter.item("post", post)
+            link = self.link(item, post)
+            item.title = item.title or (self.name(post) or "A menu item")
+            if link is None:
+                continue
+            same = next((one for one in every if link and all(one.get(k) == v for k, v in link.items() if k != "label")), None)
+            if same is None:
+                item.note("reported", "I18N-02", "the item", f"Only the {tag} menu has it. A menu is for every language now, so it was left out. If you want it, add it, and it is in every language that its page is in.")
+                continue
+            met.append(same)
+            item.note("adapted", "I18N-01", "the item", "It is the same item as the one in the other language.")
+            if label := plain(post["title"]):
+                same.setdefault("label", {})[tag] = label
+        places = self.converter.places()
+        titles = {i.entry["id"]: i.title for i in self.converter.items.values() if i.entry}
+        if more := [titles[one["entry"]] for one in every if one not in met and (one.get("entry"), tag) in places]:
+            menu.note("adapted", "I18N-02", "the menu", f"It did not have {', '.join(more)}. The new menu does, since there is a page for each in {tag}.")
 
     def menu(self, place: str, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         top: list[dict[str, Any]] = []

@@ -4,13 +4,16 @@
   "fields": {
     "_name": "We have an office in Leipzig",
     "path": {
-      "en-US": "/2024/02/we-have-an-office-in-leipzig/"
+      "en-US": "/2024/02/we-have-an-office-in-leipzig/",
+      "de-DE": "/de/2024/02/wir-haben-jetzt-ein-buero-in-leipzig/"
     },
     "title": {
-      "en-US": "We have an office in Leipzig"
+      "en-US": "We have an office in Leipzig",
+      "de-DE": "Wir haben jetzt ein Büro in Leipzig"
     },
     "body": {
-      "en-US": "It has [an address](/offices/leipzig/), two desks, and a view of another office.\n\nThe drains are excellent. We checked before we signed."
+      "en-US": "It has [an address](/offices/leipzig/), two desks, and a view of another office.\n\nThe drains are excellent. We checked before we signed.",
+      "de-DE": "Es hat [eine Adresse](/de/offices/buero-leipzig/), zwei Schreibtische und Blick auf ein anderes Büro.\n\nDie Kanäle sind ausgezeichnet. Wir haben nachgesehen, bevor wir unterschrieben haben."
     },
     "layout": "standard",
     "publishedAt": "2024-02-05T15:00:00Z",

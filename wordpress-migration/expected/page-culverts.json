@@ -4,10 +4,12 @@
   "fields": {
     "_name": "Culverts",
     "path": {
-      "en-US": "/services/drainage/culverts/"
+      "en-US": "/services/drainage/culverts/",
+      "de-DE": "/de/leistungen/entwaesserung/durchlaesse/"
     },
     "title": {
-      "en-US": "Culverts"
+      "en-US": "Culverts",
+      "de-DE": "Durchlässe"
     },
     "parent": "entry:services-drainage",
     "sortOrder": 1,
@@ -16,7 +18,8 @@
         "_id": "sections-0",
         "_type": "richText",
         "body": {
-          "en-US": "We find them, survey them, and work out what they can carry. The ones on record are the easy ones."
+          "en-US": "We find them, survey them, and work out what they can carry. The ones on record are the easy ones.",
+          "de-DE": "Wir finden sie, vermessen sie und rechnen aus, was sie ableiten können. Die in den Akten sind die einfachen."
         }
       },
       {

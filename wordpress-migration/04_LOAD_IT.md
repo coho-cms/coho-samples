@@ -22,13 +22,13 @@ Made the branch import/wordpress, from v0.0.x.
   sharedSection        1 created     0 updated     0 unchanged
   form                 1 created     0 updated     0 unchanged
   page                21 created     0 updated     0 unchanged
-  blogPost            30 created     0 updated     0 unchanged
+  blogPost            32 created     0 updated     0 unchanged
   siteNavigation       1 created     0 updated     0 unchanged
   siteSettings         1 created     0 updated     0 unchanged
-  redirect            47 created     0 updated     0 unchanged
-  in all             179 created     0 updated     0 unchanged
+  redirect            50 created     0 updated     0 unchanged
+  in all             184 created     0 updated     0 unchanged
 17 files named in bodies are recorded.
-145 entries read back as they were sent.
+150 entries read back as they were sent.
 ```
 
 It all goes to a branch of its own, called `import/wordpress`. Look at it there, and merge it
@@ -38,7 +38,7 @@ version branch.
 Run it again, and it writes nothing:
 
 ```
-  in all               0 created     0 updated   179 unchanged
+  in all               0 created     0 updated   184 unchanged
 ```
 
 ## Then the drafts
@@ -91,6 +91,6 @@ stays in Coho until you delete it.
 
 ## What you have now
 
-Thirty posts, twenty-one pages, and ten projects, with their people, offices, pictures, menus,
+Thirty-two posts, twenty-one pages, some of them in two languages, and ten projects, with their people, offices, pictures, menus,
 settings, and old addresses, and nothing in them that knows it came from WordPress. Which framework reads them is up to you.
 [Next, we read them from Laravel](05_READ_IT_FROM_LARAVEL.md).

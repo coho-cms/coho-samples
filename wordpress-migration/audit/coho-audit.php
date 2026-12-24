@@ -344,7 +344,7 @@ final class Audit
     {
         global $wpdb;
 
-        $rows = $wpdb->get_results("SELECT x.taxonomy, x.term_id, x.parent, x.count, t.name FROM $wpdb->term_taxonomy x JOIN $wpdb->terms t USING (term_id) ORDER BY x.taxonomy, t.term_id");
+        $rows = $wpdb->get_results("SELECT x.taxonomy, x.term_id, x.parent, x.count, t.name FROM $wpdb->term_taxonomy x JOIN $wpdb->terms t USING (term_id) WHERE x.taxonomy NOT IN ('language', 'term_language', 'post_translations', 'term_translations') ORDER BY x.taxonomy, t.term_id");
         $parents = array_column($rows, 'parent', 'term_id');
         $report = $names = [];
         foreach ($rows as $row) {

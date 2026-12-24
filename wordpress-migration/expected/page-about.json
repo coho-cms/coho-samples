@@ -4,10 +4,12 @@
   "fields": {
     "_name": "About us",
     "path": {
-      "en-US": "/about/"
+      "en-US": "/about/",
+      "de-DE": "/de/ueber-uns/"
     },
     "title": {
-      "en-US": "About us"
+      "en-US": "About us",
+      "de-DE": "Über uns"
     },
     "sortOrder": 10,
     "sections": [
@@ -15,7 +17,8 @@
         "_id": "sections-0",
         "_type": "richText",
         "body": {
-          "en-US": "Spall & Ravel Associates is a small civil engineering practice. We design junctions, drains, and the walls that hold the rest of it up.\n\nWe are twelve people. Everybody goes to site.\n\n## How we work\n\nWe look before we draw. We say what we do not know. And we would rather tell you that you do not need us than send a bill for finding out."
+          "en-US": "Spall & Ravel Associates is a small civil engineering practice. We design junctions, drains, and the walls that hold the rest of it up.\n\nWe are twelve people. Everybody goes to site.\n\n## How we work\n\nWe look before we draw. We say what we do not know. And we would rather tell you that you do not need us than send a bill for finding out.",
+          "de-DE": "Spall & Ravel Associates ist ein kleines Ingenieurbüro. Wir planen Knotenpunkte, Kanäle und die Mauern, die den Rest halten.\n\nWir sind zwölf Leute. Alle fahren auf die Baustelle.\n\n## Wie wir arbeiten\n\nWir schauen hin, bevor wir zeichnen. Wir sagen, was wir nicht wissen. Und wir sagen Ihnen lieber, dass Sie uns nicht brauchen, als Ihnen dafür eine Rechnung zu schicken."
         }
       }
     ],

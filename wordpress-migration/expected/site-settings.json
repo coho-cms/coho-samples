@@ -7,7 +7,8 @@
       "en-US": "Spall & Ravel Associates"
     },
     "tagline": {
-      "en-US": "Junctions, drains, and small structures"
+      "en-US": "Junctions, drains, and small structures",
+      "de-DE": "Knotenpunkte, Kanäle und kleine Bauwerke"
     },
     "phone": "555-0142",
     "email": "enquiries@example.com",
@@ -35,7 +36,8 @@
     ],
     "office": "entry:head-office",
     "footerText": {
-      "en-US": "© Spall & Ravel Associates. Registered in the usual place."
+      "en-US": "© Spall & Ravel Associates. Registered in the usual place.",
+      "de-DE": "© Spall & Ravel Associates. Eingetragen, wo man das eben tut."
     }
   }
 }

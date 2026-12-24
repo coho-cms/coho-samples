@@ -1,8 +1,8 @@
 <?php
 
 /**
- * 2024. The Leipzig office opens. Its pages are in English for now: the German site, and
- * Polylang with it, come with phase 3 of this sample.
+ * 2024. The Leipzig office opens, and its pages are in English. The German ones came a few
+ * weeks later, with Polylang, and are in 2024-german.php.
  */
 
 namespace Spall;

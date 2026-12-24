@@ -2,12 +2,15 @@
      has the page's first heading in it. --}}
 @extends('layout')
 
-@section('title', $page->seoTitle ?? ($page->path === '/' ? '' : $page->title))
+@use('App\Site')
+@php($sections = Site::spoken($page->sections))
+
+@section('title', $page->seoTitle ?? ($isHome ? '' : $page->title))
 
 @section('content')
-    @if ($page->path !== '/' && ($page->sections[0]->type ?? null) !== 'hero')
+    @if (!$isHome && ($sections[0]->type ?? null) !== 'hero')
         <h1>{{ $page->title }}</h1>
     @endif
     <x-coho-image :src="$page->image" width="960" height="320" fit="fill" loading="eager" class="banner" />
-    @include('parts.sections', ['sections' => $page->sections, 'holder' => $page])
+    @include('parts.sections', ['sections' => $sections, 'holder' => $page])
 @endsection

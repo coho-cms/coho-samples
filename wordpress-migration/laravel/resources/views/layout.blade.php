@@ -7,6 +7,10 @@
     // A page that says Coho could not be read cannot ask Coho for the menus, or for the site's name.
     $settings = $__env->hasSection('no-coho') ? null : $library->settings();
     $name = $settings['name'] ?? config('app.name');
+    $home = $settings === null ? '/' : $library->home();
+    // The same page in each language it is in. The second page of a list is not the same list there.
+    $translations ??= [];
+    $same = count($translations) > 1 && in_array($canonical ?? null, $translations, true);
 @endphp
 <!DOCTYPE html>
 <html lang="{{ Site::locale() }}">
@@ -22,24 +26,40 @@
     @isset($canonical)
         <link rel="canonical" href="{{ rtrim(config('app.url'), '/') . $canonical }}">
     @endisset
+    @if ($same)
+        @foreach ($translations as $locale => $address)
+            <link rel="alternate" hreflang="{{ $locale }}" href="{{ rtrim(config('app.url'), '/') . $address }}">
+        @endforeach
+    @endif
     <link rel="stylesheet" href="{{ asset('site.css') }}">
 </head>
 <body>
-    <a class="skip" href="#content">Skip to the content</a>
+    <a class="skip" href="#content">{{ __('Skip to the content') }}</a>
     @if (($settings['notice'] ?? null) !== null)
         <p class="notice">{{ $settings['notice'] }}</p>
     @endif
     <header class="masthead">
-        <a href="/" class="site-name">{{ $name }}</a>
+        <a href="{{ $home }}" class="site-name">{{ $name }}</a>
         @if ($settings !== null)
-            <nav aria-label="Main">
+            <nav aria-label="{{ __('Main') }}">
                 @include('parts.menu', ['items' => $library->menu('main')])
+            </nav>
+        @endif
+        @if (count($translations) > 1)
+            <nav aria-label="{{ __('Languages') }}">
+                <ul>
+                    @foreach ($translations as $locale => $address)
+                        @if ($locale !== Site::locale())
+                            <li><a href="{{ $address }}" lang="{{ $locale }}" hreflang="{{ $locale }}">{{ Site::languages()[$locale] }}</a></li>
+                        @endif
+                    @endforeach
+                </ul>
             </nav>
         @endif
     </header>
     <main id="content">
         @if (!empty($above))
-            <nav class="above" aria-label="Breadcrumb">
+            <nav class="above" aria-label="{{ __('Breadcrumb') }}">
                 <ol>
                     @foreach ($above as $address => $name)
                         <li><a href="{{ $address }}">{{ $name }}</a></li>
@@ -51,12 +71,16 @@
     </main>
     <footer class="site-footer">
         @if ($settings !== null)
-            <nav aria-label="Footer">
+            <nav aria-label="{{ __('Footer') }}">
                 @include('parts.menu', ['items' => $library->menu('footer')])
             </nav>
             <address>
                 @if ($settings['office'] !== null)
-                    <a href="{{ $settings['office']['address'] }}">{{ $settings['office']['title'] }}</a>
+                    @if ($settings['office']['address'] === null)
+                        <span>{{ $settings['office']['title'] }}</span>
+                    @else
+                        <a href="{{ $settings['office']['address'] }}">{{ $settings['office']['title'] }}</a>
+                    @endif
                     @foreach ($settings['office']['lines'] as $line)
                         <span>{{ $line }}</span>
                     @endforeach

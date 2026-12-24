@@ -91,7 +91,8 @@ final class Report
             'postmeta' => "SELECT post_id, meta_key, meta_value FROM $wpdb->postmeta
                             WHERE meta_key NOT IN ('_edit_lock', '_elementor_css', '_elementor_page_assets', '_elementor_element_cache')
                             ORDER BY post_id, meta_key, meta_value",
-            'terms' => "SELECT * FROM $wpdb->terms ORDER BY term_id",
+            // Polylang names a group of translations after the time it was made.
+            'terms' => "SELECT term_id, IF(name LIKE 'pll\\_%' AND CHAR_LENGTH(name) = 17, 'a group', name), IF(slug LIKE 'pll\\_%' AND CHAR_LENGTH(slug) = 17, 'a group', slug), term_group FROM $wpdb->terms ORDER BY term_id",
             'termmeta' => "SELECT term_id, meta_key, meta_value FROM $wpdb->termmeta ORDER BY term_id, meta_key",
             'term_taxonomy' => "SELECT * FROM $wpdb->term_taxonomy ORDER BY term_taxonomy_id",
             'term_relationships' => "SELECT * FROM $wpdb->term_relationships ORDER BY object_id, term_taxonomy_id",

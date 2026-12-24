@@ -4,10 +4,12 @@
   "fields": {
     "_name": "Careers",
     "path": {
-      "en-US": "/careers/"
+      "en-US": "/careers/",
+      "de-DE": "/de/stellen/"
     },
     "title": {
-      "en-US": "Careers"
+      "en-US": "Careers",
+      "de-DE": "Stellen"
     },
     "sortOrder": 50,
     "sections": [
@@ -15,7 +17,24 @@
         "_id": "sections-0",
         "_type": "richText",
         "body": {
-          "en-US": "We hire about one person a year, and we take our time over it.\n\nIf you like being outdoors and do not mind being told you are wrong, write to us from the [contact page](/contact/)."
+          "en-US": "We hire about one person a year, and we take our time over it.\n\nIf you like being outdoors and do not mind being told you are wrong, write to us from the [contact page](/contact/).",
+          "de-DE": "Wir stellen etwa eine Person im Jahr ein, und wir lassen uns Zeit damit.\n\nWenn Sie gern draußen sind und es aushalten, wenn man Ihnen sagt, dass Sie falschliegen, schreiben Sie uns."
+        }
+      },
+      {
+        "_id": "sections-de-1",
+        "_type": "callToAction",
+        "heading": {
+          "de-DE": "In Leipzig ist ein Schreibtisch frei"
+        },
+        "text": {
+          "de-DE": "Mit Blick auf ein anderes Büro."
+        },
+        "linkLabel": {
+          "de-DE": "Schreiben Sie Anja"
+        },
+        "linkUrl": {
+          "de-DE": "/de/kontakt/"
         }
       }
     ],

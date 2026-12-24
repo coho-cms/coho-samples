@@ -42,7 +42,7 @@ return [
     ],
     'BODY-05' => [
         'the theme registers the shortcode, not a plugin' => str_contains((new \ReflectionFunction($GLOBALS['shortcode_tags']['spall_quote']))->getFileName(), '/themes/spall-2014/'),
-        'three posts use it, and one closes it wrongly' => $count("SELECT COUNT(*) FROM $wpdb->posts WHERE post_type = 'post' AND post_content LIKE '%[spall\\_quote %'") === 3 && $has($body('post-gully-pot'), '[/spall_qoute]'),
+        'four posts use it, and one closes it wrongly' => $count("SELECT COUNT(*) FROM $wpdb->posts WHERE post_type = 'post' AND post_content LIKE '%[spall\\_quote %'") === 4 && $has($body('post-gully-pot'), '[/spall_qoute]'),
     ],
     'BODY-06' => [
         'a reused block is a post of its own' => $post('block-safety-notice')->post_type === 'wp_block',
@@ -214,6 +214,21 @@ return [
     'STATE-03' => [
         'a revision and an autosave are posts, told apart by name' => $count("SELECT COUNT(*) FROM $wpdb->posts WHERE post_name = '{$post('post-elm-street')->ID}-revision-v1'") === 1 && $count("SELECT COUNT(*) FROM $wpdb->posts WHERE post_name = '{$post('post-elm-street')->ID}-autosave-v1'") === 1,
         'the trash renames what is in it' => $post('project-station-square')->post_name === 'station-square__trashed',
+    ],
+    'I18N-01' => [
+        'a translation is a post of its own, with an address of its own' => $post('page-drainage-de')->ID !== $post('page-drainage')->ID && get_permalink($post('page-drainage-de')) === 'https://spallravel.example/de/leistungen/entwaesserung/',
+        'a term with a serialized list in it says which posts are one' => $count("SELECT COUNT(*) FROM $wpdb->term_taxonomy WHERE taxonomy = 'post_translations' AND description = 'a:2:{s:2:\"en\";i:2022;s:2:\"de\";i:5106;}'") === 1,
+        'a form and a project have no language' => pll_get_post_language($post('form-contact-de')->ID) === false && pll_get_post_language($post('project-elm-street-culvert')->ID) === false,
+        'the tagline is translated in the meta of a term' => pll_translate_string($option('blogdescription'), 'de') === 'Knotenpunkte, Kanäle und kleine Bauwerke',
+        'a translation can be a draft while its page is out' => $post('page-structures')->post_status === 'publish' && $post('page-structures-de')->post_status === 'draft',
+    ],
+    'I18N-02' => [
+        'one was out four days before the post it translates' => $post('post-leipzig-opens-de')->post_date < $post('post-leipzig-opens')->post_date,
+        'it has another picture too' => $meta('post-leipzig-opens-de', '_thumbnail_id') !== $meta('post-leipzig-opens', '_thumbnail_id'),
+        'two people of one name cannot have one slug' => $post('team-anja-vogt-de')->post_name === 'anja-vogt-2',
+    ],
+    'I18N-03' => [
+        'a post in German that translates nothing' => pll_get_post_language($post('post-linde')->ID) === 'de' && pll_get_post($post('post-linde')->ID, 'en') === 0,
     ],
     'STATE-04' => [
         'a draft\'s GMT date is zero' => $post('draft-gullies')->post_date_gmt === '0000-00-00 00:00:00',

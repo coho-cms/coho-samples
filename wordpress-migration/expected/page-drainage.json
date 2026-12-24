@@ -4,10 +4,12 @@
   "fields": {
     "_name": "Drainage",
     "path": {
-      "en-US": "/services/drainage/"
+      "en-US": "/services/drainage/",
+      "de-DE": "/de/leistungen/entwaesserung/"
     },
     "title": {
-      "en-US": "Drainage"
+      "en-US": "Drainage",
+      "de-DE": "Entwässerung"
     },
     "parent": "entry:services",
     "sortOrder": 2,
@@ -16,7 +18,8 @@
         "_id": "sections-0",
         "_type": "richText",
         "body": {
-          "en-US": "A road is a roof with cars on it. The water has to go somewhere, and it is better if you choose.\n\n![Water leaving a pipe for a stream](asset:outfall-2206 \"The end of the job, seen from the stream.\")\n\nWe survey what is there, work out what it can carry, and design the least that will do."
+          "en-US": "A road is a roof with cars on it. The water has to go somewhere, and it is better if you choose.\n\n![Water leaving a pipe for a stream](asset:outfall-2206 \"The end of the job, seen from the stream.\")\n\nWe survey what is there, work out what it can carry, and design the least that will do.",
+          "de-DE": "Eine Straße ist ein Dach, auf dem Autos fahren. Das Wasser muss irgendwohin, und es ist besser, wenn Sie aussuchen, wohin.\n\n![Wasser fließt aus einem Rohr in einen Bach](asset:outfall-2206 \"Das Ende der Arbeit, vom Bach aus gesehen.\")\n\nWir nehmen auf, was da ist, rechnen aus, was es ableiten kann, und planen das Wenigste, das reicht."
         }
       },
       {
@@ -24,6 +27,9 @@
         "_type": "sharedSectionLink",
         "section": "entry:safety-notice"
       }
-    ]
+    ],
+    "seoDescription": {
+      "de-DE": "Was ist da, was kann es ableiten, und was ist das Wenigste, das reicht. Straßenentwässerung von Leuten, die im Regen nachsehen."
+    }
   }
 }

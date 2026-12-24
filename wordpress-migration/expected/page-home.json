@@ -4,10 +4,12 @@
   "fields": {
     "_name": "Home",
     "path": {
-      "en-US": "/"
+      "en-US": "/",
+      "de-DE": "/de/"
     },
     "title": {
-      "en-US": "Home"
+      "en-US": "Home",
+      "de-DE": "Startseite"
     },
     "sortOrder": 0,
     "sections": [
@@ -15,7 +17,8 @@
         "_id": "sections-0",
         "_type": "hero",
         "heading": {
-          "en-US": "Junctions, drains, and small structures"
+          "en-US": "Junctions, drains, and small structures",
+          "de-DE": "Knotenpunkte, Kanäle und kleine Bauwerke"
         },
         "image": "asset:03-interchange-2201"
       },
@@ -23,7 +26,8 @@
         "_id": "sections-1",
         "_type": "richText",
         "body": {
-          "en-US": "We are a civil engineering practice of twelve people. We look before we draw.\n\n## Lately"
+          "en-US": "We are a civil engineering practice of twelve people. We look before we draw.\n\n## Lately",
+          "de-DE": "Wir sind ein Ingenieurbüro mit zwölf Leuten. Wir schauen hin, bevor wir zeichnen.\n\n## Zuletzt"
         }
       },
       {
@@ -36,7 +40,8 @@
         "_id": "sections-3",
         "_type": "richText",
         "body": {
-          "en-US": "## From the drainage desk"
+          "en-US": "## From the drainage desk",
+          "de-DE": "## Aus der Entwässerung"
         }
       },
       {
@@ -50,18 +55,28 @@
         "_id": "sections-5",
         "_type": "callToAction",
         "heading": {
-          "en-US": "Have a wet road?"
+          "en-US": "Have a wet road?",
+          "de-DE": "Ist Ihre Straße nass?"
         },
         "text": {
-          "en-US": "Send us a photograph of it, on the day it was wet."
+          "en-US": "Send us a photograph of it, on the day it was wet.",
+          "de-DE": "Schicken Sie uns ein Foto davon, vom Tag, an dem sie nass war."
         },
         "linkLabel": {
-          "en-US": "Write to us"
+          "en-US": "Write to us",
+          "de-DE": "Schreiben Sie uns"
         },
         "linkUrl": {
-          "en-US": "/contact/"
+          "en-US": "/contact/",
+          "de-DE": "/de/kontakt/"
         }
       }
-    ]
+    ],
+    "seoTitle": {
+      "de-DE": "Ingenieurbüro für Knotenpunkte und Entwässerung"
+    },
+    "seoDescription": {
+      "de-DE": "Ein kleines Ingenieurbüro für Straßen, Entwässerung und kleine Bauwerke. Wir schauen hin, bevor wir zeichnen."
+    }
   }
 }

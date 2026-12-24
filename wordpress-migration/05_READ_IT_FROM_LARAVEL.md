@@ -152,7 +152,38 @@ add a captcha. If you would rather not run any of this, use a form service, and 
 in `formLink.blade.php`.
 
 What it says when an answer is wrong, such as "This is not an email address.", is in the
-controller. Move those into Coho too if your editors want them.
+controller, and in German in `lang/de-DE.json`. Move those into Coho too if your editors want
+them.
+
+## Two languages
+
+An entry has a `path` for each language it is in, so the list of addresses says which language
+each one belongs to. Nothing in the site looks for `/de/`. It reads the entry in that language:
+
+```php
+$entry = $this->coho->byId($routes[$path]['id'], depth: 1, locale: $routes[$path]['locale']);
+```
+
+One read gives one language. **Coho leaves out what has no translation, and does not put another
+language in its place**, so the site decides what to do about each gap:
+
+| What has no translation | What the site does |
+|---|---|
+| A post, a project, or a menu item | It is not in the lists or the menu of that language |
+| Somebody who wrote a post, with no page in it | Their name, without a link |
+| A section of a page | It is left out |
+| The notice, the office's name, and a link's label | The site's own language |
+
+That last row is why the notice about Weir Street is in English on a German page. Nobody
+translated it in WordPress either.
+
+If a page is in both languages, the header has a link to the other one, and search engines are
+told with `hreflang`. Words that belong to the site and not to an entry, such as "Older" and
+"This is not an email address.", are in [`lang/de-DE.json`](laravel/lang/de-DE.json). A test
+fails if one is missing.
+
+For a third language, add it to `languages` in [`config/site.php`](laravel/config/site.php), and
+a file for it in `lang/`. The rest is an editor's work.
 
 ## See a draft
 
@@ -175,8 +206,8 @@ page is gone, which tells a search engine to stop asking.
 What is here now comes first. If somebody makes a page at an address that redirects, they get
 their page.
 
-We asked both sites for each of the 117 addresses that we could find on the old one. 99 are a
-page on both, and 14 are one redirect to a page here. These are the other four:
+We asked both sites for each of the 138 addresses that we could find on the old one, in both languages.
+118 are a page on both, and 16 are one redirect to a page here. These are the other four:
 
 | | How many | Why there is nothing |
 |---|---|---|
@@ -192,8 +223,8 @@ The site has no comments and no search.
 ## Now change your mind
 
 Suppose that next year somebody would rather use Next.js. The entries stay where they are, and
-so do the editors. What you write again is what is in `laravel/`: about 1,600 lines and
-a stylesheet, and 550 of those lines are views. You could run both for a while, and move one section of the site at a
+so do the editors. What you write again is what is in `laravel/`: about 1,700 lines and
+a stylesheet, and 570 of those lines are views. You could run both for a while, and move one section of the site at a
 time, because both would be reading the same content.
 
 That is what the migration was for. Taking the content out of WordPress was the hard part, and

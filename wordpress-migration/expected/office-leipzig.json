@@ -4,13 +4,16 @@
   "fields": {
     "_name": "Leipzig",
     "path": {
-      "en-US": "/offices/leipzig/"
+      "en-US": "/offices/leipzig/",
+      "de-DE": "/de/offices/buero-leipzig/"
     },
     "title": {
-      "en-US": "Leipzig"
+      "en-US": "Leipzig",
+      "de-DE": "Büro Leipzig"
     },
     "body": {
-      "en-US": "Third floor, on the courtyard side. Take the stairs: the elevator is under review."
+      "en-US": "Third floor, on the courtyard side. Take the stairs: the elevator is under review.",
+      "de-DE": "Dritter Stock, auf der Hofseite. Nehmen Sie die Treppe: Der Aufzug wird geprüft."
     },
     "headOffice": false,
     "phone": "555-0144",

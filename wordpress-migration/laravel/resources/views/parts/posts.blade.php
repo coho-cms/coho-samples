@@ -15,13 +15,13 @@
     @endforeach
 </ul>
 @if ($list->pages > 1)
-    <nav class="pages" aria-label="Pages of posts">
+    <nav class="pages" aria-label="{{ __('Pages of posts') }}">
         @if ($list->newer() !== null)
-            <a href="{{ $list->newer() }}" rel="prev">Newer</a>
+            <a href="{{ $list->newer() }}" rel="prev">{{ __('Newer') }}</a>
         @endif
-        <span>Page {{ $list->number }} of {{ $list->pages }}</span>
+        <span>{{ __('Page :number of :pages', ['number' => $list->number, 'pages' => $list->pages]) }}</span>
         @if ($list->older() !== null)
-            <a href="{{ $list->older() }}" rel="next">Older</a>
+            <a href="{{ $list->older() }}" rel="next">{{ __('Older') }}</a>
         @endif
     </nav>
 @endif

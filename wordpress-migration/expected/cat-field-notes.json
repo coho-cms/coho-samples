@@ -4,13 +4,16 @@
   "fields": {
     "_name": "Field notes",
     "path": {
-      "en-US": "/category/field-notes/"
+      "en-US": "/category/field-notes/",
+      "de-DE": "/de/category/feldnotizen/"
     },
     "name": {
-      "en-US": "Field notes"
+      "en-US": "Field notes",
+      "de-DE": "Feldnotizen"
     },
     "description": {
-      "en-US": "What we saw, and what we made of it."
+      "en-US": "What we saw, and what we made of it.",
+      "de-DE": "Was wir gesehen haben, und was wir davon halten."
     }
   }
 }

@@ -57,6 +57,38 @@ final class Seeder
         update_option('spall_seeded', '1', false);
     }
 
+    /**
+     * Adds to a site that is there already, in a second language. An item that has `translates`
+     * is a translation of that one, and one that has `german` is a translation of nothing.
+     */
+    public function resume(): void
+    {
+        foreach (Report::keys() as $key => $item) {
+            if ($item['id'] > 0) {
+                $this->remember($key, $item['id']);
+                if ($item['type'] === 'attachment') {
+                    $this->paths[$key] = '/wp-content/uploads/' . get_post_meta($item['id'], '_wp_attached_file', true);
+                }
+            }
+        }
+        Clock::start();
+        wp_set_current_user($this->id('user-anja'));
+        Clock::set('2024-02-19 09:00:00');
+        $this->terms();
+        foreach ($this->all('terms') as $term) {
+            $id = $this->id($term['key']);
+            pll_set_term_language($id, 'de');
+            pll_save_term_translations(['en' => $this->id($term['translates']), 'de' => $id]);
+        }
+        $posts = $this->all('posts');
+        foreach ($posts as $post) {
+            $this->insert($post);
+        }
+        foreach ($posts as $post) {
+            $this->finish($post);
+        }
+    }
+
     public function id(string $key): int
     {
         return $this->ids[$key] ?? throw new RuntimeException("No item has the key $key.");
@@ -272,6 +304,12 @@ final class Seeder
             'post_author' => $this->id($post['author']),
         ]), true), $post['key']);
         $this->expect($post, $id);
+        if (isset($post['translates']) || isset($post['german'])) {
+            pll_set_post_language($id, 'de');
+        }
+        if (isset($post['translates'])) {
+            pll_save_post_translations(['en' => $this->id($post['translates']), 'de' => $id]);
+        }
     }
 
     /** Second pass: everything else. */

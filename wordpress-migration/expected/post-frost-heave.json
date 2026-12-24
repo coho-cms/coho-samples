@@ -4,13 +4,16 @@
   "fields": {
     "_name": "Frost heave, explained slowly",
     "path": {
-      "en-US": "/2014/12/frost-heave-explained-slowly/"
+      "en-US": "/2014/12/frost-heave-explained-slowly/",
+      "de-DE": "/de/2024/11/frosthebung-langsam-erklaert/"
     },
     "title": {
-      "en-US": "Frost heave, explained slowly"
+      "en-US": "Frost heave, explained slowly",
+      "de-DE": "Frosthebung, langsam erklärt"
     },
     "body": {
-      "en-US": "People think a road lifts in winter because water swells when it freezes. It does swell, by about a tenth, and that is not enough.\n\n### What really happens\n\nAs the ground freezes from the top, water is drawn up from below and freezes in layers. Each layer is a lens of ice, and it keeps growing for as long as the cold lasts and the water keeps coming.\n\n### Three things it needs\n\nCold, water, and a soil fine enough to draw one up to meet the other. Take away any one and the road stays where you put it.\n\nYou cannot do much about the cold. That leaves drains and stone, which is most of what we do.\n\n> Keep the water out and the winter is somebody else's problem.\n>\n> — Marguerite Spall"
+      "en-US": "People think a road lifts in winter because water swells when it freezes. It does swell, by about a tenth, and that is not enough.\n\n### What really happens\n\nAs the ground freezes from the top, water is drawn up from below and freezes in layers. Each layer is a lens of ice, and it keeps growing for as long as the cold lasts and the water keeps coming.\n\n### Three things it needs\n\nCold, water, and a soil fine enough to draw one up to meet the other. Take away any one and the road stays where you put it.\n\nYou cannot do much about the cold. That leaves drains and stone, which is most of what we do.\n\n> Keep the water out and the winter is somebody else's problem.\n>\n> — Marguerite Spall",
+      "de-DE": "Viele glauben, eine Straße hebt sich im Winter, weil Wasser sich beim Gefrieren ausdehnt. Das tut es, um etwa ein Zehntel, und das reicht nicht.\n\n## Was wirklich passiert\n\nDer Boden gefriert von oben. Wasser wird von unten angesaugt und gefriert in Schichten. Jede Schicht ist eine Eislinse, und sie wächst, solange es kalt bleibt und Wasser nachkommt.\n\n## Drei Dinge braucht es\n\nKälte, Wasser und einen Boden, der fein genug ist, um das eine zum anderen zu ziehen. Gegen die Kälte können Sie wenig tun. Bleiben Kanäle und Schotter, und das ist das meiste von dem, was wir machen."
     },
     "layout": "standard",
     "publishedAt": "2014-12-08T15:30:00Z",

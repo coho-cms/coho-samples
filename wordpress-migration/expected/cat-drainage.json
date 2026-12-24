@@ -4,10 +4,12 @@
   "fields": {
     "_name": "Drainage",
     "path": {
-      "en-US": "/category/drainage/"
+      "en-US": "/category/drainage/",
+      "de-DE": "/de/category/entwaesserung/"
     },
     "name": {
-      "en-US": "Drainage"
+      "en-US": "Drainage",
+      "de-DE": "Entwässerung"
     }
   }
 }

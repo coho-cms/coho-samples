@@ -14,8 +14,10 @@ use Psr\Http\Message\ResponseInterface;
  */
 final class FakeCoho implements ClientInterface
 {
-    /** @var array<string, array<string, mixed>> By slug, which is the id here too. */
-    public array $entries;
+    private const LOCALES = ['en-US', 'de-DE'];
+
+    /** @var array<string, array<string, array<string, mixed>>> By language, and then by slug, which is the id here too. */
+    public array $entries = [];
 
     /** Set to answer every request with this status, as when a token is wrong. */
     public ?int $failWith = null;
@@ -33,32 +35,32 @@ final class FakeCoho implements ClientInterface
             }
         }
 
-        $entries = [];
         foreach (glob(__DIR__ . '/../../expected/*.json') ?: [] as $file)
         {
             $entry = self::read($file);
-            $slugs = [];
-            $fields = $this->deliver($entry['fields'], $slugs);
-            $fields['_bodyAssets'] = array_map($this->asset(...), array_values(array_unique($slugs)));
-            $entries[$entry['slug']] = [
-                'id' => $entry['slug'],
-                'slug' => $entry['slug'],
-                'type' => $entry['type'],
-                'locale' => 'en-US',
-                'fields' => $fields,
-            ];
+            // Coho writes down the assets that the words name in any language, and sends them all.
+            preg_match_all('/\]\(asset:([a-z0-9-]+)/', (string) json_encode($entry['fields']), $named);
+            foreach (self::LOCALES as $locale)
+            {
+                $this->entries[$locale][$entry['slug']] = [
+                    'id' => $entry['slug'],
+                    'slug' => $entry['slug'],
+                    'type' => $entry['type'],
+                    'locale' => $locale,
+                    'fields' => $this->deliver($entry['fields'], $locale) + ['_bodyAssets' => array_map($this->asset(...), array_values(array_unique($named[1])))],
+                ];
+            }
         }
-        $this->entries = $entries;
     }
 
     /**
-     * An entry with some of its fields changed, as if an editor had been there.
+     * An entry with some of its fields changed in one language, as if an editor had been there.
      *
      * @param array<string, mixed> $fields
      */
-    public function change(string $slug, array $fields): void
+    public function change(string $slug, array $fields, string $locale = 'en-US'): void
     {
-        $this->entries[$slug]['fields'] = $fields + $this->entries[$slug]['fields'];
+        $this->entries[$locale][$slug]['fields'] = $fields + $this->entries[$locale][$slug]['fields'];
     }
 
     public function sendRequest(RequestInterface $request): ResponseInterface
@@ -71,16 +73,18 @@ final class FakeCoho implements ClientInterface
         parse_str($request->getUri()->getQuery(), $query);
         $path = $request->getUri()->getPath();
         $depth = (int) ($query['depth'] ?? 0);
+        // The site asks for a language every time. Coho would send a request with none every language.
+        $entries = $this->entries[$query['locale']];
 
-        if (preg_match('#/entries(?:-by-slug)?/([^/]+)$#', $path, $match) === 1 && isset($this->entries[$match[1]]))
+        if (preg_match('#/entries(?:-by-slug)?/([^/]+)$#', $path, $match) === 1 && isset($entries[$match[1]]))
         {
-            return self::json($this->graph([$match[1]], $depth));
+            return self::json($this->graph($entries, [$match[1]], $depth));
         }
 
         if (str_ends_with($path, '/entries'))
         {
             $field = ltrim($query['order'] ?? 'publishedAt', '-');
-            $found = array_values(array_filter($this->entries, fn (array $entry): bool => $entry['type'] === $query['type']));
+            $found = array_values(array_filter($entries, fn (array $entry): bool => $entry['type'] === $query['type']));
             usort($found, fn (array $a, array $b): int => ($a['fields'][$field] ?? null) <=> ($b['fields'][$field] ?? null));
             if (str_starts_with($query['order'] ?? '', '-'))
             {
@@ -90,43 +94,39 @@ final class FakeCoho implements ClientInterface
             // Fewer than are asked for, as Coho may, so that the site has to ask again.
             $page = array_slice($found, $from, 12);
 
-            return self::json($this->graph(array_column($page, 'id'), $depth) + ['hasMore' => $from + count($page) < count($found)]);
+            return self::json($this->graph($entries, array_column($page, 'id'), $depth) + ['hasMore' => $from + count($page) < count($found)]);
         }
 
         return self::json(['code' => 'NOT_FOUND', 'title' => 'Not found', 'status' => 404], 404);
     }
 
     /**
-     * What a field holds, as delivery gives it: one locale, ids for entries, and whole assets.
-     *
-     * @param list<string> $named The assets that Markdown names, added to as they are found.
+     * What a field holds, as delivery gives it: one language, ids for entries, and whole assets. A
+     * field with no words in the language is left out.
      */
-    private function deliver(mixed $value, array &$named): mixed
+    private function deliver(mixed $value, string $locale): mixed
     {
         if (is_array($value))
         {
-            if (array_keys($value) === ['en-US'])
-            {
-                return $this->deliver($value['en-US'], $named);
-            }
             $delivered = [];
             foreach ($value as $key => $each)
             {
-                $delivered[$key] = $this->deliver($each, $named);
+                if (is_array($each) && $each !== [] && array_diff(array_keys($each), self::LOCALES) === [])
+                {
+                    $each = $each[$locale] ?? null;
+                }
+                if ($each !== null)
+                {
+                    $delivered[$key] = $this->deliver($each, $locale);
+                }
             }
 
             return $delivered;
         }
-        if (!is_string($value))
-        {
-            return $value;
-        }
-        if (preg_match('/^(entry|asset):([a-z0-9-]+)$/D', $value, $match) === 1)
+        if (is_string($value) && preg_match('/^(entry|asset):([a-z0-9-]+)$/D', $value, $match) === 1)
         {
             return $match[1] === 'entry' ? $match[2] : $this->asset($match[2]);
         }
-        preg_match_all('/\]\(asset:([a-z0-9-]+)/', $value, $matches);
-        array_push($named, ...$matches[1]);
 
         return $value;
     }
@@ -144,10 +144,11 @@ final class FakeCoho implements ClientInterface
     /**
      * The entries with these ids, and what they link to, as far as the depth reaches.
      *
+     * @param array<string, array<string, mixed>> $all In one language.
      * @param list<string> $roots
      * @return array<string, mixed>
      */
-    private function graph(array $roots, int $depth): array
+    private function graph(array $all, array $roots, int $depth): array
     {
         $entries = [];
         $unresolved = [];
@@ -156,7 +157,7 @@ final class FakeCoho implements ClientInterface
             $next = [];
             foreach ($level as $id)
             {
-                $entries[$id] = $this->entries[$id];
+                $entries[$id] = $all[$id];
                 foreach (['parent', 'office', 'team', 'sectors', 'relatedProjects', 'author', 'categories', 'tags', 'related'] as $field)
                 {
                     array_push($next, ...(array) ($entries[$id]['fields'][$field] ?? []));

@@ -21,35 +21,40 @@ class SiteTest extends TestCase
 
     public function test_every_entry_answers_at_its_old_address(): void
     {
-        $visited = 0;
-        foreach ($this->coho->entries as $slug => $entry)
+        $visited = [];
+        foreach ($this->coho->entries as $locale => $entries)
         {
-            $path = $entry['fields']['path'] ?? null;
-            if ($path === null)
+            foreach ($entries as $slug => $entry)
             {
-                $this->assertContains($entry['type'], ['sharedSection', 'form', 'siteNavigation', 'siteSettings', 'redirect'], "{$slug} has no address");
-                continue;
+                $path = $entry['fields']['path'] ?? null;
+                if ($path === null)
+                {
+                    $elsewhere = array_filter($this->coho->entries, fn (array $in): bool => isset($in[$slug]['fields']['path']));
+                    $this->assertTrue($elsewhere !== [] || in_array($entry['type'], ['sharedSection', 'form', 'siteNavigation', 'siteSettings', 'redirect'], true), "{$slug} has no address");
+                    continue;
+                }
+                $response = $this->get($path);
+                $this->assertSame(200, $response->status(), $path);
+                $response->assertSee("<html lang=\"{$locale}\">", false);
+                if (!in_array($path, ['/', '/de/'], true))
+                {
+                    $this->assertSame(1, substr_count((string) $response->getContent(), '</h1>'), $path);
+                    $response->assertSee($entry['fields']['title'] ?? $entry['fields']['fullName'] ?? $entry['fields']['name']);
+                }
+                $response->assertSee('<link rel="canonical" href="' . rtrim(config('app.url'), '/') . $path . '">', false);
+                $visited[$locale] = ($visited[$locale] ?? 0) + 1;
             }
-            $response = $this->get($path);
-            $this->assertSame(200, $response->status(), $path);
-            if ($path !== '/')
-            {
-                $this->assertSame(1, substr_count((string) $response->getContent(), '</h1>'), $path);
-                $response->assertSee($entry['fields']['title'] ?? $entry['fields']['fullName'] ?? $entry['fields']['name']);
-            }
-            $response->assertSee('<link rel="canonical" href="' . rtrim(config('app.url'), '/') . $path . '">', false);
-            $visited++;
         }
-        $this->assertSame(94, $visited);
+        $this->assertSame(['en-US' => 94, 'de-DE' => 19], $visited);
     }
 
     public function test_nothing_of_wordpress_and_no_dead_link_is_on_any_page(): void
     {
         $status = [];
         $todo = ['/'];
-        foreach ($this->coho->entries as $entry)
+        foreach ($this->coho->entries as $entries)
         {
-            $todo[] = $entry['fields']['path'] ?? '/';
+            array_push($todo, ...array_filter(array_map(fn (array $entry): ?string => $entry['fields']['path'] ?? null, array_values($entries))));
         }
         while (($path = array_shift($todo)) !== null)
         {
@@ -80,7 +85,7 @@ class SiteTest extends TestCase
     public function test_every_redirect_goes_in_one_step_to_something_that_is_there(): void
     {
         $gone = [];
-        $redirects = array_filter($this->coho->entries, fn (array $entry): bool => $entry['type'] === 'redirect');
+        $redirects = array_filter($this->coho->entries['en-US'], fn (array $entry): bool => $entry['type'] === 'redirect');
         $this->assertNotEmpty($redirects);
         foreach ($redirects as $entry)
         {
@@ -157,6 +162,9 @@ class SiteTest extends TestCase
             $draft = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
             $this->get($draft['fields']['path']['en-US'])->assertNotFound();
         }
+        // A translation that is not finished is not here, and the page it is of is as it was.
+        $this->get('/de/leistungen/bauwerke/')->assertNotFound();
+        $this->get('/services/structures/')->assertOk()->assertDontSee('hreflang', false);
     }
 
     public function test_an_address_in_another_script_answers_however_it_is_encoded(): void
@@ -188,7 +196,7 @@ class SiteTest extends TestCase
 
     public function test_a_category_has_the_posts_of_the_categories_under_it(): void
     {
-        $under = array_filter($this->coho->entries, fn (array $entry): bool => in_array('junctions-category', $entry['fields']['categories'] ?? [], true)
+        $under = array_filter($this->coho->entries['en-US'], fn (array $entry): bool => in_array('junctions-category', $entry['fields']['categories'] ?? [], true)
             && !in_array('traffic', $entry['fields']['categories'], true));
         $this->assertNotEmpty($under);
         $traffic = $this->get('/category/traffic/')->getContent() . $this->get('/category/traffic/page/2/')->getContent();
@@ -241,7 +249,7 @@ class SiteTest extends TestCase
 
     public function test_html_typed_into_a_body_is_not_run(): void
     {
-        $html = (string) \App\Site::prose($this->app->make(\App\Content\Coho::class)->byId('about'), "<script>alert(1)</script>\n\n[x](javascript:alert(1))");
+        $html = (string) \App\Site::prose($this->app->make(\App\Content\Coho::class)->byId('about', locale: 'en-US'), "<script>alert(1)</script>\n\n[x](javascript:alert(1))");
         $this->assertStringNotContainsString('<script', $html);
         $this->assertStringNotContainsString('javascript:', $html);
     }

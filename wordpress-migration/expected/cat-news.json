@@ -4,10 +4,12 @@
   "fields": {
     "_name": "News",
     "path": {
-      "en-US": "/category/news/"
+      "en-US": "/category/news/",
+      "de-DE": "/de/category/neuigkeiten/"
     },
     "name": {
-      "en-US": "News"
+      "en-US": "News",
+      "de-DE": "Neuigkeiten"
     }
   }
 }

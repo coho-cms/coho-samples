@@ -10,7 +10,7 @@
         <div class="prose">{{ Site::prose($office, $office->body) }}</div>
     @endif
     <dl class="facts">
-        @foreach (['Address' => $office->address, 'Post' => $office->postalAddress] as $label => $addresses)
+        @foreach ([__('Address') => $office->address, __('Post') => $office->postalAddress] as $label => $addresses)
             @foreach ($addresses as $address)
                 <div>
                     <dt>{{ $label }}</dt>
@@ -19,8 +19,8 @@
             @endforeach
         @endforeach
         @if ($office->phone !== null)
-            <div><dt>Phone</dt><dd><a href="{{ Site::tel($office->phone) }}">{{ $office->phone }}</a></dd></div>
+            <div><dt>{{ __('Phone') }}</dt><dd><a href="{{ Site::tel($office->phone) }}">{{ $office->phone }}</a></dd></div>
         @endif
     </dl>
-    @include('parts.projects', ['heading' => 'Projects from here'])
+    @include('parts.projects', ['heading' => __('Projects from here')])
 @endsection

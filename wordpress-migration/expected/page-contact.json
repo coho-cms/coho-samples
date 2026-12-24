@@ -4,10 +4,12 @@
   "fields": {
     "_name": "Contact",
     "path": {
-      "en-US": "/contact/"
+      "en-US": "/contact/",
+      "de-DE": "/de/kontakt/"
     },
     "title": {
-      "en-US": "Contact"
+      "en-US": "Contact",
+      "de-DE": "Kontakt"
     },
     "sortOrder": 70,
     "sections": [
@@ -15,7 +17,8 @@
         "_id": "sections-0",
         "_type": "richText",
         "body": {
-          "en-US": "Ring us, or fill this in. A person reads it."
+          "en-US": "Ring us, or fill this in. A person reads it.",
+          "de-DE": "Rufen Sie an, oder füllen Sie das hier aus. Ein Mensch liest es."
         }
       },
       {

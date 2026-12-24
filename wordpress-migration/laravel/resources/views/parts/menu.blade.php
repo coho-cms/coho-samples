@@ -1,7 +1,8 @@
-{{-- A list of menu items, and the lists under them. --}}
+{{-- A list of menu items, and the lists under them. Every address begins with the home page's, so
+     that one is only here when it is the page. --}}
 <ul>
     @foreach ($items as $item)
-        @php($here = $item['address'] === '/' ? request()->getPathInfo() === '/' : str_starts_with(request()->getPathInfo(), $item['address'] ?? '?'))
+        @php($here = $item['address'] === $home ? request()->getPathInfo() === $home : str_starts_with(request()->getPathInfo(), $item['address'] ?? '?'))
         <li>
             @if ($item['address'] === null)
                 <span>{{ $item['label'] }}</span>

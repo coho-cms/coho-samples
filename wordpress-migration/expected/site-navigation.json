@@ -70,7 +70,10 @@
             "_type": "navItem",
             "entry": "entry:news"
           }
-        ]
+        ],
+        "label": {
+          "de-DE": "Blog"
+        }
       },
       {
         "_id": "main-6042",

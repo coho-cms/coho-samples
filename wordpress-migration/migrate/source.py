@@ -48,21 +48,28 @@ class Site:
         # The site's other names, which are still in old bodies. Add any that yours has had.
         self.hosts = {self.host, f"www.{self.host}", f"staging.{self.host}"}
         self.uploads = urlsplit(self.info["uploads"]).path + "/"
+        # The site's own language, and every language it is in. Most sites have one.
         self.language = self.info["language"]
+        self.languages = self.info.get("languages") or [self.language]
         # Lists that WordPress makes with no page behind them, such as every project. The new site
         # has to make them too.
         self.lists = {self.path_of(a) for a in self.info["archives"].values()}
         # Every address a visitor could open. A link to anything else goes in the report.
         self.paths = {"/"} | self.lists | {
-            self.path_of(r) for r in [*self.posts.values(), *self.terms.values(), *self.users.values()]
+            self.path_of(r) for r in [*self.posts.values(), *self.terms.values()]
             if r["url"] and r.get("status", "publish") == "publish" and not r.get("has_password") and r.get("type") not in ("wp_block", "nav_menu", "nav_menu_item")
         }
+        self.paths |= {self.path_of({"url": url}) for user in self.users.values() for url in user["pages"].values()}
         # Every file by every address it has, since WordPress makes smaller copies and links to those.
         self.files: dict[str, int] = {}
         for number, a in self.attachments.items():
             folder = a["file"].rpartition("/")[0]
             for name in [a["file"], a["original"], *(f"{folder}/{size}" for size in a["sizes"])]:
                 self.files[name] = number
+
+    def is_the(self, role: str, post: dict[str, Any]) -> bool:
+        """Whether a page is the home page, or the one that lists the posts, in any language."""
+        return self.info[role] in {post["id"], *(post.get("translations") or {}).values()}
 
     def is_here(self, url: str) -> bool:
         return urlsplit(url).netloc in {"", *self.hosts}
