@@ -1,0 +1,51 @@
+{
+  "type": "project",
+  "slug": "every-gully-in-the-county",
+  "fields": {
+    "_name": "Every gully in the county",
+    "path": {
+      "en-US": "/projects/every-gully-in-the-county/"
+    },
+    "title": {
+      "en-US": "Every gully in the county"
+    },
+    "body": {
+      "en-US": "We are counting them. There are more than the county thought, and fewer than the county paid to have emptied."
+    },
+    "reference": "SR-2311",
+    "stage": "active",
+    "featured": true,
+    "startedAt": "2023-11-06T00:00:00Z",
+    "publishedAt": "2023-11-06T18:00:00Z",
+    "contractValue": 76000,
+    "sortOrder": 10,
+    "office": "entry:the-yard",
+    "team": [
+      "entry:tom-okafor"
+    ],
+    "sectors": [
+      "entry:water"
+    ],
+    "image": "asset:gully-pot-147",
+    "milestones": [
+      {
+        "_id": "milestones-0",
+        "_type": "milestone",
+        "date": "2023-11-06T00:00:00Z",
+        "title": {
+          "en-US": "First thousand"
+        },
+        "done": true
+      },
+      {
+        "_id": "milestones-1",
+        "_type": "milestone",
+        "date": "2024-07-01T00:00:00Z",
+        "title": {
+          "en-US": "The rest"
+        },
+        "done": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "teamMember",
+  "slug": "ines-moreau",
+  "fields": {
+    "_name": "Inès Moreau",
+    "path": {
+      "en-US": "/people/ines-moreau/"
+    },
+    "fullName": "Inès Moreau",
+    "title": {
+      "en-US": "Structural Engineer"
+    },
+    "disciplines": [
+      "structures",
+      "drainage"
+    ],
+    "bio": {
+      "en-US": "Inès designs walls. She can tell you what is wrong with yours from the bus."
+    },
+    "yearsExperience": 8,
+    "photo": "asset:ines-moreau-4045"
+  }
+}

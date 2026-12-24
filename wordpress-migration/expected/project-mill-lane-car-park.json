@@ -1,0 +1,44 @@
+{
+  "type": "project",
+  "slug": "mill-lane-car-park",
+  "fields": {
+    "_name": "Mill Lane car park",
+    "path": {
+      "en-US": "/projects/mill-lane-car-park/"
+    },
+    "title": {
+      "en-US": "Mill Lane car park"
+    },
+    "body": {
+      "en-US": "48 spaces, and paving that lets the rain through."
+    },
+    "reference": "SR-1709",
+    "stage": "complete",
+    "featured": false,
+    "startedAt": "2017-09-11T00:00:00Z",
+    "finishedAt": "2018-04-30T00:00:00Z",
+    "publishedAt": "2023-04-03T17:00:00Z",
+    "contractValue": 0,
+    "sortOrder": 5,
+    "office": "entry:the-yard",
+    "team": [
+      "entry:tom-okafor"
+    ],
+    "sectors": [
+      "entry:transport",
+      "entry:water"
+    ],
+    "drawing": "asset:site-plan-1021",
+    "milestones": [
+      {
+        "_id": "milestones-0",
+        "_type": "milestone",
+        "date": "2018-04-30T00:00:00Z",
+        "title": {
+          "en-US": "First car parked across two spaces"
+        },
+        "done": true
+      }
+    ]
+  }
+}

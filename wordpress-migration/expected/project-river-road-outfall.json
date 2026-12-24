@@ -1,0 +1,55 @@
+{
+  "type": "project",
+  "slug": "river-road-outfall",
+  "fields": {
+    "_name": "River Road outfall",
+    "path": {
+      "en-US": "/projects/river-road-outfall/"
+    },
+    "title": {
+      "en-US": "River Road outfall"
+    },
+    "body": {
+      "en-US": "The river was coming up the drain. It has a flap on it now."
+    },
+    "reference": "SR-2006",
+    "stage": "complete",
+    "featured": false,
+    "startedAt": "2020-09-07T00:00:00Z",
+    "finishedAt": "2021-03-26T00:00:00Z",
+    "publishedAt": "2023-03-27T17:00:00Z",
+    "contractValue": 43000,
+    "sortOrder": 4,
+    "office": "entry:the-yard",
+    "team": [
+      "entry:tom-okafor"
+    ],
+    "sectors": [
+      "entry:water"
+    ],
+    "relatedProjects": [
+      "entry:elm-street-culvert"
+    ],
+    "image": "asset:outfall-2206",
+    "milestones": [
+      {
+        "_id": "milestones-0",
+        "_type": "milestone",
+        "date": "2020-09-07T00:00:00Z",
+        "title": {
+          "en-US": "Survey at low water"
+        },
+        "done": true
+      },
+      {
+        "_id": "milestones-1",
+        "_type": "milestone",
+        "date": "2021-03-26T00:00:00Z",
+        "title": {
+          "en-US": "Flap valve fitted"
+        },
+        "done": true
+      }
+    ]
+  }
+}

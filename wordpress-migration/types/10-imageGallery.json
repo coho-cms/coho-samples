@@ -1,0 +1,7 @@
+{
+  "_name": "Image gallery",
+  "kind": "component",
+  "fields": [
+    { "id": "images", "name": "Images", "type": "asset", "required": true, "many": true, "accept": ["image/*"] }
+  ]
+}

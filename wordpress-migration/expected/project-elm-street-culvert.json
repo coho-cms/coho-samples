@@ -1,0 +1,205 @@
+{
+  "type": "project",
+  "slug": "elm-street-culvert",
+  "fields": {
+    "_name": "Elm Street culvert",
+    "path": {
+      "en-US": "/projects/elm-street-culvert/"
+    },
+    "title": {
+      "en-US": "Elm Street culvert"
+    },
+    "summary": {
+      "en-US": "A culvert nobody had on record, and what we did about it."
+    },
+    "body": {
+      "en-US": "The street flooded at the same spot for years. The drain there was sound. It was full of somebody else's water."
+    },
+    "reference": "SR-1703",
+    "stage": "complete",
+    "featured": true,
+    "startedAt": "2023-03-06T00:00:00Z",
+    "finishedAt": "2024-05-17T00:00:00Z",
+    "publishedAt": "2023-03-06T18:00:00Z",
+    "contractValue": 184000,
+    "sortOrder": 1,
+    "office": "entry:head-office",
+    "team": [
+      "entry:tom-okafor",
+      "entry:ines-moreau"
+    ],
+    "sectors": [
+      "entry:water",
+      "entry:culverts"
+    ],
+    "relatedProjects": [
+      "entry:river-road-outfall",
+      "entry:mill-lane-car-park"
+    ],
+    "image": "asset:culvert-4046",
+    "drawing": "asset:site-plan-1020",
+    "photos": [
+      "asset:culvert-4046",
+      "asset:ditch-3020",
+      "asset:outfall-2206"
+    ],
+    "milestones": [
+      {
+        "_id": "milestones-0",
+        "_type": "milestone",
+        "date": "2023-03-06T00:00:00Z",
+        "title": {
+          "en-US": "Camera survey"
+        },
+        "done": true
+      },
+      {
+        "_id": "milestones-1",
+        "_type": "milestone",
+        "date": "2023-06-12T00:00:00Z",
+        "title": {
+          "en-US": "Culvert mapped, end to end"
+        },
+        "done": true
+      },
+      {
+        "_id": "milestones-2",
+        "_type": "milestone",
+        "date": "2023-10-02T00:00:00Z",
+        "title": {
+          "en-US": "Outfall re-routed"
+        },
+        "done": true
+      },
+      {
+        "_id": "milestones-3",
+        "_type": "milestone",
+        "date": "2024-05-17T00:00:00Z",
+        "title": {
+          "en-US": "Street resurfaced"
+        },
+        "done": true
+      }
+    ],
+    "phases": [
+      {
+        "_id": "phases-0",
+        "_type": "phase",
+        "name": {
+          "en-US": "Find it"
+        },
+        "tasks": [
+          {
+            "_id": "tasks-0",
+            "_type": "task",
+            "name": {
+              "en-US": "Survey"
+            },
+            "deliverables": [
+              {
+                "_id": "deliverables-0",
+                "_type": "deliverable",
+                "name": {
+                  "en-US": "Levels"
+                }
+              },
+              {
+                "_id": "deliverables-1",
+                "_type": "deliverable",
+                "name": {
+                  "en-US": "Site plan"
+                },
+                "file": "asset:site-plan-1020"
+              }
+            ]
+          },
+          {
+            "_id": "tasks-1",
+            "_type": "task",
+            "name": {
+              "en-US": "Search the records"
+            },
+            "deliverables": [
+              {
+                "_id": "deliverables-0",
+                "_type": "deliverable",
+                "name": {
+                  "en-US": "A letter saying there are none"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_id": "phases-1",
+        "_type": "phase",
+        "name": {
+          "en-US": "Fix it"
+        },
+        "tasks": [
+          {
+            "_id": "tasks-0",
+            "_type": "task",
+            "name": {
+              "en-US": "Move the outfall"
+            },
+            "deliverables": [
+              {
+                "_id": "deliverables-0",
+                "_type": "deliverable",
+                "name": {
+                  "en-US": "As-built drawing"
+                },
+                "file": "asset:site-plan-1020"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "The camera went in at the gully and came out somewhere that was not on the drawing.\n\nIt was a brick culvert, a meter across, still running."
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "imageGallery",
+        "images": [
+          "asset:culvert-4046",
+          "asset:outfall-2206"
+        ]
+      },
+      {
+        "_id": "sections-2",
+        "_type": "pullQuote",
+        "words": {
+          "en-US": "I have lived here thirty years and never knew it had a river."
+        },
+        "attribution": {
+          "en-US": "A resident of number 12"
+        }
+      },
+      {
+        "_id": "sections-3",
+        "_type": "callToAction",
+        "heading": {
+          "en-US": "Is your street wet in one place?"
+        },
+        "text": {
+          "en-US": "It may not be your drain."
+        },
+        "linkLabel": {
+          "en-US": "Write to us"
+        },
+        "linkUrl": {
+          "en-US": "/contact/"
+        }
+      }
+    ]
+  }
+}

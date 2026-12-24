@@ -1,0 +1,30 @@
+{
+  "type": "project",
+  "slug": "canal-footbridge",
+  "fields": {
+    "_name": "Canal footbridge",
+    "path": {
+      "en-US": "/projects/canal-footbridge/"
+    },
+    "title": {
+      "en-US": "Canal footbridge"
+    },
+    "body": {
+      "en-US": "The odd footbridge. This is the odd one."
+    },
+    "reference": "SR-2302",
+    "stage": "planned",
+    "featured": false,
+    "publishedAt": "2023-05-02T17:00:00Z",
+    "sortOrder": 8,
+    "office": "entry:head-office",
+    "team": [
+      "entry:ines-moreau"
+    ],
+    "sectors": [
+      "entry:transport",
+      "entry:structures"
+    ],
+    "image": "asset:footbridge-149"
+  }
+}

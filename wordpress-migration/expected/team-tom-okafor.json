@@ -1,0 +1,22 @@
+{
+  "type": "teamMember",
+  "slug": "tom-okafor",
+  "fields": {
+    "_name": "Tom Okafor",
+    "path": {
+      "en-US": "/people/tom-okafor/"
+    },
+    "fullName": "Tom Okafor",
+    "title": {
+      "en-US": "Senior Drainage Engineer"
+    },
+    "disciplines": [
+      "drainage"
+    ],
+    "bio": {
+      "en-US": "Tom finds out where the water goes. He would rather look than guess, and he has the boots for it."
+    },
+    "yearsExperience": 11,
+    "photo": "asset:tom-okafor-4044"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "_name": "Task",
+  "kind": "component",
+  "fields": [
+    { "id": "name", "name": "Name", "type": "text", "required": true, "localized": true, "max": 200 },
+    { "id": "deliverables", "name": "Deliverables", "type": "repeater", "of": ["deliverable"] }
+  ]
+}

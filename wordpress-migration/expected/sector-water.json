@@ -1,0 +1,18 @@
+{
+  "type": "category",
+  "slug": "water",
+  "fields": {
+    "_name": "Water",
+    "path": {
+      "en-US": "/sector/water/"
+    },
+    "name": {
+      "en-US": "Water"
+    },
+    "description": {
+      "en-US": "Drains, culverts, and the outfall at the end."
+    },
+    "color": "#53707f",
+    "icon": "asset:sector-drainage-4041"
+  }
+}

@@ -45,6 +45,7 @@ services:
       - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
       - .:/fixture:ro
       - ../audit:/audit:ro
+      - ../extract:/extract:ro
       - ../../sample-assets:/sample-assets:ro
     healthcheck:
       test: ["CMD", "test", "-e", "/var/www/html/wp-config.php"]

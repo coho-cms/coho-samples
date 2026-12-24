@@ -1,0 +1,8 @@
+{
+  "_name": "Deliverable",
+  "kind": "component",
+  "fields": [
+    { "id": "name", "name": "Name", "type": "text", "required": true, "localized": true, "max": 200 },
+    { "id": "file", "name": "File", "type": "asset", "accept": ["application/pdf", "image/*"] }
+  ]
+}

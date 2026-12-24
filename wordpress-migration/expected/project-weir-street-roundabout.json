@@ -1,0 +1,92 @@
+{
+  "type": "project",
+  "slug": "weir-street-roundabout",
+  "fields": {
+    "_name": "Weir Street roundabout",
+    "path": {
+      "en-US": "/projects/weir-street-roundabout/"
+    },
+    "title": {
+      "en-US": "Weir Street roundabout"
+    },
+    "summary": {
+      "en-US": "A crossroads that wanted to be a roundabout."
+    },
+    "body": {
+      "en-US": "Drivers were already treating it as one. We drew what they were doing and tidied it up."
+    },
+    "reference": "SR-1911",
+    "stage": "complete",
+    "featured": true,
+    "startedAt": "2021-11-01T00:00:00Z",
+    "finishedAt": "2023-02-24T00:00:00Z",
+    "publishedAt": "2023-03-13T17:00:00Z",
+    "contractValue": 612500.5,
+    "sortOrder": 2,
+    "office": "entry:head-office",
+    "team": [
+      "entry:priya-shah"
+    ],
+    "sectors": [
+      "entry:roundabouts"
+    ],
+    "relatedProjects": [
+      "entry:harrow-road-signals",
+      "entry:school-crossing-weir-street",
+      "entry:mill-lane-car-park"
+    ],
+    "image": "asset:roundabout-4047",
+    "drawing": "asset:roundabout-functionality-4048",
+    "photos": [
+      "asset:roundabout-4047"
+    ],
+    "milestones": [
+      {
+        "_id": "milestones-0",
+        "_type": "milestone",
+        "date": "2021-11-01T00:00:00Z",
+        "title": {
+          "en-US": "Counts"
+        },
+        "done": true
+      },
+      {
+        "_id": "milestones-1",
+        "_type": "milestone",
+        "date": "2022-05-09T00:00:00Z",
+        "title": {
+          "en-US": "Design agreed"
+        },
+        "done": true
+      },
+      {
+        "_id": "milestones-2",
+        "_type": "milestone",
+        "date": "2023-02-24T00:00:00Z",
+        "title": {
+          "en-US": "Open to traffic"
+        },
+        "done": true
+      }
+    ],
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "pullQuote",
+        "words": {
+          "en-US": "It took me a week to stop stopping."
+        },
+        "attribution": {
+          "en-US": "A bus driver"
+        }
+      },
+      {
+        "_id": "sections-1",
+        "_type": "richText",
+        "body": {
+          "en-US": "Queues on the north arm have gone. The south arm now arrives *sooner* at the next problem."
+        }
+      }
+    ]
+  }
+}

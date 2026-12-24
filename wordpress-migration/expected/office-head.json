@@ -1,0 +1,29 @@
+{
+  "type": "office",
+  "slug": "head-office",
+  "fields": {
+    "_name": "Head office",
+    "path": {
+      "en-US": "/offices/head-office/"
+    },
+    "title": {
+      "en-US": "Head office"
+    },
+    "body": {
+      "en-US": "The second floor, above what used to be a bakery. The bell sticks. Press it twice."
+    },
+    "headOffice": true,
+    "phone": "555-0142",
+    "address": [
+      {
+        "_id": "address-0",
+        "_type": "address",
+        "street": "14 Weir Street, second floor",
+        "city": "Harrow Falls",
+        "postcode": "00000",
+        "country": "United States"
+      }
+    ],
+    "image": "asset:head-office-1028"
+  }
+}

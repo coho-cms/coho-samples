@@ -37,13 +37,22 @@ You can also run two at once, or replace one later. The migration is the part yo
 2. **[Audit it](02_AUDIT_THE_SITE.md)**: find out what is really in there. This works on your
    own site too, and needs no Coho account.
 
-The steps after these are being built: extract the content, convert it, load it onto a branch,
-review it, read it from Laravel, and cut over.
+3. **[Convert it](03_CONVERT_IT.md)**: take the content out, give it types, and get a list of
+   what needs a decision. No Coho account needed here either.
+4. **[Load it](04_LOAD_IT.md)**: put it on a branch in Coho, check it, and do it again when
+   WordPress changes.
+
+Steps 3 and 4 cover the firm's portfolio so far: projects, offices, people, and sectors. Posts,
+pages, and menus are next, and then reading it all from Laravel.
 
 ```
 wordpress-migration/
 ├── Makefile             every command; `make help` lists them
 ├── audit/               counts what is in any WordPress site; reads only
+├── extract/             writes down what is in a WordPress site; reads only
+├── types/               the content model
+├── migrate/             converts, loads, verifies, and reports
+├── expected/            what each entry should come out as
 ├── fixture/
 │   ├── CONTENT.md       everything on the site, and why it is there
 │   ├── manifest.yaml    the same, for programs
@@ -58,7 +67,8 @@ wordpress-migration/
 ## Before you start
 
 You need [Docker](https://docs.docker.com/get-docker/), with about 2 GB free for its images,
-and `make`. To run the checks as well, you need [uv](https://docs.astral.sh/uv/).
+and `make`. From step 3 on, and to run the checks, you
+need [uv](https://docs.astral.sh/uv/). Only step 4 needs a Coho account.
 
 ```bash
 git clone https://github.com/coho-cms/coho-samples.git

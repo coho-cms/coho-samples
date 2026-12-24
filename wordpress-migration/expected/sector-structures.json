@@ -1,0 +1,15 @@
+{
+  "type": "category",
+  "slug": "structures",
+  "fields": {
+    "_name": "Structures",
+    "path": {
+      "en-US": "/sector/structures/"
+    },
+    "name": {
+      "en-US": "Structures"
+    },
+    "color": "#22303c",
+    "icon": "asset:sector-structures-4042"
+  }
+}

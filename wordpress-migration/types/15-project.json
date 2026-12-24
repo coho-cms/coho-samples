@@ -1,0 +1,27 @@
+{
+  "_name": "Project",
+  "traits": ["seo", "routable"],
+  "fields": [
+    { "id": "title", "name": "Title", "type": "text", "required": true, "localized": true, "max": 140 },
+    { "id": "summary", "name": "Summary", "type": "longText", "localized": true },
+    { "id": "body", "name": "Body", "type": "longText", "localized": true, "textFormat": "markdown" },
+    { "id": "reference", "name": "Our reference", "type": "text", "max": 40 },
+    { "id": "stage", "name": "Stage", "type": "choice", "required": true, "values": ["planned", "active", "complete"] },
+    { "id": "featured", "name": "Show on the home page", "type": "boolean" },
+    { "id": "startedAt", "name": "Started", "type": "datetime" },
+    { "id": "finishedAt", "name": "Finished", "type": "datetime" },
+    { "id": "publishedAt", "name": "Published at", "type": "datetime" },
+    { "id": "contractValue", "name": "Contract value", "type": "number", "min": 0 },
+    { "id": "sortOrder", "name": "Sort order", "type": "integer" },
+    { "id": "office", "name": "Office", "type": "reference", "of": ["office"] },
+    { "id": "team", "name": "Team", "type": "reference", "of": ["teamMember"], "many": true },
+    { "id": "sectors", "name": "Sectors", "type": "reference", "of": ["category"], "many": true },
+    { "id": "relatedProjects", "name": "Related projects", "type": "reference", "of": ["project"], "many": true, "max": 3 },
+    { "id": "image", "name": "Image", "type": "asset", "accept": ["image/*"] },
+    { "id": "drawing", "name": "Main drawing", "type": "asset", "accept": ["application/pdf"] },
+    { "id": "photos", "name": "Photos", "type": "asset", "many": true, "accept": ["image/*"] },
+    { "id": "milestones", "name": "Milestones", "type": "repeater", "of": ["milestone"] },
+    { "id": "phases", "name": "Phases", "type": "repeater", "of": ["phase"] },
+    { "id": "sections", "name": "Sections", "type": "repeater", "of": ["richText", "pullQuote", "imageGallery", "callToAction"] }
+  ]
+}

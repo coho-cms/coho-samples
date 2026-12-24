@@ -1,0 +1,51 @@
+{
+  "type": "project",
+  "slug": "harrow-road-signals",
+  "fields": {
+    "_name": "Harrow Road signals",
+    "path": {
+      "en-US": "/projects/harrow-road-signals/"
+    },
+    "title": {
+      "en-US": "Harrow Road signals"
+    },
+    "body": {
+      "en-US": "Five sets of signals that had never met. We are introducing them."
+    },
+    "reference": "SR-2204",
+    "stage": "active",
+    "featured": false,
+    "startedAt": "2023-01-10T00:00:00Z",
+    "publishedAt": "2023-03-20T17:00:00Z",
+    "contractValue": 97000,
+    "sortOrder": 3,
+    "office": "entry:head-office",
+    "team": [
+      "entry:priya-shah"
+    ],
+    "sectors": [
+      "entry:junctions"
+    ],
+    "image": "asset:signal-cabinet-2204",
+    "milestones": [
+      {
+        "_id": "milestones-0",
+        "_type": "milestone",
+        "date": "2023-01-10T00:00:00Z",
+        "title": {
+          "en-US": "Timings collected"
+        },
+        "done": true
+      },
+      {
+        "_id": "milestones-1",
+        "_type": "milestone",
+        "date": "2023-09-01T00:00:00Z",
+        "title": {
+          "en-US": "First two linked"
+        },
+        "done": false
+      }
+    ]
+  }
+}

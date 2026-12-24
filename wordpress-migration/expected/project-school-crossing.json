@@ -1,0 +1,34 @@
+{
+  "type": "project",
+  "slug": "school-crossing-weir-street",
+  "fields": {
+    "_name": "School crossing, Weir Street",
+    "path": {
+      "en-US": "/projects/school-crossing-weir-street/"
+    },
+    "title": {
+      "en-US": "School crossing, Weir Street"
+    },
+    "body": {
+      "en-US": "Four minutes a day, at the only time it matters."
+    },
+    "reference": "SR-2101",
+    "stage": "complete",
+    "featured": false,
+    "startedAt": "2021-04-12T00:00:00Z",
+    "finishedAt": "2021-08-30T00:00:00Z",
+    "publishedAt": "2023-04-17T17:00:00Z",
+    "contractValue": 28500,
+    "sortOrder": 7,
+    "office": "entry:head-office",
+    "team": [
+      "entry:priya-shah"
+    ],
+    "sectors": [
+      "entry:transport"
+    ],
+    "relatedProjects": [
+      "entry:weir-street-roundabout"
+    ]
+  }
+}

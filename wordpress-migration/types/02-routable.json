@@ -1,0 +1,6 @@
+{
+  "_name": "Routable",
+  "fields": [
+    { "id": "path", "name": "Path", "type": "text", "required": true, "localized": true, "max": 500 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "_name": "Address",
+  "kind": "component",
+  "fields": [
+    { "id": "street", "name": "Street", "type": "text", "max": 200 },
+    { "id": "city", "name": "City", "type": "text", "max": 120 },
+    { "id": "postcode", "name": "Postcode", "type": "text", "max": 20 },
+    { "id": "country", "name": "Country", "type": "text", "max": 120 }
+  ]
+}

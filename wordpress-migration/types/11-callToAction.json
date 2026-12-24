@@ -1,0 +1,10 @@
+{
+  "_name": "Call to action",
+  "kind": "component",
+  "fields": [
+    { "id": "heading", "name": "Heading", "type": "text", "required": true, "localized": true, "max": 140 },
+    { "id": "text", "name": "Text", "type": "longText", "localized": true },
+    { "id": "linkLabel", "name": "Link label", "type": "text", "localized": true, "max": 80 },
+    { "id": "linkUrl", "name": "Link", "type": "text", "localized": true, "max": 500 }
+  ]
+}

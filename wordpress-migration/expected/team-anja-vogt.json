@@ -1,0 +1,23 @@
+{
+  "type": "teamMember",
+  "slug": "anja-vogt",
+  "fields": {
+    "_name": "Anja Vogt",
+    "path": {
+      "en-US": "/people/anja-vogt/"
+    },
+    "fullName": "Anja Vogt",
+    "title": {
+      "en-US": "Office Lead, Leipzig"
+    },
+    "disciplines": [
+      "highways",
+      "drainage"
+    ],
+    "bio": {
+      "en-US": "Anja opened the Leipzig office with two desks and a theodolite. There are now four desks."
+    },
+    "yearsExperience": 14,
+    "photo": "asset:anja-vogt-5021"
+  }
+}

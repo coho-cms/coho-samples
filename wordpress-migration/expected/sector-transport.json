@@ -1,0 +1,18 @@
+{
+  "type": "category",
+  "slug": "transport",
+  "fields": {
+    "_name": "Transport",
+    "path": {
+      "en-US": "/sector/transport/"
+    },
+    "name": {
+      "en-US": "Transport"
+    },
+    "description": {
+      "en-US": "Roads, and what meets on them."
+    },
+    "color": "#b4532a",
+    "icon": "asset:sector-traffic-4040"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "office",
+  "slug": "leipzig",
+  "fields": {
+    "_name": "Leipzig",
+    "path": {
+      "en-US": "/offices/leipzig/"
+    },
+    "title": {
+      "en-US": "Leipzig"
+    },
+    "body": {
+      "en-US": "Third floor, on the courtyard side. Take the stairs: the elevator is under review."
+    },
+    "headOffice": false,
+    "phone": "555-0144",
+    "address": [
+      {
+        "_id": "address-0",
+        "_type": "address",
+        "street": "Musterstraße 12",
+        "city": "Leipzig",
+        "postcode": "00000",
+        "country": "Germany"
+      }
+    ],
+    "image": "asset:leipzig-office-5020"
+  }
+}

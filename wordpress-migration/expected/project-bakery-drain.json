@@ -1,0 +1,29 @@
+{
+  "type": "project",
+  "slug": "the-drain-under-the-bakery",
+  "fields": {
+    "_name": "The drain under the bakery",
+    "path": {
+      "en-US": "/projects/the-drain-under-the-bakery/"
+    },
+    "title": {
+      "en-US": "The drain under the bakery"
+    },
+    "body": {
+      "en-US": "Our own. We have been meaning to."
+    },
+    "reference": "SR-1401",
+    "stage": "planned",
+    "featured": false,
+    "publishedAt": "2023-05-08T17:00:00Z",
+    "contractValue": 1,
+    "sortOrder": 9,
+    "office": "entry:head-office",
+    "team": [
+      "entry:tom-okafor"
+    ],
+    "sectors": [
+      "entry:water"
+    ]
+  }
+}

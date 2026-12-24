@@ -1,0 +1,13 @@
+{
+  "_name": "Office",
+  "traits": ["routable"],
+  "fields": [
+    { "id": "title", "name": "Title", "type": "text", "required": true, "localized": true, "max": 140 },
+    { "id": "body", "name": "Body", "type": "longText", "localized": true, "textFormat": "markdown" },
+    { "id": "headOffice", "name": "Head office", "type": "boolean" },
+    { "id": "phone", "name": "Phone", "type": "text", "max": 40 },
+    { "id": "address", "name": "Address", "type": "repeater", "of": ["address"], "max": 1 },
+    { "id": "postalAddress", "name": "Postal address, if different", "type": "repeater", "of": ["address"], "max": 1 },
+    { "id": "image", "name": "Image", "type": "asset", "accept": ["image/*"] }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "_name": "Category",
+  "traits": ["routable"],
+  "fields": [
+    { "id": "name", "name": "Name", "type": "text", "required": true, "localized": true, "max": 80 },
+    { "id": "description", "name": "Description", "type": "longText", "localized": true },
+    { "id": "parent", "name": "Parent", "type": "reference", "of": ["category"] },
+    { "id": "color", "name": "Color", "type": "text", "max": 20 },
+    { "id": "icon", "name": "Icon", "type": "asset", "accept": ["image/*"] }
+  ]
+}

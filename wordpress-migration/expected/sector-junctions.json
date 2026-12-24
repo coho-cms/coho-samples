@@ -1,0 +1,14 @@
+{
+  "type": "category",
+  "slug": "junctions",
+  "fields": {
+    "_name": "Junctions",
+    "path": {
+      "en-US": "/sector/junctions/"
+    },
+    "name": {
+      "en-US": "Junctions"
+    },
+    "parent": "entry:transport"
+  }
+}

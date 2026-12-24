@@ -7,8 +7,11 @@ SPALL   := $(RUN) wp --require=/fixture/seeder/command.php spall
 AUDIT   := $(RUN) wp --require=/audit/coho-audit.php coho audit
 DB      := $(COMPOSE) exec -T db
 DIST    := fixture/dist
+EXTRACT := $(RUN) wp --require=/extract/coho-extract.php coho extract
+MIGRATE := uv run -q migrate/migrate.py
+INTO     = $(if $(PROJECT),--project '$(PROJECT)',$(error Name a Coho project: make $@ PROJECT=spall-ravel))
 
-.PHONY: help up reset stop down dump audit item test repeat content facts
+.PHONY: help up reset stop down dump audit item test repeat content facts extract check expect load verify report
 
 help: ## what each of these does
 	@grep -hE '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:[^#]*## /\t/' | expand -t 12
@@ -66,3 +69,26 @@ repeat: ## seed again, and check that every table comes out the same
 	@$(MAKE) --no-print-directory reset
 	@$(SPALL) print > $(DIST)/second.txt
 	@diff $(DIST)/first.txt $(DIST)/second.txt && echo "Two builds, one site."
+
+extract: ## write what is on the site to data/, with its files
+	@mkdir -p data && rm -rf data/uploads
+	@$(EXTRACT) > data/site.jsonl
+	@$(COMPOSE) exec -T wordpress tar -C wp-content -c uploads | tar -x -C data
+	@echo "$$(wc -l < data/site.jsonl | tr -d ' ') records in data/site.jsonl, and the files in data/uploads."
+
+check: ## convert it, and compare with expected/. Needs no Coho account
+	@uv run -q --no-project python migrate/test_markdown.py
+	@$(MIGRATE) check
+
+expect: ## write expected/ again, after a change you meant
+	@$(MIGRATE) expect
+
+load: ## load it into a branch of a Coho project: make load PROJECT=spall-ravel
+	@$(MIGRATE) assets $(INTO)
+	@$(MIGRATE) load $(INTO)
+
+verify: ## read it back from Coho, and compare
+	@$(MIGRATE) verify $(INTO)
+
+report: ## what became of each item
+	@$(MIGRATE) report --wordpress http://localhost:8088

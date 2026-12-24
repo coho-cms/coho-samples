@@ -1,7 +1,7 @@
 name: wordpress-migration
 
 # Builds the practice WordPress site, checks every pattern against its database, and builds
-# it again to see that it comes out the same.
+# it again to see that it comes out the same. Converts it too, which needs no Coho account.
 
 on:
   push:
@@ -35,6 +35,9 @@ jobs:
 
       - name: Check it against the manifest, the patterns, and the expected audit
         run: make test
+
+      - name: Extract it, convert it, and compare with the expected entries
+        run: make extract check report
 
       - name: Build it again, and compare
         run: make repeat

@@ -1,0 +1,8 @@
+{
+  "_name": "Pull quote",
+  "kind": "component",
+  "fields": [
+    { "id": "words", "name": "Words", "type": "longText", "required": true, "localized": true },
+    { "id": "attribution", "name": "Who said it", "type": "text", "localized": true, "max": 200 }
+  ]
+}

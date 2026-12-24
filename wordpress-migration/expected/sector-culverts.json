@@ -1,0 +1,14 @@
+{
+  "type": "category",
+  "slug": "culverts",
+  "fields": {
+    "_name": "Culverts",
+    "path": {
+      "en-US": "/sector/culverts/"
+    },
+    "name": {
+      "en-US": "Culverts"
+    },
+    "parent": "entry:water"
+  }
+}

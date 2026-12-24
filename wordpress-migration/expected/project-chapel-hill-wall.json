@@ -1,0 +1,70 @@
+{
+  "type": "project",
+  "slug": "chapel-hill-wall",
+  "fields": {
+    "_name": "Chapel Hill wall",
+    "path": {
+      "en-US": "/projects/chapel-hill-wall/"
+    },
+    "title": {
+      "en-US": "Chapel Hill wall"
+    },
+    "body": {
+      "en-US": "The wall was leaning. It turned out to be the hill."
+    },
+    "reference": "SR-2210",
+    "stage": "active",
+    "featured": true,
+    "startedAt": "2022-10-03T00:00:00Z",
+    "publishedAt": "2023-04-11T17:00:00Z",
+    "contractValue": 231000,
+    "sortOrder": 6,
+    "office": "entry:head-office",
+    "team": [
+      "entry:ines-moreau",
+      "entry:tom-okafor"
+    ],
+    "sectors": [
+      "entry:structures"
+    ],
+    "image": "asset:retaining-wall-148",
+    "milestones": [
+      {
+        "_id": "milestones-0",
+        "_type": "milestone",
+        "date": "2022-10-03T00:00:00Z",
+        "title": {
+          "en-US": "Pins set in the wall"
+        },
+        "done": true
+      },
+      {
+        "_id": "milestones-1",
+        "_type": "milestone",
+        "date": "2023-04-03T00:00:00Z",
+        "title": {
+          "en-US": "Six months of readings"
+        },
+        "done": true
+      },
+      {
+        "_id": "milestones-2",
+        "_type": "milestone",
+        "date": "2023-11-20T00:00:00Z",
+        "title": {
+          "en-US": "New drain behind it"
+        },
+        "done": false
+      }
+    ],
+    "sections": [
+      {
+        "_id": "sections-0",
+        "_type": "richText",
+        "body": {
+          "en-US": "We put pins in it and read them every month. The wall had not moved against the ground. The ground had moved."
+        }
+      }
+    ]
+  }
+}

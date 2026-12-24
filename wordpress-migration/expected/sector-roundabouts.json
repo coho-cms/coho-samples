@@ -1,0 +1,14 @@
+{
+  "type": "category",
+  "slug": "roundabouts",
+  "fields": {
+    "_name": "Roundabouts",
+    "path": {
+      "en-US": "/sector/roundabouts/"
+    },
+    "name": {
+      "en-US": "Roundabouts"
+    },
+    "parent": "entry:junctions"
+  }
+}

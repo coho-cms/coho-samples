@@ -1,0 +1,7 @@
+{
+  "_name": "Rich text",
+  "kind": "component",
+  "fields": [
+    { "id": "body", "name": "Body", "type": "longText", "required": true, "localized": true, "textFormat": "markdown" }
+  ]
+}

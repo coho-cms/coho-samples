@@ -1,0 +1,38 @@
+{
+  "type": "office",
+  "slug": "the-yard",
+  "fields": {
+    "_name": "The yard",
+    "path": {
+      "en-US": "/offices/the-yard/"
+    },
+    "title": {
+      "en-US": "The yard"
+    },
+    "body": {
+      "en-US": "Where the van lives. Post goes to head office, because the yard has no letterbox."
+    },
+    "headOffice": false,
+    "phone": "555-0143",
+    "address": [
+      {
+        "_id": "address-0",
+        "_type": "address",
+        "street": "Unit 3, Mill Lane",
+        "city": "Harrow Falls",
+        "postcode": "00000",
+        "country": "United States"
+      }
+    ],
+    "postalAddress": [
+      {
+        "_id": "postalAddress-0",
+        "_type": "address",
+        "street": "14 Weir Street, second floor",
+        "city": "Harrow Falls",
+        "postcode": "00000",
+        "country": "United States"
+      }
+    ]
+  }
+}
